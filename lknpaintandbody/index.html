@@ -224,9 +224,9 @@ footer a{color:var(--navy);font-weight:600}
 
         <label class="f">Preferred In-Shop Estimate Window</label>
         <div class="chips" id="window-chips">
-          <button type="button" class="chip" data-val="Tomorrow 9:00–11:00 AM">Tomorrow<br>9:00–11:00 AM</button>
-          <button type="button" class="chip" data-val="Tomorrow 1:00–3:00 PM">Tomorrow<br>1:00–3:00 PM</button>
           <button type="button" class="chip" data-val="Monday 8:30–10:30 AM">Monday<br>8:30–10:30 AM</button>
+          <button type="button" class="chip" data-val="Monday 1:00–3:00 PM">Monday<br>1:00–3:00 PM</button>
+          <button type="button" class="chip" data-val="Tuesday 9:00–11:00 AM">Tuesday<br>9:00–11:00 AM</button>
         </div>
 
         <p class="err" id="form-err"></p>
@@ -416,7 +416,7 @@ footer a{color:var(--navy);font-weight:600}
     if (!$('f-vehicle').value) $('f-vehicle').value = '2020 Honda CR-V';
     if (!$('f-note').value) $('f-note').value = 'Front fender and bumper scraped in a parking lot Friday evening. Paint scuffed down to the primer.';
     if (!pay){ pay = 'Insurance Claim'; pickChips('pay-chips', pay); }
-    if (!win){ win = 'Tomorrow 9:00–11:00 AM'; pickChips('window-chips', win); }
+    if (!win){ win = 'Monday 8:30–10:30 AM'; pickChips('window-chips', win); }
     $('sample-note').classList.add('show');
     renderThumbs();
   }
