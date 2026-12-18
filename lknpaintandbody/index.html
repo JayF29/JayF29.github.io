@@ -1,0 +1,590 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#0F2137" />
+<meta name="robots" content="noindex" />
+<meta name="description" content="Interactive preview built for Lake Norman Paint & Body in Cornelius, NC." />
+<meta property="og:title" content="Lake Norman Paint & Body — Pre-Visit Photo & Estimate Preview" />
+<meta property="og:description" content="Interactive preview built for Lake Norman Paint & Body in Cornelius, NC." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://jayf29.github.io/lknpaintandbody/" />
+<title>Lake Norman Paint & Body — Pre-Visit Photo & Estimate Preview</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230F2137'/%3E%3Ctext x='32' y='42' font-family='Georgia,serif' font-size='26' font-weight='700' fill='%23D97706' text-anchor='middle'%3ELN%3C/text%3E%3C/svg%3E" />
+<style>
+:root{--navy:#0F2137;--navy2:#18314f;--ink:#1b2733;--muted:#5b6b7c;--line:#e3e7ec;--slate:#f4f6f8;--card:#ffffff;--amber:#D97706;--amber2:#b45309;--amberSoft:#fff4e5;--green:#15803d;--greenSoft:#e8f6ee}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--slate);-webkit-font-smoothing:antialiased;line-height:1.45}
+.serif{font-family:Georgia,"Times New Roman",serif}
+button,input,select,textarea{font:inherit}
+a{color:inherit}
+.banner{background:#0a1829;color:#f8fafc;font-size:12.5px;letter-spacing:.04em;text-align:center;padding:7px 12px;font-weight:600;border-bottom:2px solid var(--amber)}
+.banner span{color:#fbbf24}
+.switch{position:sticky;top:0;z-index:50;background:rgba(15,33,55,.97);padding:10px 12px;backdrop-filter:blur(6px);box-shadow:0 2px 10px rgba(0,0,0,.15)}
+.switch-inner{max-width:760px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:6px;background:#0a1829;border:1px solid #27405f;border-radius:12px;padding:4px}
+.switch button{border:0;background:transparent;color:#cbd5e1;padding:9px 6px;border-radius:9px;font-weight:600;font-size:13.5px;cursor:pointer;line-height:1.2}
+.switch button small{display:block;font-weight:500;font-size:11px;opacity:.8;margin-top:1px}
+.switch button.on{background:#fff;color:var(--navy)}
+.switch button:focus-visible,.btn:focus-visible{outline:3px solid #fbbf24;outline-offset:2px}
+.wrap{max-width:760px;margin:0 auto;padding:0 14px 40px}
+.view[hidden]{display:none}
+
+/* hero */
+.hero{background:linear-gradient(160deg,#0F2137 0%,#18314f 70%,#1f3c60 100%);color:#fff;margin:0 -14px;padding:26px 18px 24px;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;border:26px solid rgba(217,119,6,.18)}
+.eyebrow{display:inline-block;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:#fbbf24;font-weight:700;margin-bottom:8px}
+.hero h1{font-size:34px;line-height:1.05;margin:0 0 6px;font-weight:700}
+.tagline{color:#dbe4ee;font-size:14.5px;margin:0 0 14px}
+.badges{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:14px}
+.badge{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:5px 10px;font-size:12.5px;font-weight:600}
+.badge .star{color:#fbbf24}
+.hero-meta{display:grid;gap:5px;font-size:14px;color:#e5edf5;margin-bottom:18px}
+.hero-meta div{display:flex;gap:8px;align-items:center}
+.cta-row{display:flex;flex-wrap:wrap;gap:10px;position:relative;z-index:1}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;border-radius:11px;padding:13px 16px;font-weight:700;font-size:15px;border:0;cursor:pointer;text-decoration:none;min-height:48px}
+.btn-amber{background:var(--amber);color:#fff;box-shadow:0 4px 14px rgba(217,119,6,.35)}
+.btn-amber:hover{background:var(--amber2)}
+.btn-ghost{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.55)}
+.btn-outline{background:#fff;color:var(--navy);border:1.5px solid #c9d2dc}
+.btn-navy{background:var(--navy);color:#fff}
+.btn-block{width:100%}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 16px;margin-top:16px;box-shadow:0 1px 3px rgba(15,33,55,.05)}
+.card h2{font-size:21px;margin:0 0 4px;color:var(--navy)}
+.sub{color:var(--muted);font-size:14px;margin:0 0 14px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0 4px}
+.step{background:var(--slate);border-radius:12px;padding:10px 8px;text-align:center;font-size:12px;color:var(--navy);font-weight:600}
+.step b{display:block;width:24px;height:24px;line-height:24px;border-radius:50%;background:var(--navy);color:#fff;margin:0 auto 6px;font-size:12px}
+
+.photo-zone{border:2px dashed #c5ced8;border-radius:14px;padding:14px;text-align:center;background:#fafbfc}
+.photo-zone.has{border-style:solid;border-color:#cbd5e1;padding:10px}
+.photo-actions{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:10px}
+.photo-actions .btn{flex:1 1 150px;font-size:14px;padding:11px 12px}
+.btn-sample{background:var(--amberSoft);color:var(--amber2);border:1.5px solid #f3c58a}
+.hint{font-size:12.5px;color:var(--muted);margin:8px 0 0}
+.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px}
+.thumb{position:relative;border-radius:10px;overflow:hidden;background:#e9edf1;aspect-ratio:4/3}
+.thumb img,.thumb svg{width:100%;height:100%;object-fit:cover;display:block}
+.thumb .rm{position:absolute;top:6px;right:6px;background:rgba(15,33,55,.85);color:#fff;border:0;border-radius:50%;width:26px;height:26px;font-size:15px;cursor:pointer}
+.thumb .cap{position:absolute;left:0;right:0;bottom:0;background:rgba(15,33,55,.75);color:#fff;font-size:10.5px;padding:3px 6px}
+
+label.f{display:block;font-size:13px;font-weight:600;color:var(--navy);margin:13px 0 5px}
+input[type=text],input[type=tel],textarea{width:100%;border:1.5px solid #d3dae2;border-radius:10px;padding:12px;font-size:16px;background:#fff;color:var(--ink)}
+textarea{min-height:72px;resize:vertical}
+input:focus,textarea:focus{outline:none;border-color:var(--amber);box-shadow:0 0 0 3px rgba(217,119,6,.15)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1.5px solid #d3dae2;background:#fff;border-radius:10px;padding:10px 12px;font-size:14px;font-weight:600;color:var(--navy);cursor:pointer;flex:1 1 140px}
+.chip.on{border-color:var(--amber);background:var(--amberSoft);color:var(--amber2);box-shadow:inset 0 0 0 1px var(--amber)}
+.sample-note{display:none;background:#eef4fb;border:1px solid #cfe0f3;color:#1e3a5f;border-radius:10px;padding:8px 10px;font-size:12.5px;margin-top:10px}
+.sample-note.show{display:block}
+.micro{background:var(--slate);border-left:4px solid var(--navy);border-radius:8px;padding:10px 12px;font-size:13.5px;color:var(--navy);margin:16px 0 12px;font-weight:500}
+.err{color:#b91c1c;font-size:13px;margin:6px 0 0;display:none}
+.err.show{display:block}
+
+.svc{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.svc div{background:var(--slate);border-radius:12px;padding:12px;font-size:14px;font-weight:600;color:var(--navy)}
+.svc div i{font-style:normal;display:block;font-size:20px;margin-bottom:4px}
+.why{list-style:none;padding:0;margin:6px 0 0}
+.why li{display:flex;gap:10px;padding:9px 0;border-bottom:1px solid #eef1f4;font-size:14.5px}
+.why li:last-child{border-bottom:0}
+.why .ck{flex:0 0 22px;height:22px;border-radius:50%;background:var(--greenSoft);color:var(--green);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px}
+.why b{color:var(--navy)}
+footer{text-align:center;color:var(--muted);font-size:12.5px;margin-top:22px}
+footer a{color:var(--navy);font-weight:600}
+
+/* confirm */
+.confirm{text-align:left}
+.check{width:54px;height:54px;border-radius:50%;background:var(--greenSoft);color:var(--green);display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:800;margin:0 auto 10px}
+.kv{display:grid;grid-template-columns:118px 1fr;gap:6px 10px;font-size:14.5px;margin:12px 0}
+.kv dt{color:var(--muted)}
+.kv dd{margin:0;font-weight:600;color:var(--navy)}
+
+/* desk */
+.desk-head{background:var(--navy);color:#fff;margin:0 -14px;padding:20px 18px 18px}
+.desk-head h1{margin:0 0 4px;font-size:24px}
+.desk-head p{margin:0;color:#dbe4ee;font-size:14px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+.stat{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);border-radius:12px;padding:9px;text-align:center}
+.stat b{display:block;font-size:20px}
+.stat span{font-size:11.5px;color:#dbe4ee}
+.lead{background:#fff;border:1px solid var(--line);border-radius:16px;margin-top:14px;overflow:hidden;box-shadow:0 1px 3px rgba(15,33,55,.05)}
+.lead.new{border-color:var(--amber);box-shadow:0 0 0 2px rgba(217,119,6,.25)}
+.lead .top{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:11px 14px;background:#fafbfc;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.ts{font-size:12.5px;font-weight:700;color:var(--navy);background:#e8eef6;border-radius:999px;padding:4px 9px}
+.ts.after{background:#fef3c7;color:#92400e}
+.tag-sample{font-size:11.5px;font-weight:700;color:#6b21a8;background:#f3e8ff;border:1px dashed #c084fc;border-radius:6px;padding:3px 7px}
+.tag-new{font-size:11.5px;font-weight:700;color:#fff;background:var(--amber);border-radius:6px;padding:3px 7px}
+.lead .body{display:grid;grid-template-columns:130px 1fr;gap:12px;padding:14px}
+.lead .ph{border-radius:10px;overflow:hidden;background:#e9edf1;aspect-ratio:4/3}
+.lead .ph img,.lead .ph svg{width:100%;height:100%;object-fit:cover;display:block}
+.lead h3{margin:0 0 2px;font-size:17px;color:var(--navy)}
+.lead .tel{font-size:14px;color:var(--muted);text-decoration:none}
+.pill{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:3px 9px;margin:6px 0}
+.pill.ins{background:#e0ecfb;color:#1e40af}
+.pill.oop{background:#ecfdf5;color:#047857}
+.lead dl{display:grid;grid-template-columns:auto 1fr;gap:3px 8px;margin:2px 0 0;font-size:13.5px}
+.lead dt{color:var(--muted)}
+.lead dd{margin:0;font-weight:600}
+.lead .note{padding:0 14px 4px;font-size:13.5px;color:#334155}
+.lead .note b{color:var(--navy)}
+.acts{display:grid;grid-template-columns:1fr;gap:8px;padding:10px 14px 14px}
+.acts .btn{font-size:14px;padding:11px 12px;min-height:44px}
+.btn.confirmed{background:var(--greenSoft);color:var(--green);border:1.5px solid #86efac}
+.desk-note{background:#fff;border:1px solid var(--line);border-left:4px solid var(--amber);border-radius:12px;padding:14px;margin-top:18px;font-size:14px;color:#334155}
+.desk-note b{color:var(--navy)}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);background:var(--navy);color:#fff;padding:12px 16px;border-radius:12px;font-size:14px;max-width:92vw;box-shadow:0 8px 24px rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:.25s;z-index:90}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.toast small{display:block;color:#fbbf24;margin-top:3px;word-break:break-all}
+@media (min-width:640px){.acts{grid-template-columns:repeat(3,1fr)}.hero h1{font-size:42px}.lead .body{grid-template-columns:200px 1fr}}
+@media (max-width:380px){.lead .body{grid-template-columns:1fr}.lead .ph{max-height:200px}}
+</style>
+</head>
+<body>
+<div class="banner"><span>Interactive Preview</span> Built for Lake Norman Paint &amp; Body</div>
+
+<nav class="switch" aria-label="View switcher">
+  <div class="switch-inner" role="tablist">
+    <button id="tab-customer" role="tab" class="on" aria-selected="true">Customer View<small>What Drivers See</small></button>
+    <button id="tab-desk" role="tab" aria-selected="false">Shop Desk View<small>What Lands on Your Desk</small></button>
+  </div>
+</nav>
+
+<!-- ============ CUSTOMER VIEW ============ -->
+<main class="wrap view" id="view-customer">
+  <header class="hero">
+    <div class="eyebrow">Cornelius · Lake Norman</div>
+    <h1 class="serif">Lake Norman<br>Paint &amp; Body</h1>
+    <p class="tagline">Independent &amp; Family-Owned Collision Repair · Over 40 Years in Lake Norman</p>
+    <div class="badges">
+      <span class="badge"><span class="star">★</span> 4.9 · 66 Google Reviews</span>
+      <span class="badge">Family-Owned 40+ Years</span>
+    </div>
+    <div class="hero-meta">
+      <div>📍 18425 Statesville Rd, Cornelius, NC 28031</div>
+      <div>🕗 Mon–Fri 8:00 AM–5:00 PM · Closed Sat–Sun</div>
+    </div>
+    <div class="cta-row">
+      <a class="btn btn-amber" href="#intake">Send Damage Photos &amp; Book Estimate Visit</a>
+      <a class="btn btn-ghost" href="tel:7048967756">📞 (704) 896-7756</a>
+    </div>
+  </header>
+
+  <section class="card" id="intake">
+    <div id="form-block">
+      <h2 class="serif">Send Damage Photos &amp; Book an In-Shop Estimate</h2>
+      <p class="sub">Had a fender bender after 5 PM or over the weekend? Send photos now and pick a time to stop by. We'll be ready when you walk in.</p>
+      <div class="steps">
+        <div class="step"><b>1</b>Snap damage photos</div>
+        <div class="step"><b>2</b>Share vehicle &amp; details</div>
+        <div class="step"><b>3</b>Pick a drop-in window</div>
+      </div>
+
+      <form id="intake-form" novalidate>
+        <label class="f">Damage Photos</label>
+        <div class="photo-zone" id="photo-zone">
+          <div id="photo-empty">
+            <div style="font-size:30px">📷</div>
+            <div style="font-weight:600;color:#0F2137">Add photos of the damage</div>
+            <div class="hint">Front, side, and a close-up work best.</div>
+            <div class="photo-actions">
+              <label class="btn btn-outline" for="photo-input" style="cursor:pointer">Upload Photos</label>
+              <button type="button" class="btn btn-sample" id="sample-btn">✨ Use Sample Fender/Bumper Photo</button>
+            </div>
+          </div>
+          <div id="photo-filled" hidden>
+            <div class="thumbs" id="thumbs"></div>
+            <div class="photo-actions">
+              <label class="btn btn-outline" for="photo-input" style="cursor:pointer">+ Add More Photos</label>
+              <button type="button" class="btn btn-sample" id="sample-btn-2">Use Sample Photo</button>
+            </div>
+          </div>
+          <input type="file" id="photo-input" accept="image/*" multiple hidden />
+        </div>
+        <div class="sample-note" id="sample-note">Sample damage photo and example details filled in — edit anything, or just tap submit to see the full flow.</div>
+
+        <label class="f" for="f-name">Driver Name</label>
+        <input type="text" id="f-name" autocomplete="name" placeholder="Your name" />
+
+        <label class="f" for="f-phone">Phone Number</label>
+        <input type="tel" id="f-phone" autocomplete="tel" placeholder="(704) 555-0100" />
+
+        <label class="f" for="f-vehicle">Vehicle Year / Make / Model</label>
+        <input type="text" id="f-vehicle" placeholder="e.g., 2019 Honda Accord" />
+
+        <label class="f">Paying via</label>
+        <div class="chips" id="pay-chips">
+          <button type="button" class="chip" data-val="Insurance Claim">Insurance Claim</button>
+          <button type="button" class="chip" data-val="Out of Pocket">Out of Pocket</button>
+        </div>
+
+        <label class="f" for="f-note">Brief Damage Note</label>
+        <textarea id="f-note" placeholder="What happened? e.g., Rear-ended at a stoplight, front bumper cracked."></textarea>
+
+        <label class="f">Preferred In-Shop Estimate Window</label>
+        <div class="chips" id="window-chips">
+          <button type="button" class="chip" data-val="Tomorrow 9:00–11:00 AM">Tomorrow<br>9:00–11:00 AM</button>
+          <button type="button" class="chip" data-val="Tomorrow 1:00–3:00 PM">Tomorrow<br>1:00–3:00 PM</button>
+          <button type="button" class="chip" data-val="Monday 8:30–10:30 AM">Monday<br>8:30–10:30 AM</button>
+        </div>
+
+        <p class="err" id="form-err"></p>
+        <div class="micro">We give real estimates in person — never guesswork online. Send your photos ahead so we're ready when you pull in.</div>
+        <button type="submit" class="btn btn-amber btn-block">Send Photos &amp; Request Visit Window</button>
+      </form>
+    </div>
+
+    <div id="confirm-block" class="confirm" hidden>
+      <div class="check">✓</div>
+      <h2 class="serif" style="text-align:center">Photos Received</h2>
+      <p class="sub" style="text-align:center">Your in-shop estimate visit request is in.</p>
+      <div class="thumbs" id="confirm-thumbs"></div>
+      <dl class="kv">
+        <dt>Visit window</dt><dd id="c-window"></dd>
+        <dt>Vehicle</dt><dd id="c-vehicle"></dd>
+        <dt>Paying via</dt><dd id="c-pay"></dd>
+        <dt>Shop address</dt><dd>18425 Statesville Rd, Cornelius, NC 28031</dd>
+        <dt>Shop hours</dt><dd>Mon–Fri 8:00 AM–5:00 PM</dd>
+        <dt>Shop phone</dt><dd><a href="tel:7048967756">(704) 896-7756</a></dd>
+      </dl>
+      <div class="micro" id="c-msg"></div>
+      <button type="button" class="btn btn-navy btn-block" id="see-desk">See What Lands on the Shop Desk →</button>
+      <button type="button" class="btn btn-outline btn-block" id="reset-form" style="margin-top:8px">Start Another Preview</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 class="serif">Our Services</h2>
+    <p class="sub">Collision and body work for Lake Norman drivers.</p>
+    <div class="svc">
+      <div><i style='color:#D97706'>◆</i>Collision Repair &amp; Body Work</div>
+      <div><i style='color:#D97706'>◆</i>Factory-Grade Paint Matching</div>
+      <div><i style='color:#D97706'>◆</i>Insurance Claim Assistance</div>
+      <div><i style='color:#D97706'>◆</i>Bumper / Panel / Deer Damage Repair</div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 class="serif">Why Lake Norman Drivers Trust Us</h2>
+    <ul class="why">
+      <li><span class="ck">✓</span><span><b>40+ years family-owned.</b> Independent and local since 1978.</span></li>
+      <li><span class="ck">✓</span><span><b>4.9★ on Google</b> across 66 reviews.</span></li>
+      <li><span class="ck">✓</span><span><b>Factory-grade paint matching</b> so repairs blend with your vehicle's finish.</span></li>
+      <li><span class="ck">✓</span><span><b>Insurance claim assistance</b> to help you through the process.</span></li>
+      <li><span class="ck">✓</span><span><b>Honest, in-person estimates.</b> We look at the damage in the shop before we write it up.</span></li>
+    </ul>
+  </section>
+
+  <footer>
+    Lake Norman Paint &amp; Body · 18425 Statesville Rd, Cornelius, NC 28031 · <a href="tel:7048967756">(704) 896-7756</a><br>
+    Preview only — submissions stay on this device and are not sent to the shop.
+  </footer>
+</main>
+
+<!-- ============ SHOP DESK VIEW ============ -->
+<main class="wrap view" id="view-desk" hidden>
+  <header class="desk-head">
+    <div class="eyebrow">Shop Desk View</div>
+    <h1 class="serif">What Lands on Your Desk</h1>
+    <p>Every driver who sends photos arrives as a lead below — with pictures, vehicle, payment type, and the drop-in window they picked.</p>
+    <div class="stats">
+      <div class="stat"><b id="st-total">0</b><span>Photo leads</span></div>
+      <div class="stat"><b id="st-after">0</b><span>After hours / weekend</span></div>
+      <div class="stat"><b id="st-conf">0</b><span>Windows confirmed</span></div>
+    </div>
+  </header>
+  <div id="lead-list"></div>
+  <div class="desk-note">
+    <b>How this fits your shop:</b> Right now the "Get a Free Estimate" button on your website just reloads the page, and the contact section asks drivers to send a message but has no form or place to attach photos. This page replaces that dead end with a simple photo intake and a requested drop-in window. It doesn't change how you write estimates — you still inspect every vehicle and give the real estimate in person, at the shop.
+  </div>
+  <footer>Preview only — sample data is for demonstration. <a href="tel:7048967756">(704) 896-7756</a></footer>
+</main>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function(){
+  var STORE_KEY = 'lkn_preview_leads_v1';
+
+  // Illustrated sample damage photo (front fender / bumper scuff) — embedded, no external files
+  var SAMPLE_SVG = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="Sample photo of front fender and bumper damage">'
+    + '<defs>'
+    + '<linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfd8df"/><stop offset=".62" stop-color="#aeb9c2"/><stop offset=".63" stop-color="#8f979e"/><stop offset="1" stop-color="#6f777e"/></linearGradient>'
+    + '<linearGradient id="paint" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4a6c9c"/><stop offset=".45" stop-color="#2d4a78"/><stop offset="1" stop-color="#1d3255"/></linearGradient>'
+    + '<linearGradient id="bumper" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#33507f"/><stop offset=".5" stop-color="#243c64"/><stop offset="1" stop-color="#16263f"/></linearGradient>'
+    + '<linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9fb6c9"/><stop offset=".5" stop-color="#5d7a93"/><stop offset="1" stop-color="#3d556b"/></linearGradient>'
+    + '<radialGradient id="lamp" cx=".4" cy=".4" r=".8"><stop offset="0" stop-color="#ffffff"/><stop offset=".6" stop-color="#cfdbe6"/><stop offset="1" stop-color="#8ea3b5"/></radialGradient>'
+    + '<radialGradient id="vig" cx=".5" cy=".5" r=".75"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".4"/></radialGradient>'
+    + '<clipPath id="body"><path d="M0 62 Q150 44 300 40 L400 40 L400 300 L0 300 Z"/></clipPath>'
+    + '</defs>'
+    + '<rect width="400" height="300" fill="url(#bg)"/>'
+    + '<path d="M0 196 L400 190 L400 300 L0 300 Z" fill="#7d858c" opacity=".55"/>'
+    // body
+    + '<path d="M0 62 Q150 44 300 40 L400 40 L400 300 L0 300 Z" fill="url(#paint)"/>'
+    // hood shut line
+    + '<path d="M0 70 Q150 52 300 47 L400 46" stroke="#14243d" stroke-width="3" fill="none" opacity=".8"/>'
+    + '<path d="M0 74 Q150 56 300 51 L400 50" stroke="#8fb0d6" stroke-width="1.5" fill="none" opacity=".35"/>'
+    // windshield corner top right
+    + '<path d="M262 40 L400 40 L400 104 L284 108 Q266 76 262 40 Z" fill="url(#glass)"/>'
+    + '<path d="M262 40 L400 40 L400 104 L284 108 Q266 76 262 40 Z" fill="none" stroke="#101c2e" stroke-width="4"/>'
+    + '<path d="M292 44 L318 43 L330 104 L306 105 Z" fill="#ffffff" opacity=".18"/>'
+    // headlight
+    + '<path d="M296 128 Q330 116 400 114 L400 166 Q340 170 300 164 Q290 146 296 128 Z" fill="url(#lamp)" stroke="#1a2a42" stroke-width="3"/>'
+    + '<path d="M318 130 Q350 124 392 122 L392 140 Q352 142 320 146 Z" fill="#ffffff" opacity=".55"/>'
+    + '<circle cx="372" cy="152" r="9" fill="#f4c56a" opacity=".85"/>'
+    // character line highlight
+    + '<path d="M0 128 Q140 112 290 120" stroke="#9fbede" stroke-width="3" fill="none" opacity=".35"/>'
+    // bumper
+    + '<path d="M0 186 Q150 172 400 176 L400 300 L0 300 Z" fill="url(#bumper)"/>'
+    + '<path d="M0 186 Q150 172 400 176" stroke="#0d1829" stroke-width="4" fill="none"/>'
+    + '<path d="M0 192 Q150 178 400 182" stroke="#7d9cc4" stroke-width="1.5" fill="none" opacity=".35"/>'
+    // fog lamp / lower grille
+    + '<rect x="300" y="222" width="80" height="34" rx="10" fill="#0c1523" opacity=".85"/>'
+    + '<path d="M0 236 L240 232 L240 300 L0 300 Z" fill="#101b2d" opacity=".55"/>'
+    + '<g stroke="#2a3b55" stroke-width="2" opacity=".8"><path d="M10 250 L230 247"/><path d="M10 264 L230 261"/><path d="M10 278 L230 275"/></g>'
+    // wheel arch
+    + '<path d="M0 300 L0 236 Q60 214 118 244 Q126 270 124 300 Z" fill="#0b1118"/>'
+    + '<path d="M6 300 L6 244 Q60 226 112 250 Q118 276 117 300 Z" fill="#1b1e22"/>'
+    + '<circle cx="60" cy="290" r="30" fill="#2a2e33"/><circle cx="60" cy="290" r="18" fill="#8c959e"/>'
+    + '<path d="M0 232 Q60 210 120 242" stroke="#0d1829" stroke-width="4" fill="none"/>'
+    // DAMAGE on front fender / bumper corner
+    + '<g clip-path="url(#body)">'
+    + '<ellipse cx="206" cy="168" rx="70" ry="40" fill="#0a1322" opacity=".18"/>'
+    + '<path d="M142 150 Q170 142 196 152 Q226 162 262 150" stroke="#d9dde1" stroke-width="6" fill="none" stroke-linecap="round" opacity=".9"/>'
+    + '<path d="M150 156 Q176 168 214 160 Q236 156 252 164" stroke="#b9bfc6" stroke-width="3" fill="none" stroke-linecap="round"/>'
+    + '<path d="M160 140 Q190 132 222 142" stroke="#eef1f3" stroke-width="2" fill="none" opacity=".8"/>'
+    + '<path d="M146 196 Q180 208 222 196 Q248 188 268 200" stroke="#cfd4d9" stroke-width="5" fill="none" stroke-linecap="round" opacity=".9"/>'
+    + '<path d="M158 204 Q196 216 240 204" stroke="#9aa3ab" stroke-width="2.5" fill="none"/>'
+    + '<path d="M186 146 L196 214" stroke="#c3c9cf" stroke-width="2" opacity=".8"/>'
+    + '<path d="M226 144 L214 208" stroke="#aab2ba" stroke-width="1.8" opacity=".8"/>'
+    + '<path d="M246 158 Q258 180 250 204 Q246 214 256 222" stroke="#0a1220" stroke-width="3.5" fill="none"/>'
+    + '<path d="M170 172 Q190 180 212 172 Q200 190 178 186 Z" fill="#8d949b" opacity=".55"/>'
+    + '</g>'
+    + '<rect width="400" height="300" fill="url(#vig)"/>'
+    + '</svg>';
+  var SAMPLE_URL = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(SAMPLE_SVG);
+
+  var SAMPLE_LEAD = {
+    id: 'sample-1', sample: true,
+    ts: 'Submitted Sat 6:40 PM — After Hours', after: true,
+    name: 'Sample Driver (Demo)', phone: '(704) 555-0142',
+    vehicle: '2018 Toyota Camry', pay: 'Insurance Claim',
+    note: 'Backed into a post in a parking lot Saturday afternoon. Rear bumper scuffed and dented.',
+    window: 'Monday 8:30–10:30 AM',
+    photos: [{ type: 'sample' }], confirmed: false
+  };
+
+  function load(){ try { return JSON.parse(localStorage.getItem(STORE_KEY) || '[]'); } catch(e){ return []; } }
+  function save(a){ try { localStorage.setItem(STORE_KEY, JSON.stringify(a)); } catch(e){} }
+
+  var $ = function(id){ return document.getElementById(id); };
+  var photos = []; // {type:'sample'} or {type:'img', src}
+  var pay = '', win = '';
+  var lastSubmittedId = null;
+
+  function photoEl(p){
+    if (p.type === 'sample'){ var d = document.createElement('div'); d.innerHTML = SAMPLE_SVG; return d.firstChild; }
+    var img = document.createElement('img'); img.src = p.src; img.alt = 'Damage photo'; return img;
+  }
+
+  function renderThumbs(){
+    var t = $('thumbs'); t.innerHTML = '';
+    photos.forEach(function(p, i){
+      var w = document.createElement('div'); w.className = 'thumb';
+      w.appendChild(photoEl(p));
+      if (p.type === 'sample'){ var c = document.createElement('div'); c.className = 'cap'; c.textContent = 'Sample photo'; w.appendChild(c); }
+      var rm = document.createElement('button'); rm.type = 'button'; rm.className = 'rm'; rm.setAttribute('aria-label','Remove photo'); rm.textContent = '×';
+      rm.onclick = function(){ photos.splice(i,1); renderThumbs(); };
+      w.appendChild(rm); t.appendChild(w);
+    });
+    var has = photos.length > 0;
+    $('photo-empty').hidden = has; $('photo-filled').hidden = !has;
+    $('photo-zone').classList.toggle('has', has);
+  }
+
+  function pickChips(groupId, val){
+    Array.prototype.forEach.call($(groupId).children, function(b){ b.classList.toggle('on', b.getAttribute('data-val') === val); });
+  }
+  Array.prototype.forEach.call($('pay-chips').children, function(b){ b.onclick = function(){ pay = b.getAttribute('data-val'); pickChips('pay-chips', pay); }; });
+  Array.prototype.forEach.call($('window-chips').children, function(b){ b.onclick = function(){ win = b.getAttribute('data-val'); pickChips('window-chips', win); }; });
+
+  function useSample(){
+    if (!photos.some(function(p){ return p.type === 'sample'; })) photos.push({ type: 'sample' });
+    if (!$('f-name').value) $('f-name').value = 'Jordan M.';
+    if (!$('f-phone').value) $('f-phone').value = '(704) 555-0188';
+    if (!$('f-vehicle').value) $('f-vehicle').value = '2020 Honda CR-V';
+    if (!$('f-note').value) $('f-note').value = 'Front fender and bumper scraped in a parking lot Friday evening. Paint scuffed down to the primer.';
+    if (!pay){ pay = 'Insurance Claim'; pickChips('pay-chips', pay); }
+    if (!win){ win = 'Tomorrow 9:00–11:00 AM'; pickChips('window-chips', win); }
+    $('sample-note').classList.add('show');
+    renderThumbs();
+  }
+  $('sample-btn').onclick = useSample;
+  $('sample-btn-2').onclick = useSample;
+
+  $('photo-input').onchange = function(e){
+    var files = Array.prototype.slice.call(e.target.files || []);
+    var pending = files.length;
+    files.forEach(function(f){
+      if (!/^image\//.test(f.type)) { pending--; return; }
+      var r = new FileReader();
+      r.onload = function(){
+        // downscale to keep localStorage small
+        var im = new Image();
+        im.onload = function(){
+          var max = 900, w = im.width, h = im.height;
+          if (w > max || h > max){ var s = max / Math.max(w,h); w = Math.round(w*s); h = Math.round(h*s); }
+          var c = document.createElement('canvas'); c.width = w; c.height = h;
+          c.getContext('2d').drawImage(im, 0, 0, w, h);
+          photos.push({ type: 'img', src: c.toDataURL('image/jpeg', 0.78) });
+          if (--pending <= 0) renderThumbs();
+        };
+        im.onerror = function(){ if (--pending <= 0) renderThumbs(); };
+        im.src = r.result;
+      };
+      r.readAsDataURL(f);
+    });
+    e.target.value = '';
+  };
+
+  function stampNow(){
+    var d = new Date();
+    var day = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][d.getDay()];
+    var h = d.getHours(), m = d.getMinutes();
+    var ap = h >= 12 ? 'PM' : 'AM'; var h12 = h % 12 || 12;
+    var after = d.getDay() === 0 || d.getDay() === 6 || h < 8 || h >= 17;
+    return { text: 'Submitted ' + day + ' ' + h12 + ':' + (m < 10 ? '0' : '') + m + ' ' + ap + (after ? ' — After Hours' : ''), after: after };
+  }
+
+  $('intake-form').onsubmit = function(e){
+    e.preventDefault();
+    var errs = [];
+    var name = $('f-name').value.trim(), phone = $('f-phone').value.trim(), veh = $('f-vehicle').value.trim();
+    if (!photos.length) errs.push('add at least one damage photo (or tap the sample photo)');
+    if (!name) errs.push('enter your name');
+    if (!phone) errs.push('enter a phone number');
+    if (!veh) errs.push('enter your vehicle');
+    if (!pay) errs.push('choose Insurance Claim or Out of Pocket');
+    if (!win) errs.push('pick a preferred in-shop window');
+    var err = $('form-err');
+    if (errs.length){ err.textContent = 'Please ' + errs.join(', ') + '.'; err.classList.add('show'); return; }
+    err.classList.remove('show');
+
+    var st = stampNow();
+    var lead = { id: 'lead-' + Date.now(), sample: false, isNew: true, ts: st.text, after: st.after, name: name, phone: phone, vehicle: veh, pay: pay, note: $('f-note').value.trim(), window: win, photos: photos.slice(), confirmed: false };
+    var leads = load().map(function(l){ l.isNew = false; return l; });
+    leads.unshift(lead);
+    save(leads.slice(0, 8));
+    lastSubmittedId = lead.id;
+
+    // confirmation
+    var ct = $('confirm-thumbs'); ct.innerHTML = '';
+    photos.forEach(function(p){ var w = document.createElement('div'); w.className = 'thumb'; w.appendChild(photoEl(p)); if (p.type === 'sample'){ var c = document.createElement('div'); c.className='cap'; c.textContent='Sample photo'; w.appendChild(c);} ct.appendChild(w); });
+    $('c-window').textContent = win;
+    $('c-vehicle').textContent = veh;
+    $('c-pay').textContent = pay;
+    var first = name.split(' ')[0];
+    $('c-msg').textContent = 'Thanks ' + first + '! Lake Norman Paint & Body has your photos and vehicle details. Bring your ' + veh + ' by during your selected window for an accurate in-shop estimate.';
+    $('form-block').hidden = true;
+    $('confirm-block').hidden = false;
+    $('intake').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+
+  $('reset-form').onclick = function(){
+    photos = []; pay = ''; win = '';
+    $('intake-form').reset();
+    pickChips('pay-chips', ''); pickChips('window-chips', '');
+    $('sample-note').classList.remove('show');
+    renderThumbs();
+    $('confirm-block').hidden = true; $('form-block').hidden = false;
+  };
+
+  // ---------- views ----------
+  function setView(v, scrollTop){
+    var cust = v !== 'desk';
+    $('view-customer').hidden = !cust; $('view-desk').hidden = cust;
+    $('tab-customer').classList.toggle('on', cust); $('tab-desk').classList.toggle('on', !cust);
+    $('tab-customer').setAttribute('aria-selected', cust); $('tab-desk').setAttribute('aria-selected', !cust);
+    if (!cust) renderDesk();
+    if (scrollTop !== false) window.scrollTo({ top: 0, behavior: 'auto' });
+    try { history.replaceState(null, '', cust ? location.pathname : location.pathname + '?view=desk'); } catch(e){}
+  }
+  $('tab-customer').onclick = function(){ setView('customer'); };
+  $('tab-desk').onclick = function(){ setView('desk'); };
+  $('see-desk').onclick = function(){
+    setView('desk');
+    var el = lastSubmittedId && document.getElementById(lastSubmittedId);
+    if (el){ el.classList.add('new'); }
+  };
+
+  // ---------- desk ----------
+  var toastTimer;
+  function toast(msg, sub){
+    var t = $('toast'); t.innerHTML = ''; t.appendChild(document.createTextNode(msg));
+    if (sub){ var s = document.createElement('small'); s.textContent = sub; t.appendChild(s); }
+    t.classList.add('show'); clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ t.classList.remove('show'); }, 4200);
+  }
+  function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  function telHref(p){ return 'tel:' + String(p).replace(/[^\d+]/g, ''); }
+
+  function renderDesk(){
+    var leads = load().concat([SAMPLE_LEAD]);
+    var list = $('lead-list'); list.innerHTML = '';
+    leads.forEach(function(l){
+      var card = document.createElement('article'); card.className = 'lead' + (l.isNew ? ' new' : ''); card.id = l.id;
+      var top = document.createElement('div'); top.className = 'top';
+      top.innerHTML = '<span class="ts' + (l.after ? ' after' : '') + '">' + esc(l.ts) + '</span>' +
+        (l.sample ? '<span class="tag-sample">Sample lead only — not a real customer</span>' : (l.isNew ? '<span class="tag-new">NEW · From this preview</span>' : '<span class="tag-sample" style="color:#92400e;background:#fff7ed;border-color:#fdba74">Preview submission</span>'));
+      card.appendChild(top);
+      var body = document.createElement('div'); body.className = 'body';
+      var ph = document.createElement('div'); ph.className = 'ph';
+      ph.appendChild(photoEl((l.photos && l.photos[0]) || { type: 'sample' }));
+      if (l.photos && l.photos.length > 1){ ph.style.position='relative'; var c = document.createElement('div'); c.className='cap'; c.style.cssText='position:absolute;left:0;right:0;bottom:0;background:rgba(15,33,55,.75);color:#fff;font-size:10.5px;padding:3px 6px'; c.textContent = '+' + (l.photos.length - 1) + ' more photo' + (l.photos.length > 2 ? 's' : ''); ph.appendChild(c); }
+      body.appendChild(ph);
+      var info = document.createElement('div');
+      info.innerHTML = '<h3>' + esc(l.name) + '</h3><a class="tel" href="' + telHref(l.phone) + '">' + esc(l.phone) + '</a><br>' +
+        '<span class="pill ' + (l.pay === 'Insurance Claim' ? 'ins' : 'oop') + '">' + esc(l.pay) + '</span>' +
+        '<dl><dt>Vehicle</dt><dd>' + esc(l.vehicle) + '</dd><dt>Drop-in</dt><dd>' + esc(l.window) + '</dd><dt>Photos</dt><dd>' + ((l.photos && l.photos.length) || 1) + '</dd></dl>';
+      body.appendChild(info);
+      card.appendChild(body);
+      if (l.note){ var n = document.createElement('div'); n.className = 'note'; n.innerHTML = '<b>Damage note:</b> ' + esc(l.note); card.appendChild(n); }
+      var acts = document.createElement('div'); acts.className = 'acts';
+      var call = document.createElement('a'); call.className = 'btn btn-navy'; call.href = telHref(l.phone); call.textContent = '📞 Call Driver';
+      var conf = document.createElement('button'); conf.type = 'button'; conf.className = 'btn ' + (l.confirmed ? 'confirmed' : 'btn-amber');
+      conf.textContent = l.confirmed ? '✓ Window Confirmed · ' + l.window : 'Confirm Drop-In Window';
+      conf.onclick = function(){
+        l.confirmed = !l.confirmed;
+        if (!l.sample){ var all = load(); all.forEach(function(x){ if (x.id === l.id) x.confirmed = l.confirmed; }); save(all); }
+        else SAMPLE_LEAD.confirmed = l.confirmed;
+        conf.className = 'btn ' + (l.confirmed ? 'confirmed' : 'btn-amber');
+        conf.textContent = l.confirmed ? '✓ Window Confirmed · ' + l.window : 'Confirm Drop-In Window';
+        updateStats();
+        if (l.confirmed) toast('Drop-in window confirmed for ' + l.name + '.', 'Preview only — in the live version the driver would get a text confirming ' + l.window + '.');
+      };
+      var rev = document.createElement('button'); rev.type = 'button'; rev.className = 'btn btn-outline'; rev.textContent = '⭐ Send Google Review Link (After Pickup)';
+      rev.onclick = function(){ toast('Preview: 1-tap Google review request for ' + l.name, 'Sent after pickup: "Thanks for choosing Lake Norman Paint & Body! Would you leave us a quick Google review?"');
+      };
+      acts.appendChild(call); acts.appendChild(conf); acts.appendChild(rev);
+      card.appendChild(acts);
+      list.appendChild(card);
+    });
+    updateStats();
+  }
+  function updateStats(){
+    var leads = load().concat([SAMPLE_LEAD]);
+    $('st-total').textContent = leads.length;
+    $('st-after').textContent = leads.filter(function(l){ return l.after; }).length;
+    $('st-conf').textContent = leads.filter(function(l){ return l.confirmed; }).length;
+  }
+
+  renderThumbs();
+  var q = new URLSearchParams(location.search);
+  if (q.get('view') === 'desk') setView('desk');
+  if (q.get('demo') === 'sample'){ useSample(); }
+  if (q.get('demo') === 'confirm'){ useSample(); $('intake-form').requestSubmit ? $('intake-form').requestSubmit() : $('intake-form').dispatchEvent(new Event('submit', {cancelable:true})); }
+})();
+</script>
+</body>
+</html>
