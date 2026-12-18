@@ -1,0 +1,745 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#0B1220" />
+<meta name="robots" content="noindex" />
+<meta name="description" content="Interactive preview built for Jay Terry Detailing — mobile detailing, Lake Norman &amp; Cornelius, NC." />
+<meta property="og:title" content="Jay Terry Detailing — Mobile Detailing · Lake Norman" />
+<meta property="og:description" content="Interactive preview built for Jay Terry Detailing." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://jayf29.github.io/jayterrydetailing/" />
+<title>Jay Terry Detailing — Mobile Detailing · Lake Norman</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B1220'/%3E%3Ctext x='32' y='42' font-family='Helvetica,Arial,sans-serif' font-size='24' font-weight='800' fill='%237DD3FC' text-anchor='middle'%3EJT%3C/text%3E%3C/svg%3E" />
+<style>
+:root{
+  --ink:#0B1220;--ink2:#121C2E;--ink3:#1B2940;
+  --paper:#F6F7F9;--card:#FFFFFF;--line:#E4E8EE;--line2:#D3DAE3;
+  --text:#142033;--muted:#5C6B7E;
+  --blue:#1D6FE0;--blue2:#1558B8;--sky:#7DD3FC;--blueSoft:#EAF2FE;
+  --gold:#F5B942;--green:#15803D;--greenSoft:#E7F6EC;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--text);background:var(--paper);-webkit-font-smoothing:antialiased;line-height:1.45;letter-spacing:-.005em}
+button,input,select,textarea{font:inherit;letter-spacing:inherit}
+a{color:inherit}
+.banner{background:#060B15;color:#C9D4E3;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;text-align:center;padding:7px 12px;font-weight:700;border-bottom:1px solid #1E2C44}
+.banner span{color:var(--sky)}
+.switch{position:sticky;top:0;z-index:50;background:rgba(11,18,32,.96);padding:9px 12px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.switch-inner{max-width:720px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:4px;background:#070D18;border:1px solid #1E2C44;border-radius:13px;padding:4px}
+.switch button{border:0;background:transparent;color:#A9B7C9;padding:8px 6px;border-radius:10px;font-weight:650;font-weight:600;font-size:13.5px;cursor:pointer;line-height:1.2}
+.switch button small{display:block;font-weight:500;font-size:11px;opacity:.75;margin-top:1px}
+.switch button.on{background:#fff;color:var(--ink);box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.switch button:focus-visible,.btn:focus-visible,.chip:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.wrap{max-width:720px;margin:0 auto;padding:0 14px 44px}
+.view[hidden]{display:none}
+
+/* hero */
+.hero{position:relative;overflow:hidden;margin:0 -14px;padding:28px 20px 24px;color:#fff;background:
+  radial-gradient(120% 90% at 100% 0%,rgba(29,111,224,.38) 0%,rgba(29,111,224,0) 55%),
+  linear-gradient(165deg,#0B1220 0%,#101B2E 60%,#14243C 100%)}
+.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 38%,rgba(255,255,255,.055) 47%,rgba(125,211,252,.10) 50%,rgba(255,255,255,.04) 53%,transparent 62%);pointer-events:none}
+.hero>*{position:relative}
+.brandrow{display:flex;align-items:center;gap:10px;margin-bottom:16px}
+.mark{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px;letter-spacing:.02em;color:#0B1220;background:linear-gradient(145deg,#E0F2FE,#7DD3FC 55%,#38BDF8);box-shadow:0 4px 14px rgba(56,189,248,.28)}
+.brandrow .loc{font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:#9FB3CC;font-weight:700}
+.brandrow .loc b{display:block;color:#E6EEF8;font-size:12.5px;letter-spacing:.12em}
+.hero h1{font-size:36px;line-height:1.02;margin:0 0 8px;font-weight:800;letter-spacing:-.03em}
+.tagline{color:#C5D2E2;font-size:14.5px;margin:0 0 16px}
+.tagline i{font-style:normal;color:#5E7390;padding:0 3px}
+.proof{display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:11px 13px;margin-bottom:16px}
+.proof .score{font-size:28px;font-weight:800;letter-spacing:-.03em;line-height:1}
+.proof .stars{color:var(--gold);font-size:14px;letter-spacing:2px;line-height:1}
+.proof .lbl{font-size:12.5px;color:#C5D2E2;margin-top:3px}
+.proof .div{width:1px;align-self:stretch;background:rgba(255,255,255,.14)}
+.proof .since{font-size:12.5px;color:#C5D2E2;line-height:1.3}
+.proof .since b{display:block;color:#fff;font-size:14px}
+.cta-row{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;border-radius:12px;padding:13px 14px;font-weight:700;font-size:15px;border:0;cursor:pointer;text-decoration:none;min-height:50px}
+.btn-blue{background:linear-gradient(180deg,#2B7DEC,#1D6FE0);color:#fff;box-shadow:0 6px 18px rgba(29,111,224,.38)}
+.btn-white{background:#fff;color:var(--ink)}
+.btn-ghost{background:rgba(255,255,255,.06);color:#fff;border:1.5px solid rgba(255,255,255,.35)}
+.btn-outline{background:#fff;color:var(--ink);border:1.5px solid var(--line2)}
+.btn-dark{background:var(--ink);color:#fff}
+.btn-block{width:100%}
+.hero-link{display:block;text-align:center;margin-top:12px;font-size:13.5px;color:#CFE0F5;text-decoration:none}
+.hero-link b{color:#fff;text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(125,211,252,.6)}
+
+/* cards */
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 16px;margin-top:16px;box-shadow:0 1px 2px rgba(11,18,32,.04),0 8px 24px -18px rgba(11,18,32,.25)}
+.kicker{font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--blue);font-weight:800;margin-bottom:6px}
+.card h2{font-size:22px;margin:0 0 5px;color:var(--ink);letter-spacing:-.02em;line-height:1.15}
+.sub{color:var(--muted);font-size:14px;margin:0 0 14px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0 2px}
+.step{background:#F3F6FA;border-radius:12px;padding:10px 6px;text-align:center;font-size:12px;color:var(--ink);font-weight:600;line-height:1.25}
+.step b{display:block;width:22px;height:22px;line-height:22px;border-radius:50%;background:var(--ink);color:#fff;margin:0 auto 6px;font-size:11.5px}
+
+.qlabel{display:flex;justify-content:space-between;align-items:baseline;margin:18px 0 8px}
+.qlabel span{font-size:14px;font-weight:700;color:var(--ink)}
+.qlabel small{font-size:12px;color:var(--muted);font-weight:500}
+.qlabel .n{display:inline-flex;width:20px;height:20px;border-radius:50%;background:var(--blueSoft);color:var(--blue2);font-size:11.5px;align-items:center;justify-content:center;margin-right:7px;font-weight:800;vertical-align:1px}
+.opts{display:grid;gap:8px}
+.opts.c2{grid-template-columns:1fr 1fr}
+.opt{position:relative;border:1.5px solid var(--line2);background:#fff;border-radius:13px;padding:12px 12px;font-size:14px;font-weight:600;color:var(--ink);cursor:pointer;text-align:left;line-height:1.25;min-height:48px;display:flex;align-items:center;gap:9px}
+.opt .ic{font-size:18px;line-height:1;flex:0 0 auto}
+.opt small{display:block;font-weight:500;font-size:11.5px;color:var(--muted);margin-top:2px}
+.opt.on{border-color:var(--blue);background:var(--blueSoft);box-shadow:inset 0 0 0 1px var(--blue)}
+.opt.on:after{content:"✓";position:absolute;top:-7px;right:-6px;width:20px;height:20px;border-radius:50%;background:var(--blue);color:#fff;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(29,111,224,.35)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1.5px solid var(--line2);background:#fff;border-radius:999px;padding:9px 13px;font-size:13.5px;font-weight:600;color:var(--ink);cursor:pointer;min-height:40px}
+.chip.on{border-color:var(--blue);background:var(--blue);color:#fff}
+
+.photo-zone{border:1.5px dashed #B9C4D2;border-radius:14px;padding:16px 14px;text-align:center;background:#FAFBFD}
+.photo-zone.has{border-style:solid;border-color:var(--line2);padding:10px}
+.photo-actions{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:10px}
+.photo-actions .btn{flex:1 1 140px;font-size:14px;padding:10px 12px;min-height:44px}
+.btn-sample{background:#F1F5FA;color:var(--ink);border:1.5px solid var(--line2)}
+.hint{font-size:12.5px;color:var(--muted);margin:6px 0 0}
+.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px}
+.thumb{position:relative;border-radius:10px;overflow:hidden;background:#E9EDF1;aspect-ratio:4/3}
+.thumb img,.thumb svg{width:100%;height:100%;object-fit:cover;display:block}
+.thumb .rm{position:absolute;top:6px;right:6px;background:rgba(11,18,32,.85);color:#fff;border:0;border-radius:50%;width:26px;height:26px;font-size:15px;cursor:pointer}
+.thumb .cap{position:absolute;left:0;right:0;bottom:0;background:rgba(11,18,32,.72);color:#fff;font-size:10.5px;padding:3px 6px}
+.sample-note{display:none;background:var(--blueSoft);border:1px solid #CFE0FB;color:#173E7A;border-radius:10px;padding:8px 10px;font-size:12.5px;margin-top:10px}
+.sample-note.show{display:block}
+
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:#EEF1F5;border-radius:12px;padding:4px;margin-bottom:10px}
+.seg button{border:0;background:transparent;border-radius:9px;padding:10px;font-weight:700;font-size:14px;color:var(--muted);cursor:pointer;min-height:42px}
+.seg button.on{background:#fff;color:var(--ink);box-shadow:0 1px 4px rgba(11,18,32,.12)}
+
+input[type=text],input[type=tel],select{width:100%;border:1.5px solid var(--line2);border-radius:12px;padding:13px 12px;font-size:16px;background:#fff;color:var(--text);min-height:50px}
+select{appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 20 20'%3E%3Cpath d='M5 7l5 6 5-6' fill='none' stroke='%235C6B7E' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center}
+input:focus,select:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(29,111,224,.15)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.err{color:#B91C1C;font-size:13px;margin:10px 0 0;display:none;font-weight:600}
+.err.show{display:block}
+.micro{background:#F3F6FA;border-radius:10px;padding:10px 12px;font-size:13px;color:#334155;margin:16px 0 12px}
+.micro b{color:var(--ink)}
+
+/* trust */
+.trust{display:grid;gap:0}
+.trust .t{display:flex;gap:13px;padding:13px 0;border-bottom:1px solid #EEF1F5;align-items:flex-start}
+.trust .t:last-child{border-bottom:0;padding-bottom:2px}
+.trust .ti{flex:0 0 40px;height:40px;border-radius:12px;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;font-size:18px}
+.trust b{display:block;color:var(--ink);font-size:15px}
+.trust span{font-size:13.5px;color:var(--muted)}
+.direct{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:14px}
+
+footer{text-align:center;color:var(--muted);font-size:12.5px;margin-top:22px;line-height:1.6}
+footer a{color:var(--ink);font-weight:600}
+
+/* confirm */
+.check{width:56px;height:56px;border-radius:50%;background:var(--greenSoft);color:var(--green);display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:800;margin:0 auto 10px}
+.center{text-align:center}
+.summary{border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:14px 0}
+.summary .sh{background:var(--ink);color:#fff;padding:10px 14px;font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.kv{display:grid;grid-template-columns:104px 1fr;gap:8px 10px;font-size:14.5px;margin:0;padding:12px 14px}
+.kv dt{color:var(--muted)}
+.kv dd{margin:0;font-weight:600;color:var(--ink)}
+.kv .tags{display:flex;flex-wrap:wrap;gap:5px}
+.tag{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:3px 9px;background:#EEF1F5;color:#334155}
+.tag.cond{background:#FFF4DD;color:#8A5A00}
+.kv .thumbs{grid-column:1/-1}
+
+/* owner */
+.desk-head{position:relative;overflow:hidden;color:#fff;margin:0 -14px;padding:14px 20px 14px;background:
+  radial-gradient(120% 90% at 100% 0%,rgba(29,111,224,.38) 0%,rgba(29,111,224,0) 55%),
+  linear-gradient(165deg,#0B1220 0%,#101B2E 60%,#14243C 100%)}
+.desk-head .eyebrow{font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--sky);font-weight:800;margin-bottom:8px}
+.desk-head h1{margin:0 0 6px;font-size:25px;letter-spacing:-.025em;line-height:1.1}
+.desk-head p{margin:0;color:#C5D2E2;font-size:14px}
+.simple{display:flex;gap:10px;align-items:flex-start;margin-top:14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:13px;padding:11px 12px;font-size:13.5px;color:#E6EEF8}
+.simple b{color:#fff}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.stat{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:6px;text-align:center}
+.stat b{display:block;font-size:20px}
+.stat span{font-size:11.5px;color:#C5D2E2}
+.lead{background:#fff;border:1px solid var(--line);border-radius:18px;margin-top:12px;overflow:hidden;box-shadow:0 1px 2px rgba(11,18,32,.04),0 8px 24px -18px rgba(11,18,32,.25)}
+.lead.new{border-color:var(--blue);box-shadow:0 0 0 2px rgba(29,111,224,.2)}
+.lead .top{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 14px;background:#F8FAFC;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.ts{font-size:12px;font-weight:700;color:var(--ink);background:#E8EEF6;border-radius:999px;padding:4px 9px}
+.tag-sample{font-size:11px;font-weight:700;color:#5B3FA8;background:#F1ECFC;border:1px dashed #B9A3EA;border-radius:6px;padding:3px 7px}
+.tag-new{font-size:11px;font-weight:800;color:#fff;background:var(--blue);border-radius:6px;padding:3px 7px;letter-spacing:.04em}
+.lead .who{display:flex;align-items:center;gap:11px;padding:14px 14px 6px}
+.avatar{flex:0 0 42px;height:42px;border-radius:50%;background:linear-gradient(145deg,#1B2940,#0B1220);color:#CFE6FA;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px}
+.lead h3{margin:0;font-size:17px;color:var(--ink);letter-spacing:-.01em}
+.lead .tel{font-size:13.5px;color:var(--muted);text-decoration:none}
+.lead .grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:8px 14px 4px}
+.lead .g{background:#F6F8FB;border-radius:11px;padding:9px 10px}
+.lead .g small{display:block;font-size:11px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.05em}
+.lead .g b{display:block;font-size:13.5px;color:var(--ink);margin-top:1px;line-height:1.3}
+.lead .g.wide{grid-column:1/-1}
+.lead .condrow{display:flex;flex-wrap:wrap;gap:6px;padding:4px 14px 2px;align-items:center}
+.lead .condrow small{font-size:12px;color:var(--muted);font-weight:600;margin-right:2px}
+.lead .photorow{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;padding:8px 14px 4px}
+.lead .photorow{grid-template-columns:repeat(3,80px);padding:6px 14px 2px}
+.lead .photorow .thumb .cap{white-space:nowrap;font-size:9.5px;padding:2px 4px}
+.lead .photorow .thumb{aspect-ratio:4/3}
+.lead .photorow .none{grid-column:1/-1;font-size:13px;color:var(--muted)}
+.acts{display:grid;grid-template-columns:1fr 1.3fr;gap:8px;padding:10px 14px 14px}
+.acts .btn{font-size:14.5px;padding:11px 12px;min-height:48px}
+.desk-note{background:#fff;border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:12px;padding:14px;margin-top:18px;font-size:14px;color:#334155}
+.desk-note b{color:var(--ink)}
+.desk-note ul{margin:8px 0 0;padding-left:18px}
+.desk-note li{margin:4px 0}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:12px 16px;border-radius:12px;font-size:14px;max-width:92vw;box-shadow:0 8px 24px rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:.25s;z-index:90}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.toast small{display:block;color:var(--sky);margin-top:3px}
+@media (min-width:640px){.hero h1{font-size:44px}}
+@media (max-width:350px){.hero h1{font-size:31px}.two,.lead .grid{grid-template-columns:1fr}}
+footer a,.desk-note a{white-space:nowrap}
+.desk-head h1 br{display:none}
+.desk-head h1{font-size:23px}
+.simple{margin-top:10px;padding:9px 11px}
+.lead .who{padding:11px 14px 4px}
+.acts{padding:8px 14px 12px}
+</style>
+</head>
+<body>
+<div class="banner"><span>Interactive Preview</span> · Built for Jay Terry Detailing</div>
+
+<nav class="switch" aria-label="View switcher">
+  <div class="switch-inner" role="tablist">
+    <button id="tab-customer" role="tab" class="on" aria-selected="true">Customer View<small>What Customers See</small></button>
+    <button id="tab-owner" role="tab" aria-selected="false">Owner View<small>What Jay Receives</small></button>
+  </div>
+</nav>
+
+<!-- ============ CUSTOMER VIEW ============ -->
+<main class="wrap view" id="view-customer">
+  <header class="hero">
+    <div class="brandrow">
+      <div class="mark" aria-hidden="true">JT</div>
+      <div class="loc"><b>Mobile Detailing</b>Lake Norman · Cornelius, NC</div>
+    </div>
+    <h1>Jay Terry<br>Detailing</h1>
+    <p class="tagline">We come to your home or office<i>·</i>Serving Lake Norman since 2017</p>
+    <div class="proof">
+      <div>
+        <div class="score">5.0</div>
+        <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+      </div>
+      <div class="lbl">Rated 5.0 on Google<br>across <b style="color:#fff">97 reviews</b></div>
+      <div class="div"></div>
+      <div class="since"><b>Since 2017</b>Mobile detailing<br>around Lake Norman</div>
+    </div>
+    <div class="cta-row">
+      <a class="btn btn-blue" href="tel:8034120308">📞 Call Jay</a>
+      <a class="btn btn-white" href="sms:8034120308">💬 Text Jay</a>
+    </div>
+    <a class="hero-link" href="#quote">Prefer not to call? <b>Request a custom quote ↓</b></a>
+  </header>
+
+  <section class="card" id="quote">
+    <div id="form-block">
+      <div class="kicker">Custom Quote · About 30 Seconds</div>
+      <h2>Request a Custom Quote</h2>
+      <p class="sub">Tap a few answers and add a photo or two if you like. Jay gets everything in one clean message and texts you back with your quote — no phone tag.</p>
+      <div class="steps">
+        <div class="step"><b>1</b>Your vehicle</div>
+        <div class="step"><b>2</b>Where Jay comes</div>
+        <div class="step"><b>3</b>Jay texts your quote</div>
+      </div>
+
+      <form id="quote-form" novalidate>
+        <div class="qlabel"><span><span class="n">1</span>Vehicle size</span></div>
+        <div class="opts c2" id="veh-opts" role="group" aria-label="Vehicle size">
+          <button type="button" class="opt" data-val="Sedan / Coupe"><span class="ic">🚗</span>Sedan / Coupe</button>
+          <button type="button" class="opt" data-val="SUV / Crossover"><span class="ic">🚙</span>SUV / Crossover</button>
+          <button type="button" class="opt" data-val="Truck / 3-Row SUV"><span class="ic">🛻</span>Truck / 3-Row SUV</button>
+          <button type="button" class="opt" data-val="Other"><span class="ic">🚐</span>Other</button>
+        </div>
+
+        <div class="qlabel"><span><span class="n">2</span>What does it need?</span></div>
+        <div class="opts c2" id="svc-opts" role="group" aria-label="Service focus">
+          <button type="button" class="opt" data-val="Full Interior &amp; Exterior">Full Interior &amp; Exterior</button>
+          <button type="button" class="opt" data-val="Interior Deep Clean">Interior Deep Clean</button>
+          <button type="button" class="opt" data-val="Exterior Wash &amp; Protection">Exterior Wash &amp; Protection</button>
+          <button type="button" class="opt" data-val="Maintenance Detail">Maintenance Detail</button>
+        </div>
+
+        <div class="qlabel"><span><span class="n">3</span>Condition</span><small>Tap all that apply</small></div>
+        <div class="chips" id="cond-chips" role="group" aria-label="Condition">
+          <button type="button" class="chip" data-val="Normal / Light">Normal / Light</button>
+          <button type="button" class="chip" data-val="Pet Hair">Pet Hair</button>
+          <button type="button" class="chip" data-val="Kid Mess / Spills">Kid Mess / Spills</button>
+          <button type="button" class="chip" data-val="Heavy Stains / Odors">Heavy Stains / Odors</button>
+        </div>
+
+        <div class="qlabel"><span><span class="n">4</span>Photos</span><small>Optional</small></div>
+        <div class="photo-zone" id="photo-zone">
+          <div id="photo-empty">
+            <div style="font-size:28px">📷</div>
+            <div style="font-weight:700;color:#0B1220">Snap 1–2 quick photos</div>
+            <div class="hint">So Jay can quote accurately without back-and-forth.</div>
+            <div class="photo-actions">
+              <label class="btn btn-outline" for="photo-input" style="cursor:pointer">Add Photos</label>
+              <button type="button" class="btn btn-sample" id="sample-btn">Use Sample Photos</button>
+            </div>
+          </div>
+          <div id="photo-filled" hidden>
+            <div class="thumbs" id="thumbs"></div>
+            <div class="photo-actions">
+              <label class="btn btn-outline" for="photo-input" style="cursor:pointer">+ Add More</label>
+              <button type="button" class="btn btn-sample" id="sample-btn-2">Use Sample Photos</button>
+            </div>
+          </div>
+          <input type="file" id="photo-input" accept="image/*" multiple hidden />
+        </div>
+        <div class="sample-note" id="sample-note">Sample photos and example details filled in — edit anything, or just tap “Send My Quote Request” to see the full flow.</div>
+
+        <div class="qlabel"><span><span class="n">5</span>Where should Jay come?</span></div>
+        <div class="seg" id="place-seg" role="group" aria-label="Home or office">
+          <button type="button" data-val="Home">🏠 Home</button>
+          <button type="button" data-val="Office">🏢 Office</button>
+        </div>
+        <div class="chips" id="area-chips" role="group" aria-label="Neighborhood">
+          <button type="button" class="chip" data-val="Cornelius">Cornelius</button>
+          <button type="button" class="chip" data-val="Huntersville">Huntersville</button>
+          <button type="button" class="chip" data-val="Davidson">Davidson</button>
+          <button type="button" class="chip" data-val="Mooresville">Mooresville</button>
+          <button type="button" class="chip" data-val="Lake Norman">Lake Norman</button>
+          <button type="button" class="chip" data-val="Other area">Other</button>
+        </div>
+
+        <div class="qlabel"><span><span class="n">6</span>Preferred day &amp; time</span></div>
+        <div class="two">
+          <select id="f-day" aria-label="Preferred day">
+            <option value="">Any day</option>
+            <option>Weekday</option>
+            <option>Saturday</option>
+            <option>Sunday</option>
+            <option>Flexible</option>
+          </select>
+          <select id="f-time" aria-label="Preferred time">
+            <option value="">Any time</option>
+            <option>Morning</option>
+            <option>Midday</option>
+            <option>Afternoon</option>
+            <option>Evening</option>
+          </select>
+        </div>
+
+        <div class="qlabel"><span><span class="n">7</span>How can Jay reach you?</span></div>
+        <div class="two">
+          <input type="text" id="f-name" autocomplete="name" placeholder="Your name" aria-label="Your name" />
+          <input type="tel" id="f-phone" autocomplete="tel" placeholder="Phone number" aria-label="Phone number" />
+        </div>
+
+        <p class="err" id="form-err"></p>
+        <div class="micro"><b>Every quote is custom.</b> Jay prices each vehicle by its size and condition, so your quote comes straight from him.</div>
+        <button type="submit" class="btn btn-blue btn-block">Send My Quote Request</button>
+      </form>
+    </div>
+
+    <div id="confirm-block" hidden>
+      <div class="center">
+        <div class="check">✓</div>
+        <h2>Quote Request Ready for Jay</h2>
+        <p class="sub" id="confirm-sub">Here's the clean summary Jay would receive.</p>
+      </div>
+      <div class="summary">
+        <div class="sh">New Quote Request</div>
+        <dl class="kv" id="confirm-kv"></dl>
+      </div>
+      <div class="micro" style="margin-top:0"><b>Preview only</b> — nothing was sent. On the live page, this summary would go straight to Jay, and he'd text you back with your quote.</div>
+      <a class="btn btn-blue btn-block" id="confirm-text" href="sms:8034120308">💬 Text This to Jay</a>
+      <div class="two" style="margin-top:9px">
+        <button type="button" class="btn btn-outline" id="see-owner">See Owner View</button>
+        <button type="button" class="btn btn-outline" id="new-req">New Request</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="kicker">Why Lake Norman Drivers Book Jay</div>
+    <div class="trust">
+      <div class="t"><div class="ti">🚐</div><div><b>Mobile convenience — Jay comes to you</b><span>At your home or office, so your day keeps moving.</span></div></div>
+      <div class="t"><div class="ti" style="color:#F5B942">★</div><div><b>5.0★ across 97 Google reviews</b><span>A perfect rating from Lake Norman drivers.</span></div></div>
+      <div class="t"><div class="ti" style="font-size:13px;font-weight:800;letter-spacing:.02em">2017</div><div><b>Serving Lake Norman since 2017</b><span>Mobile detailing built on referrals and repeat customers.</span></div></div>
+    </div>
+    <div class="direct">
+      <a class="btn btn-dark" href="tel:8034120308">📞 (803) 412-0308</a>
+      <a class="btn btn-outline" href="sms:8034120308">💬 Text Jay</a>
+    </div>
+  </section>
+
+  <footer>
+    Jay Terry Detailing · Mobile Detailing · Cornelius, NC 28031<br>
+    Call or text <a href="tel:8034120308">(803) 412-0308</a><br>
+    Interactive preview — requests stay on this device and are not sent.
+  </footer>
+</main>
+
+<!-- ============ OWNER VIEW ============ -->
+<main class="wrap view" id="view-owner" hidden>
+  <header class="desk-head">
+    <div class="eyebrow">Owner View · Jay Terry</div>
+    <h1>Every Quote Request, One Clean Card</h1>
+    <p>When someone finds you on Google or a friend passes along your link, their request shows up here with everything you need to quote.</p>
+    <div class="simple"><span style="font-size:18px;line-height:1.2">✓</span><div><b>Dead simple:</b> no logins or complicated dashboards to babysit — requests come right to you clean and ready to reply by call or text.</div></div>
+    <div class="stats">
+      <div class="stat"><b id="st-total">0</b><span>Quote requests</span></div>
+      <div class="stat"><b id="st-photos">0</b><span>With photos</span></div>
+      <div class="stat"><b id="st-new">0</b><span>Waiting on reply</span></div>
+    </div>
+  </header>
+
+  <div id="lead-list"></div>
+
+  <div class="desk-note">
+    <b>Built around how you already work.</b> Your referrals and word of mouth stay exactly the same — this just gives people who Google your name, or who don't use Facebook, one easy link to reach you.
+    <ul>
+      <li>Customers can still call or text <a href="tel:8034120308">(803) 412-0308</a> directly.</li>
+      <li>Or they send vehicle size, condition, neighborhood, and photos in one go — so you can quote without phone tag.</li>
+      <li>You still set every price yourself. Nothing is quoted automatically.</li>
+    </ul>
+  </div>
+  <footer>Preview only — sample requests are for demonstration. <a href="tel:8034120308">(803) 412-0308</a></footer>
+</main>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function(){
+  var STORE_KEY = 'jtd_preview_leads_v1';
+  function svgUrl(s){ return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(s); }
+
+  // Illustrated sample photos (clearly labeled "Sample photo") — embedded, no external files
+  var SEAT_SVG = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="Sample interior photo of a back seat with pet hair">'
+    + '<defs><linearGradient id="sbg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a4048"/><stop offset="1" stop-color="#1f242a"/></linearGradient>'
+    + '<linearGradient id="seat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a616b"/><stop offset="1" stop-color="#3b414a"/></linearGradient>'
+    + '<linearGradient id="cush" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4c535c"/><stop offset="1" stop-color="#2f343b"/></linearGradient>'
+    + '<radialGradient id="vig" cx=".5" cy=".5" r=".75"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".45"/></radialGradient></defs>'
+    + '<rect width="400" height="300" fill="url(#sbg)"/>'
+    + '<rect x="0" y="0" width="400" height="46" fill="#2a2f36"/>'
+    + '<path d="M20 10 L150 6 L150 40 L20 44 Z" fill="#8aa0b4" opacity=".55"/><path d="M250 6 L380 10 L380 44 L250 40 Z" fill="#8aa0b4" opacity=".55"/>'
+    + '<path d="M30 70 Q30 50 60 48 L340 48 Q370 50 370 70 L376 196 L24 196 Z" fill="url(#seat)"/>'
+    + '<path d="M200 52 L200 194" stroke="#262b31" stroke-width="4"/>'
+    + '<path d="M118 54 L112 194 M282 54 L288 194" stroke="#2d323a" stroke-width="2" opacity=".7"/>'
+    + '<rect x="70" y="30" width="52" height="26" rx="10" fill="#454c55"/><rect x="278" y="30" width="52" height="26" rx="10" fill="#454c55"/>'
+    + '<path d="M10 196 Q200 182 390 196 L400 300 L0 300 Z" fill="url(#cush)"/>'
+    + '<path d="M10 200 Q200 188 390 200" stroke="#1d2126" stroke-width="3" fill="none"/>'
+    + '<path d="M130 196 L124 300 M270 196 L276 300" stroke="#23272d" stroke-width="2" opacity=".7"/>'
+    + '<g stroke="#d8c7a8" stroke-width="1.6" fill="none" stroke-linecap="round" opacity=".85">'
+    + '<path d="M70 110 q14 -10 26 2 q10 10 -2 18"/><path d="M120 150 q18 6 30 -6 q8 -10 -4 -16"/><path d="M230 96 q-12 12 2 22 q12 8 22 -2"/>'
+    + '<path d="M290 160 q16 -4 22 10 q4 12 -10 14"/><path d="M160 236 q20 -12 38 0 q12 10 -2 18"/><path d="M60 250 q12 -14 28 -6 q12 8 2 18"/>'
+    + '<path d="M300 240 q-18 -8 -30 4 q-8 10 4 16"/><path d="M226 150 q10 14 26 10"/><path d="M84 176 q16 8 30 -2"/>'
+    + '<path d="M150 90 q-8 14 6 20"/><path d="M330 220 q-10 12 2 22"/><path d="M210 262 q14 -6 26 4"/>'
+    + '</g>'
+    + '<g stroke="#efe6d4" stroke-width="1.2" fill="none" stroke-linecap="round" opacity=".7">'
+    + '<path d="M100 128 q10 8 22 2"/><path d="M250 120 q-6 12 8 16"/><path d="M190 214 q12 6 24 -2"/><path d="M330 140 q8 10 -2 18"/><path d="M40 210 q14 -4 22 6"/>'
+    + '</g>'
+    + '<rect width="400" height="300" fill="url(#vig)"/></svg>';
+
+  var EXT_SVG = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="Sample exterior photo of an SUV in a driveway">'
+    + '<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bcd3e6"/><stop offset="1" stop-color="#e6eef4"/></linearGradient>'
+    + '<linearGradient id="drive" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a9adb1"/><stop offset="1" stop-color="#8b8f93"/></linearGradient>'
+    + '<linearGradient id="body" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b4a5e"/><stop offset=".5" stop-color="#26323f"/><stop offset="1" stop-color="#161e28"/></linearGradient>'
+    + '<linearGradient id="glass2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9fb6c9"/><stop offset="1" stop-color="#3d556b"/></linearGradient>'
+    + '<radialGradient id="vig2" cx=".5" cy=".5" r=".75"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".35"/></radialGradient></defs>'
+    + '<rect width="400" height="170" fill="url(#sky)"/>'
+    + '<rect x="250" y="40" width="150" height="130" fill="#d9d2c6"/><path d="M240 44 L325 8 L410 44 Z" fill="#6b5a4c"/>'
+    + '<rect x="286" y="84" width="80" height="86" fill="#b8afa2"/><path d="M286 112 L366 112 M286 140 L366 140" stroke="#9d9487" stroke-width="2"/>'
+    + '<rect x="0" y="90" width="120" height="80" fill="#6f8a62"/><circle cx="40" cy="80" r="34" fill="#5d7a52"/><circle cx="90" cy="86" r="28" fill="#6a875d"/>'
+    + '<rect x="0" y="168" width="400" height="132" fill="url(#drive)"/>'
+    + '<ellipse cx="200" cy="262" rx="180" ry="16" fill="#000" opacity=".25"/>'
+    + '<path d="M52 214 L58 150 Q66 112 110 104 L150 78 Q170 66 214 66 L286 68 Q318 72 334 100 L352 128 Q366 140 364 170 L362 214 Q362 228 348 228 L66 228 Q52 228 52 214 Z" fill="url(#body)"/>'
+    + '<path d="M118 104 L154 84 Q172 76 206 76 L212 104 Z" fill="url(#glass2)"/>'
+    + '<path d="M220 76 L282 78 Q306 82 318 104 L220 104 Z" fill="url(#glass2)"/>'
+    + '<path d="M124 100 L160 84 L166 86 L132 104 Z" fill="#fff" opacity=".25"/>'
+    + '<path d="M60 150 L358 146" stroke="#6f8399" stroke-width="2" opacity=".35"/>'
+    + '<path d="M214 110 L214 222" stroke="#0f161e" stroke-width="2" opacity=".8"/><rect x="192" y="140" width="16" height="4" rx="2" fill="#9aa7b5"/><rect x="222" y="140" width="16" height="4" rx="2" fill="#9aa7b5"/>'
+    + '<rect x="56" y="160" width="16" height="18" rx="4" fill="#dfe8ef" opacity=".9"/>'
+    + '<rect x="344" y="150" width="18" height="26" rx="4" fill="#8e1f24"/>'
+    + '<path d="M52 196 L364 194 L364 214 Q364 228 348 228 L66 228 Q52 228 52 214 Z" fill="#111820"/>'
+    + '<circle cx="112" cy="224" r="34" fill="#0c0f13"/><circle cx="112" cy="224" r="18" fill="#9aa3ab"/><circle cx="112" cy="224" r="7" fill="#4b525a"/>'
+    + '<circle cx="306" cy="224" r="34" fill="#0c0f13"/><circle cx="306" cy="224" r="18" fill="#9aa3ab"/><circle cx="306" cy="224" r="7" fill="#4b525a"/>'
+    + '<rect width="400" height="300" fill="url(#vig2)"/></svg>';
+
+  var SAMPLES = [{ key: 'seat', svg: SEAT_SVG, cap: 'Sample · interior' }, { key: 'ext', svg: EXT_SVG, cap: 'Sample · exterior' }];
+
+  var SAMPLE_LEADS = [
+    { id: 'sample-1', sample: true, ts: 'Today · 7:12 PM', name: 'Sample Customer (Demo)', phone: '(704) 555-0142',
+      vehicle: 'SUV / Crossover', service: 'Full Interior & Exterior', condition: ['Pet Hair'],
+      place: 'Home', area: 'Cornelius', window: 'Saturday · Morning', photos: [{ type: 'sample', key: 'seat' }, { type: 'sample', key: 'ext' }], replied: false },
+    { id: 'sample-2', sample: true, ts: 'Yesterday · 12:40 PM', name: 'Sample Customer (Demo)', phone: '(704) 555-0177',
+      vehicle: 'Truck / 3-Row SUV', service: 'Interior Deep Clean', condition: ['Kid Mess / Spills'],
+      place: 'Office', area: 'Huntersville', window: 'Weekday · Afternoon', photos: [], replied: true }
+  ];
+
+  function load(){ try { return JSON.parse(localStorage.getItem(STORE_KEY) || '[]'); } catch(e){ return []; } }
+  function save(a){ try { localStorage.setItem(STORE_KEY, JSON.stringify(a)); } catch(e){} }
+  var $ = function(id){ return document.getElementById(id); };
+
+  var photos = [];
+  var veh = '', svc = '', cond = [], place = '', area = '';
+  var lastSubmittedId = null;
+
+  function photoEl(p){
+    if (p.type === 'sample'){
+      var s = SAMPLES.filter(function(x){ return x.key === p.key; })[0] || SAMPLES[0];
+      var im = document.createElement('img'); im.src = svgUrl(s.svg); im.alt = s.cap.replace('Sample · ', 'Sample photo: '); return im;
+    }
+    var img = document.createElement('img'); img.src = p.src; img.alt = 'Vehicle photo'; return img;
+  }
+  function thumbEl(p, i, removable){
+    var w = document.createElement('div'); w.className = 'thumb';
+    w.appendChild(photoEl(p));
+    if (p.type === 'sample'){
+      var s = SAMPLES.filter(function(x){ return x.key === p.key; })[0] || SAMPLES[0];
+      var c = document.createElement('div'); c.className = 'cap'; c.textContent = s.cap; w.appendChild(c);
+    }
+    if (removable){
+      var rm = document.createElement('button'); rm.type = 'button'; rm.className = 'rm'; rm.setAttribute('aria-label', 'Remove photo'); rm.textContent = '×';
+      rm.onclick = function(){ photos.splice(i, 1); renderThumbs(); };
+      w.appendChild(rm);
+    }
+    return w;
+  }
+  function renderThumbs(){
+    var t = $('thumbs'); t.innerHTML = '';
+    photos.forEach(function(p, i){ t.appendChild(thumbEl(p, i, true)); });
+    var has = photos.length > 0;
+    $('photo-empty').hidden = has; $('photo-filled').hidden = !has;
+    $('photo-zone').classList.toggle('has', has);
+  }
+
+  function single(groupId, get, set, cls){
+    Array.prototype.forEach.call($(groupId).children, function(b){
+      b.onclick = function(){
+        set(b.getAttribute('data-val'));
+        Array.prototype.forEach.call($(groupId).children, function(x){ x.classList.toggle(cls, x === b); });
+      };
+    });
+  }
+  function refresh(groupId, val, cls){
+    Array.prototype.forEach.call($(groupId).children, function(x){ x.classList.toggle(cls, x.getAttribute('data-val') === val); });
+  }
+  single('veh-opts', null, function(v){ veh = v; }, 'on');
+  single('svc-opts', null, function(v){ svc = v; }, 'on');
+  single('place-seg', null, function(v){ place = v; }, 'on');
+  single('area-chips', null, function(v){ area = v; }, 'on');
+  Array.prototype.forEach.call($('cond-chips').children, function(b){
+    b.onclick = function(){
+      var v = b.getAttribute('data-val');
+      if (v === 'Normal / Light'){ cond = cond.indexOf(v) >= 0 ? [] : [v]; }
+      else {
+        cond = cond.filter(function(c){ return c !== 'Normal / Light'; });
+        var i = cond.indexOf(v); if (i >= 0) cond.splice(i, 1); else cond.push(v);
+      }
+      Array.prototype.forEach.call($('cond-chips').children, function(x){ x.classList.toggle('on', cond.indexOf(x.getAttribute('data-val')) >= 0); });
+    };
+  });
+
+  function addSamples(){
+    SAMPLES.forEach(function(s){ if (!photos.some(function(p){ return p.type === 'sample' && p.key === s.key; })) photos.push({ type: 'sample', key: s.key }); });
+    renderThumbs();
+  }
+  function useSample(){
+    addSamples();
+    if (!veh){ veh = 'SUV / Crossover'; refresh('veh-opts', veh, 'on'); }
+    if (!svc){ svc = 'Full Interior & Exterior'; refresh('svc-opts', svc, 'on'); }
+    if (!cond.length){ cond = ['Pet Hair']; Array.prototype.forEach.call($('cond-chips').children, function(x){ x.classList.toggle('on', x.getAttribute('data-val') === 'Pet Hair'); }); }
+    if (!place){ place = 'Home'; refresh('place-seg', place, 'on'); }
+    if (!area){ area = 'Cornelius'; refresh('area-chips', area, 'on'); }
+    if (!$('f-day').value) $('f-day').value = 'Saturday';
+    if (!$('f-time').value) $('f-time').value = 'Morning';
+    if (!$('f-name').value) $('f-name').value = 'Taylor R.';
+    if (!$('f-phone').value) $('f-phone').value = '(704) 555-0188';
+    $('sample-note').classList.add('show');
+  }
+  $('sample-btn').onclick = useSample;
+  $('sample-btn-2').onclick = addSamples;
+
+  function shrink(file, cb){
+    var reader = new FileReader();
+    reader.onload = function(){
+      var img = new Image();
+      img.onload = function(){
+        var max = 640, w = img.width, h = img.height;
+        if (w > max || h > max){ var r = Math.min(max / w, max / h); w = Math.round(w * r); h = Math.round(h * r); }
+        var c = document.createElement('canvas'); c.width = w; c.height = h;
+        c.getContext('2d').drawImage(img, 0, 0, w, h);
+        cb(c.toDataURL('image/jpeg', 0.78));
+      };
+      img.onerror = function(){ cb(reader.result); };
+      img.src = reader.result;
+    };
+    reader.readAsDataURL(file);
+  }
+  $('photo-input').onchange = function(e){
+    var files = Array.prototype.slice.call(e.target.files || []);
+    files.forEach(function(f){ if (/^image\//.test(f.type)) shrink(f, function(src){ photos.push({ type: 'img', src: src }); renderThumbs(); }); });
+    e.target.value = '';
+  };
+
+  function decode(s){ var d = document.createElement('textarea'); d.innerHTML = s; return d.value; }
+  function windowText(){
+    var d = $('f-day').value, t = $('f-time').value;
+    if (!d && !t) return 'Flexible';
+    return [d, t].filter(Boolean).join(' · ');
+  }
+  function addRow(dl, k, v){
+    var dt = document.createElement('dt'); dt.textContent = k; var dd = document.createElement('dd');
+    if (typeof v === 'string') dd.textContent = v; else dd.appendChild(v);
+    dl.appendChild(dt); dl.appendChild(dd);
+  }
+  function tagsEl(list, cls){
+    var s = document.createElement('span'); s.className = 'tags';
+    list.forEach(function(c){ var t = document.createElement('span'); t.className = 'tag' + (cls ? ' ' + cls : ''); t.textContent = c; s.appendChild(t); });
+    return s;
+  }
+
+  function showConfirm(lead){
+    var dl = $('confirm-kv'); dl.innerHTML = '';
+    addRow(dl, 'Name', lead.name);
+    addRow(dl, 'Phone', lead.phone);
+    addRow(dl, 'Vehicle', lead.vehicle);
+    addRow(dl, 'Service', lead.service);
+    addRow(dl, 'Condition', lead.condition.length ? tagsEl(lead.condition, 'cond') : '—');
+    addRow(dl, 'Location', lead.place ? lead.area + ' · ' + lead.place : lead.area);
+    addRow(dl, 'Preferred', lead.window);
+    addRow(dl, 'Photos', lead.photos.length ? lead.photos.length + ' attached' : 'None');
+    if (lead.photos.length){
+      var tr = document.createElement('div'); tr.className = 'thumbs';
+      lead.photos.forEach(function(p){ tr.appendChild(thumbEl(p, 0, false)); });
+      dl.appendChild(tr);
+    }
+    var msg = 'Hi Jay, quote request from ' + lead.name + ': ' + lead.vehicle + ', ' + lead.service
+      + (lead.condition.length ? ' (' + lead.condition.join(', ') + ')' : '') + '. ' + (lead.place ? lead.place + ' in ' : '') + lead.area
+      + '. Preferred: ' + lead.window + '.';
+    $('confirm-text').href = 'sms:8034120308?&body=' + encodeURIComponent(msg);
+    $('form-block').hidden = true; $('confirm-block').hidden = false;
+    $('quote').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  $('quote-form').onsubmit = function(e){
+    e.preventDefault();
+    var name = $('f-name').value.trim(), phone = $('f-phone').value.trim();
+    var missing = [];
+    if (!veh) missing.push('vehicle size');
+    if (!svc) missing.push('what it needs');
+    if (!area) missing.push('neighborhood');
+    if (!name) missing.push('your name');
+    if (!phone) missing.push('your phone');
+    var err = $('form-err');
+    if (missing.length){ err.textContent = 'Please add: ' + missing.join(', ') + '.'; err.classList.add('show'); return; }
+    err.classList.remove('show');
+    var lead = { id: 'lead-' + Date.now(), sample: false, ts: 'Just now · from Customer View', name: name, phone: phone,
+      vehicle: veh, service: decode(svc), condition: cond.slice(), place: place, area: area, window: windowText(),
+      photos: photos.slice(0, 4), replied: false };
+    var all = load(); all.unshift(lead);
+    try { save(all); } catch(x){}
+    lastSubmittedId = lead.id;
+    showConfirm(lead);
+  };
+
+  $('new-req').onclick = function(){
+    $('quote-form').reset();
+    photos = []; veh = ''; svc = ''; cond = []; place = ''; area = '';
+    ['veh-opts','svc-opts','place-seg','area-chips','cond-chips'].forEach(function(g){ Array.prototype.forEach.call($(g).children, function(x){ x.classList.remove('on'); }); });
+    $('sample-note').classList.remove('show');
+    renderThumbs();
+    $('confirm-block').hidden = true; $('form-block').hidden = false;
+  };
+  $('see-owner').onclick = function(){ setView('owner'); window.scrollTo({ top: 0 }); };
+
+  // views
+  function setView(v){
+    var owner = v === 'owner';
+    $('view-owner').hidden = !owner; $('view-customer').hidden = owner;
+    $('tab-owner').classList.toggle('on', owner); $('tab-customer').classList.toggle('on', !owner);
+    $('tab-owner').setAttribute('aria-selected', owner); $('tab-customer').setAttribute('aria-selected', !owner);
+    if (owner) renderLeads();
+    try {
+      var u = new URL(location.href);
+      if (owner) u.searchParams.set('view', 'owner'); else u.searchParams.delete('view');
+      history.replaceState(null, '', u.pathname + (u.search || '') + u.hash);
+    } catch(e){}
+  }
+  $('tab-owner').onclick = function(){ setView('owner'); window.scrollTo({ top: 0 }); };
+  $('tab-customer').onclick = function(){ setView('customer'); window.scrollTo({ top: 0 }); };
+
+  var toastTimer;
+  function toast(msg, small){
+    var t = $('toast'); t.innerHTML = ''; t.appendChild(document.createTextNode(msg));
+    if (small){ var s = document.createElement('small'); s.textContent = small; t.appendChild(s); }
+    t.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(function(){ t.classList.remove('show'); }, 4200);
+  }
+  function digits(p){ return (p || '').replace(/\D/g, ''); }
+
+  function renderLeads(){
+    var list = $('lead-list'); list.innerHTML = '';
+    var leads = load().concat(SAMPLE_LEADS);
+    leads.forEach(function(l){
+      var card = document.createElement('article'); card.className = 'lead' + (l.id === lastSubmittedId ? ' new' : '');
+      var top = document.createElement('div'); top.className = 'top';
+      var ts = document.createElement('span'); ts.className = 'ts'; ts.textContent = l.ts; top.appendChild(ts);
+      var tg = document.createElement('span');
+      if (l.sample){ tg.className = 'tag-sample'; tg.textContent = 'Sample request — not a real customer'; }
+      else { tg.className = 'tag-new'; tg.textContent = 'NEW · PREVIEW TEST'; }
+      top.appendChild(tg); card.appendChild(top);
+
+      var who = document.createElement('div'); who.className = 'who';
+      var av = document.createElement('div'); av.className = 'avatar'; av.textContent = (l.name || '?').trim().charAt(0).toUpperCase();
+      var wd = document.createElement('div');
+      var h = document.createElement('h3'); h.textContent = l.name;
+      var tel = document.createElement('a'); tel.className = 'tel'; tel.href = 'tel:' + digits(l.phone); tel.textContent = l.phone;
+      wd.appendChild(h); wd.appendChild(tel); who.appendChild(av); who.appendChild(wd); card.appendChild(who);
+
+      var g = document.createElement('div'); g.className = 'grid';
+      function cell(k, v, wide){ var d = document.createElement('div'); d.className = 'g' + (wide ? ' wide' : ''); var s = document.createElement('small'); s.textContent = k; var b = document.createElement('b'); b.textContent = v; d.appendChild(s); d.appendChild(b); g.appendChild(d); }
+      cell('Vehicle', l.vehicle);
+      cell('Service', l.service);
+      cell('Where', (l.place ? l.place + ' · ' : '') + l.area);
+      cell('Preferred', l.window);
+      card.appendChild(g);
+
+      var cr = document.createElement('div'); cr.className = 'condrow';
+      var cl = document.createElement('small'); cl.textContent = 'Condition:'; cr.appendChild(cl);
+      (l.condition.length ? l.condition : ['—']).forEach(function(c){ var t = document.createElement('span'); t.className = 'tag cond'; t.textContent = c; cr.appendChild(t); });
+      card.appendChild(cr);
+
+      var pr = document.createElement('div'); pr.className = 'photorow';
+      if (l.photos.length){ l.photos.slice(0, 3).forEach(function(p){ pr.appendChild(thumbEl(p, 0, false)); }); }
+      else { var n = document.createElement('div'); n.className = 'none'; n.textContent = 'No photos attached'; pr.appendChild(n); }
+      card.appendChild(pr);
+
+      var acts = document.createElement('div'); acts.className = 'acts';
+      var call = document.createElement('a'); call.className = 'btn btn-outline'; call.href = 'tel:' + digits(l.phone); call.textContent = '📞 Call';
+      var first = (l.name || '').split(' ')[0];
+      var reply = 'Hi ' + first + ', thanks for reaching out to Jay Terry Detailing! ';
+      var text = document.createElement('a'); text.className = 'btn btn-blue'; text.href = 'sms:' + digits(l.phone) + '?&body=' + encodeURIComponent(reply); text.textContent = '💬 Text Quote';
+      text.onclick = function(){
+        l.replied = true;
+        if (!l.sample){ var all = load(); all.forEach(function(x){ if (x.id === l.id) x.replied = true; }); save(all); }
+        updateStats();
+        if (l.sample) toast('Preview: opens your Messages app with a reply started.', 'You type the quote yourself — nothing is priced automatically.');
+      };
+      acts.appendChild(call); acts.appendChild(text); card.appendChild(acts);
+      list.appendChild(card);
+    });
+    updateStats();
+  }
+  function updateStats(){
+    var leads = load().concat(SAMPLE_LEADS);
+    $('st-total').textContent = leads.length;
+    $('st-photos').textContent = leads.filter(function(l){ return l.photos.length; }).length;
+    $('st-new').textContent = leads.filter(function(l){ return !l.replied; }).length;
+  }
+
+  renderThumbs();
+  var q = new URLSearchParams(location.search);
+  if (q.get('view') === 'owner') setView('owner');
+  if (q.get('demo') === 'sample'){ useSample(); }
+  if (q.get('demo') === 'confirm'){
+    useSample();
+    $('quote-form').dispatchEvent(new Event('submit', { cancelable: true }));
+  }
+})();
+</script>
+</body>
+</html>
