@@ -156,6 +156,38 @@ input.t:focus,textarea.t:focus{outline:3px solid #F1D48A;border-color:var(--gold
 .confirm .btn{width:100%;margin-top:10px}
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:92px;background:#2B1B14;color:#fff;padding:9px 14px;border-radius:999px;font-size:13px;z-index:90;box-shadow:0 8px 20px rgba(0,0,0,.25);opacity:0;transition:opacity .2s;pointer-events:none}
 .toast.show{opacity:1}
+
+/* UX pass */
+.qrline{margin:10px 0 0;text-align:center;font-size:12px;color:var(--muted)}
+.menubar{position:sticky;top:83px;z-index:45;background:rgba(251,246,236,.97);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);margin:12px -14px 0;padding:8px 14px 8px;border-bottom:1px solid var(--line)}
+.msearch{position:relative;margin-bottom:7px}
+.msearch input{width:100%;border:1.5px solid var(--line2);background:#fff;border-radius:12px;padding:10px 38px 10px 36px;font-size:15px;color:var(--ink);min-height:44px}
+.msearch input:focus{outline:3px solid #F1D48A;border-color:var(--gold)}
+.msearch .ico{position:absolute;left:12px;top:50%;transform:translateY(-50%);font-size:15px;opacity:.7}
+.msearch .clr{position:absolute;right:6px;top:50%;transform:translateY(-50%);border:0;background:#F1E7D6;border-radius:50%;width:30px;height:30px;font-size:16px;color:var(--ink);cursor:pointer}
+.cats{position:static;margin:0 -14px;padding:0 14px;border:0;background:transparent;display:flex;gap:7px;overflow-x:auto;scrollbar-width:none}
+.cats a{min-height:38px;display:inline-flex;align-items:center;padding:6px 13px;font-size:13.5px}
+.cats a.on{background:var(--red);border-color:var(--red);color:#fff}
+section.menu{scroll-margin-top:196px}
+.item.hide,.menu.hide{display:none!important}
+.noresult{text-align:center;color:var(--muted);padding:26px 10px;font-size:14px}
+.bagbar{padding:10px 14px calc(12px + env(safe-area-inset-bottom))}
+.bagbar button{min-height:56px;font-size:16px;box-shadow:0 10px 26px rgba(80,20,10,.28);gap:10px}
+.bagbar .bl{display:flex;align-items:center;gap:8px}
+.bagbar .cnt{margin:0;min-width:26px;height:26px;display:inline-flex;align-items:center;justify-content:center;font-weight:800;padding:0 7px}
+.bagbar .bt{font-weight:800}
+.upsell b{font-size:14px}
+.req{margin-top:12px}
+.req .rl{font-size:12.5px;font-weight:700;color:#4a3428;margin-bottom:6px}
+.reqchips{display:flex;flex-wrap:wrap;gap:7px}
+.reqchips button{border:1.5px solid var(--line2);background:#fff;border-radius:999px;padding:8px 12px;min-height:40px;font-size:13px;font-weight:650;cursor:pointer;color:var(--ink)}
+.reqchips button.on{background:var(--red);border-color:var(--red);color:#fff}
+.reqchips button small{font-weight:500;opacity:.75;margin-left:3px}
+.reqchips button.on small{opacity:.9}
+.req input.t{margin-top:8px}
+.seg3{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:6px}.seg3 button{line-height:1.15;font-size:13.5px}.seg3 small{display:block;font-size:11px}
+.seg3 button{min-height:46px}
+.seg button.on{border-color:var(--red);background:var(--redSoft);color:var(--red2);box-shadow:inset 0 0 0 1px var(--red)}
 </style>
 </head>
 <body>
@@ -164,7 +196,7 @@ input.t:focus,textarea.t:focus{outline:3px solid #F1D48A;border-color:var(--gold
   <div class="switch-inner">
     <a href="index.html" class="on" aria-current="page">Customer QR Menu<small>顾客点餐</small></a>
     <a href="counter.html">Staff Counter Lookup<small>柜台查单 · EN / 中文</small></a>
-    <a href="why.html">Why This Helps<small>3 quick fixes</small></a>
+    <a href="why.html">Why This Helps<small>Sales &amp; speed</small></a>
   </div>
 </nav>
 
@@ -190,31 +222,30 @@ input.t:focus,textarea.t:focus{outline:3px solid #F1D48A;border-color:var(--gold
       <div class="full">Lunch Specials 11 AM–3 PM · served with fried rice &amp; drink</div>
     </div>
     <div class="hero-cta">
-      <a class="btn btn-gold" href="#menu-lunch">Order Pickup</a>
+      <a class="btn btn-gold" href="#menu-lunch" id="order-pickup">Order Pickup</a>
       <a class="btn btn-ghost" href="tel:+17047481600">Call (704) 748-1600</a>
     </div>
   </header>
 
-  <div class="qrstrip">
-    <svg role="img" aria-label="QR code for jayf29.github.io/panda" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 31 31" shape-rendering="crispEdges"><path fill="#FFFDF8" d="M0 0h31v31H0z"/><path stroke="#5C0F0F" d="M1 1.5h7m3 0h2m2 0h1m2 0h3m2 0h7M1 2.5h1m5 0h1m1 0h1m4 0h1m3 0h1m1 0h1m2 0h1m5 0h1M1 3.5h1m1 0h3m1 0h1m3 0h3m2 0h1m3 0h1m2 0h1m1 0h3m1 0h1M1 4.5h1m1 0h3m1 0h1m2 0h3m1 0h1m2 0h1m1 0h1m3 0h1m1 0h3m1 0h1M1 5.5h1m1 0h3m1 0h1m1 0h2m3 0h1m2 0h5m1 0h1m1 0h3m1 0h1M1 6.5h1m5 0h1m2 0h4m1 0h3m1 0h2m2 0h1m5 0h1M1 7.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M10 8.5h4m2 0h1m1 0h2M1 9.5h1m1 0h1m1 0h1m1 0h1m4 0h2m3 0h3m1 0h1m3 0h1m2 0h1M1 10.5h1m1 0h1m1 0h2m1 0h1m1 0h1m3 0h1m1 0h2m3 0h1m1 0h2m1 0h1m2 0h1M1 11.5h2m1 0h1m1 0h2m1 0h1m3 0h1m1 0h4m4 0h1m3 0h3M6 12.5h1m1 0h3m2 0h3m1 0h7m4 0h1M2 13.5h2m1 0h3m3 0h1m1 0h1m1 0h2m1 0h1m4 0h1m2 0h1m1 0h2M1 14.5h1m2 0h1m7 0h1m2 0h2m1 0h2m1 0h1m1 0h1m2 0h1m2 0h1M3 15.5h3m1 0h4m1 0h1m1 0h1m4 0h1m1 0h1m2 0h3m1 0h2M1 16.5h1m1 0h1m2 0h1m1 0h1m3 0h1m3 0h1m1 0h1m1 0h1m3 0h3m1 0h1M1 17.5h1m4 0h2m1 0h1m1 0h1m5 0h2m1 0h2m1 0h2m1 0h1m1 0h2M2 18.5h1m1 0h1m3 0h1m3 0h1m1 0h1m1 0h3m2 0h3m2 0h2m1 0h1M1 19.5h1m1 0h1m2 0h2m2 0h2m1 0h1m1 0h3m1 0h1m1 0h2m1 0h2m2 0h2M2 20.5h1m1 0h1m1 0h1m2 0h3m1 0h3m1 0h8m1 0h1m1 0h1M1 21.5h1m2 0h10m1 0h4m2 0h5M9 22.5h3m3 0h2m4 0h1m3 0h1m1 0h3M1 23.5h7m2 0h3m1 0h1m3 0h1m1 0h2m1 0h1m1 0h2m1 0h2M1 24.5h1m5 0h1m2 0h1m2 0h1m3 0h2m2 0h1m3 0h2m2 0h1M1 25.5h1m1 0h3m1 0h1m1 0h1m1 0h3m2 0h3m2 0h5m2 0h1M1 26.5h1m1 0h3m1 0h1m2 0h2m1 0h1m4 0h1m5 0h2m1 0h1M1 27.5h1m1 0h3m1 0h1m1 0h2m2 0h1m1 0h1m8 0h3m2 0h1M1 28.5h1m5 0h1m3 0h2m1 0h1m1 0h1m1 0h1m1 0h2m2 0h2m2 0h1M1 29.5h7m1 0h1m1 0h1m3 0h1m1 0h2m1 0h3m5 0h2"/></svg>
-    <div>
-      <b>Scan to order pickup on your phone</b>
-      <span>A clean mobile menu with your real dishes and prices. Customers order ahead, and every drink, egg roll, and side is written on the order.</span>
-      <span class="tag">Scan to open · jayf29.github.io/panda</span>
-    </div>
-  </div>
+  <p class="qrline">📱 Scan the counter QR code to open this menu</p>
 
-  <nav class="cats" aria-label="Menu categories">
-    <a href="#menu-lunch">Lunch Specials</a>
-    <a href="#menu-chef">Chef Specialties</a>
-    <a href="#menu-chicken">Chicken</a>
-    <a href="#menu-beef">Beef</a>
-    <a href="#menu-apps">Appetizers</a>
-    <a href="#menu-rice">Fried Rice</a>
-    <a href="#menu-lomein">Lo Mein</a>
-    <a href="#menu-combos">Dinner Combos</a>
-    <a href="#menu-sides" class="hot">🥤 Drinks &amp; Sides</a>
-  </nav>
+  <div class="menubar">
+    <div class="msearch">
+      <span class="ico" aria-hidden="true">🔎</span>
+      <input id="menu-search" type="search" autocomplete="off" placeholder="Search dishes · 搜索菜品" aria-label="Search the menu" />
+      <button type="button" class="clr" id="menu-search-clear" aria-label="Clear search" hidden>×</button>
+    </div>
+    <nav class="cats" aria-label="Menu categories">
+      <a href="#menu-lunch">Lunch</a>
+      <a href="#menu-chef">Chef Specials</a>
+      <a href="#menu-apps">Appetizers</a>
+      <a href="#menu-rice">Fried Rice &amp; Lo Mein</a>
+      <a href="#menu-chicken">Chicken</a>
+      <a href="#menu-beef">Beef</a>
+      <a href="#menu-combos">Combos</a>
+      <a href="#menu-sides">🥤 Drinks</a>
+    </nav>
+  </div>
 
   <main id="menu"></main>
 
@@ -226,9 +257,8 @@ input.t:focus,textarea.t:focus{outline:3px solid #F1D48A;border-color:var(--gold
 
 <div class="bagbar" id="bagbar" hidden>
   <button type="button" id="open-bag">
-    <span><span class="cnt" id="bag-count">0</span>View Bag</span>
-    <span class="warn" id="bag-warn"></span>
-    <span id="bag-total">$0.00</span>
+    <span class="bl"><span class="cnt" id="bag-count">0</span><span>View Bag · <span id="bag-items">0 items</span></span></span>
+    <span class="bt" id="bag-total">$0.00</span>
   </button>
 </div>
 
@@ -238,7 +268,7 @@ input.t:focus,textarea.t:focus{outline:3px solid #F1D48A;border-color:var(--gold
     <div class="demobadge">● Interactive Demo · No Real Charge</div>
     <div id="bag-lines"></div>
     <div class="upsell" id="upsell">
-      <b>🥤 Don't forget drinks &amp; sides 饮料和小吃</b>
+      <b>🥤 Add a Drink or Side? 加饮料或小食？</b>
       <div class="chips" id="upsell-chips"></div>
     </div>
     <div class="total"><span>Estimated total<small>Demo estimate from listed prices</small></span><span id="sheet-total">$0.00</span></div>
@@ -249,13 +279,22 @@ input.t:focus,textarea.t:focus{outline:3px solid #F1D48A;border-color:var(--gold
       <label class="f" for="f-phone">Phone Number 电话</label>
       <input class="t" id="f-phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(704) 555-0123" />
       <label class="f">Pickup Time 取餐时间</label>
-      <div class="seg" id="pickup-seg">
-        <button type="button" data-val="asap" class="on">ASAP · 15–20 min</button>
-        <button type="button" data-val="later">Schedule a time</button>
+      <div class="seg seg3" id="pickup-seg" role="group" aria-label="Pickup time">
+        <button type="button" data-val="asap" class="on">ASAP<br><small style="font-weight:500">~15–20 min</small></button>
+        <button type="button" data-val="30">In 30 min</button>
+        <button type="button" data-val="45">In 45 min</button>
       </div>
-      <input class="t" id="f-time" type="time" style="margin-top:7px" hidden />
-      <label class="f" for="f-notes">Special Notes 备注</label>
-      <textarea class="t" id="f-notes" rows="2" placeholder="Extra sauce, no onions, etc."></textarea>
+      <div class="req">
+        <div class="rl">Special Requests 备注 <span style="font-weight:500;color:var(--muted)">(optional)</span></div>
+        <div class="reqchips" id="req-chips">
+          <button type="button" data-req="soy" aria-pressed="false">Extra Soy <small>多酱油</small></button>
+          <button type="button" data-req="duck" aria-pressed="false">Duck Sauce <small>鸭酱</small></button>
+          <button type="button" data-req="spicy" aria-pressed="false">Spicy <small>加辣</small></button>
+          <button type="button" data-req="noonions" aria-pressed="false">No Onions <small>不要洋葱</small></button>
+          <button type="button" data-req="utensils" aria-pressed="false">Utensils / Napkins <small>要餐具/纸巾</small></button>
+        </div>
+        <input class="t" id="f-notes" autocomplete="off" placeholder="Anything else? 其他备注" aria-label="Other notes" />
+      </div>
       <div class="err" id="form-err" hidden></div>
       <button class="btn btn-red" type="submit">Place Demo Pickup Order</button>
       <button class="demo-fill" type="button" id="fill-demo">Fill a sample customer (demo)</button>
@@ -376,7 +415,7 @@ input.t:focus,textarea.t:focus{outline:3px solid #F1D48A;border-color:var(--gold
     MENU.forEach(function(cat){
       html += '<section class="menu" id="menu-' + cat.id + '"><div class="sec-h"><h2>' + esc(cat.title) + (cat.zh ? '<small>' + esc(cat.zh) + '</small>' : '') + '</h2></div>';
       if (cat.sub) html += '<p class="sec-sub">' + esc(cat.sub) + '</p>';
-      html += (cat.sides ? '<div class="sides"><div class="callout">✅ <span>Every drink, egg roll, and sauce added here shows up on the counter screen with a bright badge, so nothing gets left out of the bag.</span></div><div class="items">' : '<div class="items">');
+      html += (cat.sides ? '<div class="sides"><div class="callout">✅ <span>Every drink, egg roll, and sauce added here shows up on the counter screen with a bright badge, so the bag is packed right the first time.</span></div><div class="items">' : '<div class="items">');
       cat.items.forEach(function(it){
         html += '<div class="item" data-id="' + it.id + '"><div class="info"><div class="nm">' + (it.code ? '<span class="code">' + esc(it.code) + '</span>' : '') + esc(it.name) + (it.spicy ? ' <span class="spicy" title="Spicy">🌶️</span>' : '') + (it.zh ? '<span class="z">' + esc(it.zh) + '</span>' : '') + '</div>' + (it.desc ? '<div class="ds">' + esc(it.desc) + '</div>' : '') + '</div><div class="pr">' + money(it.price) + it.plus + '</div><div class="ctl"></div></div>';
       });
@@ -418,10 +457,8 @@ input.t:focus,textarea.t:focus{outline:3px solid #F1D48A;border-color:var(--gold
     var n = bagCount();
     $('bagbar').hidden = n === 0;
     $('bag-count').textContent = n;
+    $('bag-items').textContent = n + (n === 1 ? ' item' : ' items');
     $('bag-total').textContent = money(bagTotal()) + (hasPlus() ? '+' : '');
-    var items = bagItems();
-    var hasDrinkSide = items.some(function(i){ return i.kind !== 'entree'; });
-    $('bag-warn').textContent = hasDrinkSide ? '' : 'No drink or side yet';
   }
 
   var toastTimer;
@@ -470,7 +507,15 @@ input.t:focus,textarea.t:focus{outline:3px solid #F1D48A;border-color:var(--gold
     b.onclick = function(){
       pickup = b.getAttribute('data-val');
       Array.prototype.forEach.call($('pickup-seg').children, function(x){ x.classList.toggle('on', x === b); });
-      $('f-time').hidden = pickup !== 'later';
+    };
+  });
+  var reqs = [];
+  Array.prototype.forEach.call($('req-chips').children, function(b){
+    b.onclick = function(){
+      var k = b.getAttribute('data-req'), i = reqs.indexOf(k);
+      if (i >= 0) reqs.splice(i, 1); else reqs.push(k);
+      b.classList.toggle('on', i < 0);
+      b.setAttribute('aria-pressed', i < 0 ? 'true' : 'false');
     };
   });
 
@@ -509,14 +554,15 @@ input.t:focus,textarea.t:focus{outline:3px solid #F1D48A;border-color:var(--gold
     var name = $('f-name').value.trim(), phone = $('f-phone').value.trim();
     if (!name){ err.textContent = 'Please enter a name for the pickup.'; err.hidden = false; $('f-name').focus(); return; }
     if (phone.replace(/\D/g, '').length < 10){ err.textContent = 'Please enter a 10-digit phone number.'; err.hidden = false; $('f-phone').focus(); return; }
-    if (pickup === 'later' && !$('f-time').value){ err.textContent = 'Pick a pickup time, or choose ASAP.'; err.hidden = false; return; }
+    
     var now = new Date();
     var order = {
       id: 'web-' + Date.now(), num: nextNum(), demo: false, source: 'QR menu',
       name: name, phone: phone, digits: phone.replace(/\D/g, ''),
-      pickup: pickup === 'asap' ? 'ASAP · 15–20 min' : 'Scheduled · ' + fmtClock($('f-time').value),
+      pickup: pickup === 'asap' ? 'ASAP · 15–20 min' : 'In ' + pickup + ' min', pickupIn: pickup === 'asap' ? 0 : +pickup,
       placed: fmtTime(now), ts: now.getTime(),
       notes: $('f-notes').value.trim(),
+      reqs: reqs.slice(),
       items: bagItems().map(function(i){ return { name: i.name, zh: i.zh, code: i.code, qty: i.qty, price: i.price, plus: i.plus, kind: i.kind, checked: false }; }),
       status: 'open'
     };
@@ -537,6 +583,60 @@ input.t:focus,textarea.t:focus{outline:3px solid #F1D48A;border-color:var(--gold
   });
 
   renderMenu();
+
+  // Menu search + category pills
+  (function(){
+    var inp = $('menu-search'), clr = $('menu-search-clear');
+    var pills = Array.prototype.slice.call(document.querySelectorAll('.cats a'));
+    function apply(){
+      var q = inp.value.trim().toLowerCase();
+      clr.hidden = !q;
+      var any = false;
+      Array.prototype.forEach.call(document.querySelectorAll('section.menu'), function(sec){
+        var shown = 0;
+        Array.prototype.forEach.call(sec.querySelectorAll('.item'), function(it){
+          var ok = !q || it.textContent.toLowerCase().indexOf(q) >= 0;
+          it.classList.toggle('hide', !ok);
+          if (ok) shown++;
+        });
+        sec.classList.toggle('hide', shown === 0);
+        if (shown) any = true;
+      });
+      var nr = $('noresult');
+      nr.hidden = any;
+    }
+    var nr = document.createElement('p'); nr.id = 'noresult'; nr.className = 'noresult'; nr.hidden = true;
+    nr.textContent = 'No dishes match. Try another word, like "chicken" or "rice".';
+    $('menu').appendChild(nr);
+    inp.addEventListener('input', apply);
+    clr.onclick = function(){ inp.value = ''; apply(); inp.focus(); };
+    pills.forEach(function(a){
+      a.addEventListener('click', function(e){
+        e.preventDefault();
+        if (inp.value){ inp.value = ''; apply(); }
+        var t = document.querySelector(a.getAttribute('href'));
+        if (t) window.scrollTo({ top: t.getBoundingClientRect().top + window.scrollY - 112, behavior: 'smooth' });
+        pills.forEach(function(x){ x.classList.toggle('on', x === a); });
+      });
+    });
+    var ticking = false;
+    window.addEventListener('scroll', function(){
+      if (ticking) return; ticking = true;
+      requestAnimationFrame(function(){
+        ticking = false;
+        var cur = null;
+        Array.prototype.forEach.call(document.querySelectorAll('section.menu'), function(sec){
+          if (sec.classList.contains('hide')) return;
+          if (sec.getBoundingClientRect().top <= 130) cur = sec.id;
+        });
+        pills.forEach(function(a){
+          var id = a.getAttribute('href').slice(1);
+          var on = cur === id || (id === 'menu-rice' && cur === 'menu-lomein');
+          a.classList.toggle('on', on);
+        });
+      });
+    }, { passive: true });
+  })();
 
   // Demo shortcuts for screenshots / walkthroughs: ?demo=bag opens the bag with a sample order
   var q = new URLSearchParams(location.search);

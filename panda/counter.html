@@ -192,6 +192,33 @@ li.hl-kind.on{background:var(--greenSoft)}
 .po-f .send:disabled{background:#E6E0D4;color:#9a8c7c;cursor:not-allowed}
 .po .err{color:#A11;font-size:12.5px;margin-top:6px}
 @media (max-width:680px){.po-f{flex-wrap:wrap}.po-f .tot{flex:1 1 100%}.po-f .tot small{display:inline}.po-f button{flex:1;padding:6px 8px;font-size:14px;line-height:1.25}.po-grid{grid-template-columns:repeat(2,1fr)}.po-grid.drinks{grid-template-columns:repeat(2,1fr)}.po-fields{grid-template-columns:1fr}.actions .phonebtn{flex-basis:100%}}
+
+/* UX pass */
+.wait{display:inline-flex;align-items:center;gap:3px;font-size:11.5px;font-weight:750;border-radius:999px;padding:2px 8px;background:#EEF3EA;color:#2F5D2A;white-space:nowrap}
+.wait.late{background:#FDEBC8;color:#8A4B00}
+.reqline{margin:8px 14px 0;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.reqline .rl{font-size:12px;font-weight:750;color:#6b4a10}
+.reqpill{font-size:12.5px;font-weight:700;border-radius:999px;padding:3px 10px;background:#FFF3D6;border:1px solid #E6C878;color:#6b3f00}
+.card .notes{margin:8px 14px 0}
+.who{white-space:nowrap}
+@media (max-width:680px){.who{white-space:normal}}
+.tilewrap{position:relative}
+.tilewrap .tile{width:100%;height:100%}
+.tilewrap .tminus{position:absolute;top:-8px;left:-6px;width:30px;height:30px;border-radius:50%;border:1.5px solid var(--red);background:#fff;color:var(--red);font-weight:800;font-size:18px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(0,0,0,.12)}
+.tile .qb{min-width:26px;height:26px;font-size:12.5px}
+.poreq{margin-top:12px}
+.poreq h3{margin:0 0 7px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--red2);font-weight:800}
+.poreq .chips{display:flex;flex-wrap:wrap;gap:7px}
+.poreq button{border:1.5px solid var(--line2);background:#fff;border-radius:999px;padding:8px 12px;min-height:42px;font-size:13.5px;font-weight:700;cursor:pointer;color:var(--ink)}
+.poreq button.on{background:#FFF3D6;border-color:#C9962B;color:#6b3f00;box-shadow:inset 0 0 0 1px #C9962B}
+.undo-toast{position:fixed;left:50%;transform:translateX(-50%);bottom:22px;background:#2B1B14;color:#fff;border-radius:14px;padding:10px 12px 10px 16px;display:flex;align-items:center;gap:14px;z-index:120;box-shadow:0 10px 28px rgba(0,0,0,.3);font-size:14px;max-width:calc(100vw - 24px)}
+.undo-toast button{border:0;background:#E9C46A;color:#3a2500;font-weight:800;border-radius:9px;padding:8px 12px;min-height:38px;cursor:pointer}
+.items li{min-height:50px}
+.cf-actions button{min-height:48px}
+.filters button{min-height:42px}
+.hint{display:none}
+.sync-note{font-size:11px;opacity:.85}
+@media (max-width:680px){.sync-note{display:none}.tablet-pill{font-size:12px}}
 </style>
 </head>
 <body>
@@ -200,7 +227,7 @@ li.hl-kind.on{background:var(--greenSoft)}
   <div class="switch-inner">
     <a href="index.html" data-t="navCustomer">Customer QR Menu<small>顾客点餐</small></a>
     <a href="counter.html" class="on" aria-current="page" data-t="navCounter">Staff Counter Lookup<small>柜台查单 · EN / 中文</small></a>
-    <a href="why.html" data-t="navWhy">Why This Helps<small>3 quick fixes</small></a>
+    <a href="why.html" data-t="navWhy">Why This Helps<small>Sales &amp; speed</small></a>
   </div>
 </nav>
 
@@ -277,6 +304,7 @@ li.hl-kind.on{background:var(--greenSoft)}
       <div id="po-regular"></div>
       <div class="po-sec"><h3 id="po-dishes-h">Top dishes · tap to add</h3><div class="po-grid" id="po-dishes"></div></div>
       <div class="po-sec drinksec"><h3 id="po-drinks-h">🥤 Drinks &amp; Sides</h3><div class="po-grid drinks" id="po-drinks"></div></div>
+      <div class="poreq"><h3 id="po-req-h">Special requests</h3><div class="chips" id="po-reqs"></div></div>
       <div class="po-sec"><h3 id="po-cart-h">This order</h3><div class="po-cart" id="po-cart"></div></div>
     </div>
     <div class="po-f">
@@ -287,6 +315,7 @@ li.hl-kind.on{background:var(--greenSoft)}
   </div>
 </div>
 <div class="toast" id="toast" role="status"></div>
+<div class="undo-toast" id="undo-toast" hidden><span id="undo-msg"></span><button type="button" id="undo-btn">Undo</button></div>
 
 <script>
 (function(){
@@ -302,7 +331,7 @@ li.hl-kind.on{background:var(--greenSoft)}
     hint:       ['Type the last 4 digits of the phone number, the full number, or a name. Results filter as you type.', '输入电话号码后4位、完整电话号码或姓名，结果即时显示。'],
     test:       ['+ Place Test Order', '+ 下测试单'],
     reset:      ['↺ Reset Demo Orders', '↺ 重置演示订单'],
-    fActive:    ['Open orders', '待取订单'],
+    fActive:    ['Active', '待核对'],
     fReady:     ['Ready for Pickup', '可取餐'],
     fDone:      ['Handed Off', '已取走'],
     fAll:       ['All', '全部'],
@@ -317,6 +346,14 @@ li.hl-kind.on{background:var(--greenSoft)}
     hand:       ['Mark Handed Off', '标记已取走'],
     undo:       ['Undo Hand Off', '撤销已取走'],
     checkAll:   ['Check all', '全部勾选'],
+    readyBtn:   ['Check All & Mark Ready', '全部核对·可取餐'],
+    handBtn:    ['Handed Off', '已取走'],
+    reqLabel:   ['Requests', '备注'],
+    waitMin:    ['m', '分钟'],
+    undoMsg:    ['Order handed off', '订单已取走'],
+    undoBtn:    ['Undo', '撤销'],
+    poReqH:     ['Special requests', '特殊要求'],
+    poItems:    ['items', '项'],
     pickup:     ['Pickup', '取餐'],
     placed:     ['Placed', '下单'],
     notes:      ['Note', '备注'],
@@ -381,7 +418,7 @@ li.hl-kind.on{background:var(--greenSoft)}
     var base = Date.now();
     return [
       { id:'demo-1', num:101, demo:true, name:'Demo Guest A', phone:'(704) 555-0164', pickup:'ASAP · 15–20 min', placed:'5:42 PM', ts: base - 600000,
-        notes:'', status:'open', scenario:true,
+        notes:'', reqs:['duck'], status:'open', scenario:true,
         items:[
           { name:"General Tso's Chicken", zh:'左宗鸡', code:'S1', qty:1, kind:'entree' },
           { name:'Beef w. Broccoli', zh:'芥兰牛', code:'81', qty:1, kind:'entree' },
@@ -517,6 +554,33 @@ li.hl-kind.on{background:var(--greenSoft)}
     Array.prototype.forEach.call($('lang-seg').children, function(b){ b.classList.toggle('on', b.getAttribute('data-lang') === lang); });
   }
 
+  var REQS = {
+    soy:      ['Extra Soy', '多酱油'],
+    duck:     ['Duck Sauce', '鸭酱'],
+    spicy:    ['Spicy', '加辣'],
+    noonions: ['No Onions', '不要洋葱'],
+    utensils: ['Utensils / Napkins', '要餐具/纸巾']
+  };
+  function reqText(k){
+    var r = REQS[k]; if (!r) return esc(k);
+    if (lang === 'zh') return esc(r[1]);
+    if (lang === 'bi') return esc(r[0]) + ' ' + esc(r[1]);
+    return esc(r[0]);
+  }
+  function waitBadge(o, s){
+    if (s === 'done' || !o.ts) return '';
+    var m = Math.max(0, Math.floor((Date.now() - o.ts) / 60000));
+    if (m > 600) return '';
+    var txt = lang === 'zh' ? '⏱ ' + m + '分钟' : '⏱ ' + m + 'm';
+    return '<span class="wait' + (m >= 15 ? ' late' : '') + '">' + txt + '</span>';
+  }
+  function pickupShort(o){
+    var p = o.pickup || '';
+    if (/^ASAP/.test(p)) return lang === 'zh' ? '尽快' : lang === 'bi' ? 'ASAP 尽快' : 'ASAP';
+    if (o.pickupIn) return lang === 'zh' ? o.pickupIn + '分钟后' : 'In ' + o.pickupIn + ' min';
+    return pickupText(p);
+  }
+
   function render(){
     orders = load() || orders;
     var q = $('q').value.trim();
@@ -561,11 +625,12 @@ li.hl-kind.on{background:var(--greenSoft)}
       var cls = 'card' + (s === 'ready' ? ' ready' : '') + (s === 'done' ? ' done' : '') + (newNum && o.num === newNum ? ' is-new' : '');
       var h = '<article class="' + cls + '" data-id="' + esc(o.id) + '">';
       h += '<div class="ch"><div><div class="num">#' + esc(o.num) + '</div><div class="who">' + highlight(o.name || '', q) + '</div><div class="phone">' + highlight(o.phone || '', q) + '</div></div>';
-      h += '<div class="tags">' + (newNum && o.num === newNum ? '<span class="tag new">' + esc(t('newTag')) + '</span>' : '') + (o.demo ? '<span class="tag demo">' + esc(t('demo')) + '</span>' : o.source === 'phone' ? '<span class="tag phone">' + esc(t('phoneTag')) + '</span>' : o.source === 'reorder' ? '<span class="tag reorder">' + esc(t('reorderTag')) + '</span>' : '<span class="tag web">' + esc(t('web')) + '</span>') + '<div class="meta"><span>' + esc(t('pickup')) + ': ' + pickupText(o.pickup) + '</span><br><span>' + esc(t('placed')) + ' ' + esc(o.placed || '') + '</span></div></div></div>';
+      h += '<div class="tags">' + waitBadge(o, s) + (newNum && o.num === newNum ? '<span class="tag new">' + esc(t('newTag')) + '</span>' : '') + (o.demo ? '<span class="tag demo">' + esc(t('demo')) + '</span>' : o.source === 'phone' ? '<span class="tag phone">' + esc(t('phoneTag')) + '</span>' : o.source === 'reorder' ? '<span class="tag reorder">' + esc(t('reorderTag')) + '</span>' : '<span class="tag web">' + esc(t('web')) + '</span>') + '<div class="meta"><span>' + esc(t('pickup')) + ': ' + pickupShort(o) + '</span><br><span>' + esc(t('placed')) + ' ' + esc(o.placed || '') + '</span></div></div></div>';
       if (extras.length){
         var head = t('drinksSides');
         h += '<div class="alert"><span>🥤</span><span>' + esc(head) + ': ' + esc(extraTxt) + '</span></div>';
       }
+      if (o.reqs && o.reqs.length) h += '<div class="reqline"><span class="rl">' + esc(t('reqLabel')) + '</span>' + o.reqs.map(function(k){ return '<span class="reqpill">' + reqText(k) + '</span>'; }).join('') + '</div>';
       if (o.notes) h += '<div class="notes"><b>' + esc(t('notes')) + ':</b> ' + esc(o.notes) + '</div>';
       h += '<ul class="items" aria-label="' + esc(t('verify')) + '">';
       o.items.forEach(function(i, idx){
@@ -579,10 +644,8 @@ li.hl-kind.on{background:var(--greenSoft)}
       h += '<div class="cf"><div class="prog"><div class="bar"><i style="width:' + pct + '%"></i></div><span class="status' + (s === 'ready' ? ' s-ready' : s === 'done' ? ' s-done' : '') + '">' + (s === 'open' ? '' : esc(t('verify')) + ': ') + esc(statusTxt) + '</span></div>';
       h += '<div class="cf-actions">';
       if (s === 'done') h += '<button type="button" data-act="undo">' + esc(t('undo')) + '</button>';
-      else {
-        h += '<button type="button" class="checkall" data-act="all">' + esc(t('checkAll')) + '</button>';
-        h += '<button type="button" class="hand" data-act="hand"' + (s === 'ready' ? '' : ' disabled') + '>' + esc(t('hand')) + '</button>';
-      }
+      else if (s === 'ready') h += '<button type="button" class="hand" data-act="hand">' + esc(t('handBtn')) + '</button>';
+      else h += '<button type="button" class="checkall" data-act="ready">' + esc(t('readyBtn')) + '</button>';
       h += '</div></div></article>';
       return h;
     }).join('');
@@ -600,7 +663,8 @@ li.hl-kind.on{background:var(--greenSoft)}
     var b = e.target.closest('button[data-act]'); if (!b) return;
     var act = b.getAttribute('data-act');
     if (act === 'all'){ var allOn = o.items.every(function(i){ return i.checked; }); o.items.forEach(function(i){ i.checked = !allOn; }); }
-    if (act === 'hand'){ o.status = 'handed'; }
+    if (act === 'ready'){ o.items.forEach(function(i){ i.checked = true; }); }
+    if (act === 'hand'){ o.status = 'handed'; showUndo(o); }
     if (act === 'undo'){ o.status = 'open'; }
     save(orders); render();
   });
@@ -617,6 +681,23 @@ li.hl-kind.on{background:var(--greenSoft)}
     try { localStorage.setItem(LANG_KEY, lang); } catch(x){}
     renderStatic(); render();
   });
+  var undoTimer, undoId = null;
+  function showUndo(o){
+    var el = $('undo-toast');
+    undoId = o.id;
+    $('undo-msg').textContent = '#' + o.num + ' · ' + t('undoMsg');
+    $('undo-btn').textContent = t('undoBtn');
+    el.hidden = false;
+    clearTimeout(undoTimer);
+    undoTimer = setTimeout(function(){ el.hidden = true; undoId = null; }, 6000);
+  }
+  $('undo-btn').onclick = function(){
+    if (!undoId) return;
+    var o = findOrder(undoId);
+    if (o){ o.status = 'open'; save(orders); }
+    $('undo-toast').hidden = true; undoId = null;
+    filter = 'active'; render();
+  };
   var toastTimer;
   function toast(m){ var el = $('toast'); el.textContent = m; el.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(function(){ el.classList.remove('show'); }, 1600); }
   $('btn-reset').onclick = function(){
@@ -770,7 +851,7 @@ li.hl-kind.on{background:var(--greenSoft)}
     var o = {
       id: opts.source + '-' + Date.now() + '-' + Math.floor(Math.random()*1000), num: nextNum2(), demo:false, source: opts.source,
       name: opts.name, phone: fmtPhoneDigits(digits), digits: digits.length === 4 ? '704555' + digits : digits,
-      pickup: 'ASAP · 15–20 min', placed: fmtTime(now), ts: now.getTime(), notes: '', status:'open',
+      pickup: 'ASAP · 15–20 min', placed: fmtTime(now), ts: now.getTime(), notes: '', reqs: (opts.reqs || []).slice(), status:'open',
       items: opts.items.map(function(i){ return { name:i.name, zh:i.zh, code:i.code, qty:i.qty, price:i.price, plus:i.plus || '', kind:i.kind, checked:false }; })
     };
     var a = load() || orders; a.push(o); save(a); orders = a;
@@ -796,8 +877,10 @@ li.hl-kind.on{background:var(--greenSoft)}
 
   // ---------- phone order pad ----------
   var poCart = {};
+  var poReqs = [];
+  var PO_REQS = ['soy','spicy','noonions','duck','utensils'];
   function openPhone(){
-    poCart = {};
+    poCart = {}; poReqs = [];
     $('po-phone').value = ''; $('po-name').value = ''; $('po-err').hidden = true;
     $('po').hidden = false; document.body.style.overflow = 'hidden';
     renderPhone();
@@ -811,7 +894,7 @@ li.hl-kind.on{background:var(--greenSoft)}
     if (lang === 'zh') nm = '<span class="n zh">' + esc(x.zh || x.name) + '</span>';
     else if (lang === 'bi') nm = '<span class="n">' + esc(x.name) + '</span>' + (x.zh ? '<span class="z">' + esc(x.zh) + '</span>' : '');
     else nm = '<span class="n">' + esc(x.name) + '</span>';
-    return '<button type="button" class="tile' + (q ? ' sel' : '') + '" data-pad="' + x.id + '">' + (q ? '<span class="qb">' + q + '</span>' : '') + code + nm + '<span class="p">$' + x.price.toFixed(2) + (x.plus || '') + '</span></button>';
+    return '<div class="tilewrap"><button type="button" class="tile' + (q ? ' sel' : '') + '" data-pad="' + x.id + '">' + (q ? '<span class="qb">×' + q + '</span>' : '') + code + nm + '<span class="p">$' + x.price.toFixed(2) + (x.plus || '') + '</span></button>' + (q ? '<button type="button" class="tminus" data-minus="' + x.id + '" aria-label="Remove one">−</button>' : '') + '</div>';
   }
   function renderPhone(){
     $('po-title').textContent = t('poTitle');
@@ -821,19 +904,21 @@ li.hl-kind.on{background:var(--greenSoft)}
     $('po-dishes-h').textContent = t('poDishes');
     $('po-drinks-h').textContent = t('poDrinks');
     $('po-cart-h').textContent = t('poCart');
+    $('po-req-h').textContent = t('poReqH');
+    $('po-reqs').innerHTML = PO_REQS.map(function(k){ return '<button type="button" data-req="' + k + '" class="' + (poReqs.indexOf(k) >= 0 ? 'on' : '') + '" aria-pressed="' + (poReqs.indexOf(k) >= 0) + '">' + reqText(k) + '</button>'; }).join('');
     $('po-clear').textContent = t('poClear');
     $('po-send').textContent = t('poSend');
     $('po-demo-note').textContent = t('poDemo');
     $('po-dishes').innerHTML = PAD_DISHES.map(tileHtml).join('');
     $('po-drinks').innerHTML = PAD_DRINKS.map(tileHtml).join('');
     var ids = Object.keys(poCart).filter(function(k){ return poCart[k] > 0; });
-    var total = 0, plus = false;
+    var total = 0, plus = false, units = 0;
     $('po-cart').innerHTML = ids.length ? ids.map(function(id){
-      var x = PAD_ALL[id]; total += x.price * poCart[id]; if (x.plus) plus = true;
+      var x = PAD_ALL[id]; total += x.price * poCart[id]; if (x.plus) plus = true; units += poCart[id];
       var nm = lang === 'zh' ? esc(x.zh || x.name) : esc(x.name) + (lang === 'bi' && x.zh ? '<span class="z">' + esc(x.zh) + '</span>' : '');
       return '<div class="row" data-pad="' + id + '"><span class="nm">' + (x.code ? esc(x.code) + ' ' : '') + nm + '</span><span class="qty"><button type="button" data-dec>−</button><span>' + poCart[id] + '</span><button type="button" data-inc>+</button></span><span>$' + (x.price * poCart[id]).toFixed(2) + (x.plus || '') + '</span></div>';
     }).join('') : '<div class="empty">' + esc(t('poEmpty')) + '</div>';
-    $('po-total').textContent = '$' + total.toFixed(2) + (plus ? '+' : '');
+    $('po-total').textContent = '$' + total.toFixed(2) + (plus ? '+' : '') + (units ? ' · ' + units + ' ' + (lang === 'zh' ? '项' : (units === 1 ? 'item' : 'items') + (lang === 'bi' ? ' · 项' : '')) : '');
     $('po-send').disabled = !ids.length;
     var r = findRegular($('po-phone').value);
     $('po-regular').innerHTML = r ? regularHtml(r, 'phone') : '';
@@ -843,8 +928,9 @@ li.hl-kind.on{background:var(--greenSoft)}
   $('po').addEventListener('click', function(e){ if (e.target === $('po')) closePhone(); });
   document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && !$('po').hidden) closePhone(); });
   $('po-phone').addEventListener('input', function(){ renderPhone(); });
-  $('po-dishes').addEventListener('click', function(e){ var b = e.target.closest('[data-pad]'); if (!b) return; var id = b.getAttribute('data-pad'); poCart[id] = (poCart[id] || 0) + 1; renderPhone(); });
-  $('po-drinks').addEventListener('click', function(e){ var b = e.target.closest('[data-pad]'); if (!b) return; var id = b.getAttribute('data-pad'); poCart[id] = (poCart[id] || 0) + 1; renderPhone(); });
+  function padMinus(e){ var m = e.target.closest('[data-minus]'); if (!m) return false; var id = m.getAttribute('data-minus'); poCart[id] = (poCart[id] || 0) - 1; if (poCart[id] <= 0) delete poCart[id]; renderPhone(); return true; }
+  $('po-dishes').addEventListener('click', function(e){ if (padMinus(e)) return; var b = e.target.closest('[data-pad]'); if (!b) return; var id = b.getAttribute('data-pad'); poCart[id] = (poCart[id] || 0) + 1; renderPhone(); });
+  $('po-drinks').addEventListener('click', function(e){ if (padMinus(e)) return; var b = e.target.closest('[data-pad]'); if (!b) return; var id = b.getAttribute('data-pad'); poCart[id] = (poCart[id] || 0) + 1; renderPhone(); });
   $('po-cart').addEventListener('click', function(e){
     var b = e.target.closest('button'); if (!b) return;
     var id = b.closest('[data-pad]').getAttribute('data-pad');
@@ -852,7 +938,8 @@ li.hl-kind.on{background:var(--greenSoft)}
     if (b.hasAttribute('data-dec')) { poCart[id] = (poCart[id] || 0) - 1; if (poCart[id] <= 0) delete poCart[id]; }
     renderPhone();
   });
-  $('po-clear').onclick = function(){ poCart = {}; renderPhone(); };
+  $('po-clear').onclick = function(){ poCart = {}; poReqs = []; renderPhone(); };
+  $('po-reqs').addEventListener('click', function(e){ var b = e.target.closest('[data-req]'); if (!b) return; var k = b.getAttribute('data-req'), i = poReqs.indexOf(k); if (i >= 0) poReqs.splice(i, 1); else poReqs.push(k); renderPhone(); });
   $('po-send').onclick = function(){
     var err = $('po-err'); err.hidden = true;
     var digits = $('po-phone').value.replace(/\D/g, '');
@@ -862,7 +949,7 @@ li.hl-kind.on{background:var(--greenSoft)}
     var r = findRegular(digits);
     var name = $('po-name').value.trim() || (r ? r.name : t('caller') + ' · ' + digits.slice(-4));
     var items = ids.map(function(id){ var x = PAD_ALL[id]; return { name:x.name, zh:x.zh, code:x.code, qty:poCart[id], price:x.price, plus:x.plus || '', kind:x.kind }; });
-    var o = placeOrder({ source:'phone', digits:digits, name:name, items:items });
+    var o = placeOrder({ source:'phone', digits:digits, name:name, items:items, reqs:poReqs });
     closePhone();
     $('q').value = '';
     render();
@@ -872,6 +959,7 @@ li.hl-kind.on{background:var(--greenSoft)}
 
   window.addEventListener('storage', function(e){ if (e.key === ORDERS_KEY) checkIncoming(); });
   setInterval(checkIncoming, 1500);
+  setInterval(function(){ if ($('po').hidden) render(); }, 30000);
 
   window.addEventListener('storage', function(e){ if (e.key === ORDERS_KEY) render(); });
   window.addEventListener('focus', render);
