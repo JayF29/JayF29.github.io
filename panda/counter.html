@@ -1,0 +1,885 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#4E0C0C" />
+<meta name="robots" content="noindex" />
+<title>Panda Chinese Restaurant — Staff Counter Lookup · 柜台查单</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%237A1414'/%3E%3Ctext x='32' y='44' font-family='serif' font-size='32' font-weight='700' fill='%23F2C14E' text-anchor='middle'%3E%E7%86%8A%3C/text%3E%3C/svg%3E" />
+<style>
+:root{
+  --red:#8E1B1B;--red2:#6E1212;--red3:#3E0909;
+  --ivory:#FBF6EC;--card:#FFFDF8;--line:#E8DCC4;--line2:#D6C39F;
+  --gold:#C9962B;--gold2:#E9C46A;--goldSoft:#FBF0D2;
+  --ink:#2B1B14;--muted:#75604F;
+  --green:#1F7A45;--greenSoft:#E3F4E9;
+  --blue:#14497A;--blueSoft:#DCEBFA;
+  --side:#8A4B00;--sideSoft:#FBE3C2;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Helvetica,Arial,"Noto Sans CJK SC","PingFang SC",sans-serif;color:var(--ink);background:var(--ivory);-webkit-font-smoothing:antialiased;line-height:1.4}
+button,input{font:inherit}
+a{color:inherit}
+[hidden]{display:none!important}
+.zh{font-family:"Noto Sans CJK SC","PingFang SC",sans-serif}
+
+.banner{background:var(--red3);color:#F6DFC0;font-size:11px;letter-spacing:.08em;text-transform:uppercase;text-align:center;padding:6px 12px;font-weight:700}
+.banner b{color:var(--gold2)}
+.switch{background:#5A0E0E;padding:7px 10px}
+.switch-inner{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px;background:var(--red3);border:1px solid #6b2222;border-radius:12px;padding:4px}
+.switch a{display:block;text-decoration:none;text-align:center;color:#F1D3B8;padding:6px 4px;border-radius:9px;font-weight:650;font-size:12.5px;line-height:1.2}
+.switch a small{display:block;font-weight:500;font-size:10.5px;opacity:.8}
+.switch a.on{background:#FFFDF8;color:var(--red2)}
+
+.top{background:linear-gradient(160deg,#5A0E0E,#7A1414 60%,#8E1B1B);color:#fff;padding:14px 16px 16px;border-bottom:3px solid var(--gold)}
+.top-in{max-width:1240px;margin:0 auto}
+.toprow{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:11px}
+.seal{flex:0 0 50px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:linear-gradient(145deg,#F6D98A,#DDAE45);color:#6E1212;font-size:17px;font-weight:700;font-family:"Noto Serif CJK SC",serif}
+.brand h1{margin:0;font-size:21px;line-height:1.15;font-family:"Playfair Display",Georgia,"Noto Serif CJK SC",serif}
+.brand .sub{font-size:12.5px;color:#F6DFC0;margin-top:1px}
+.tablet-pill{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.1);border:1px solid rgba(233,196,106,.45);border-radius:999px;padding:5px 11px;font-size:12.5px;color:#FFF4DC;font-weight:600}
+
+.lang{display:flex;align-items:center;gap:8px}
+.lang .ll{font-size:12px;color:#F6DFC0;font-weight:650}
+.lang-seg{display:inline-grid;grid-template-columns:auto auto auto;background:rgba(0,0,0,.25);border:1.5px solid rgba(233,196,106,.6);border-radius:12px;padding:3px;gap:3px}
+.lang-seg button{border:0;background:transparent;color:#FBEBD6;font-weight:750;font-size:15px;padding:8px 16px;border-radius:9px;cursor:pointer;min-height:40px}
+.lang-seg button.on{background:linear-gradient(180deg,#F6D98A,#DDAE45);color:#4E0C0C;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+
+.searchwrap{margin-top:13px;display:flex;gap:10px;align-items:stretch;flex-wrap:wrap}
+.searchbox{flex:1 1 420px;position:relative}
+.searchbox .mag{position:absolute;left:16px;top:50%;transform:translateY(-50%);font-size:22px;opacity:.75}
+.searchbox input{width:100%;height:62px;border-radius:15px;border:3px solid var(--gold2);background:#fff;font-size:24px;font-weight:650;padding:0 52px 0 52px;color:var(--ink);box-shadow:0 8px 22px rgba(0,0,0,.22)}
+.searchbox input::placeholder{color:#9a8572;font-weight:500;font-size:19px}
+.searchbox input:focus{outline:4px solid rgba(246,217,138,.45)}
+.searchbox input::-webkit-search-cancel-button{-webkit-appearance:none;display:none}
+.searchbox .clr{position:absolute;right:10px;top:50%;transform:translateY(-50%);border:0;background:#F1E7D6;color:#5a4436;width:36px;height:36px;border-radius:50%;font-size:20px;cursor:pointer}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+.actions button,.actions a{border-radius:13px;padding:0 15px;min-height:62px;font-weight:700;font-size:14px;cursor:pointer;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;text-decoration:none;line-height:1.2;border:1.5px solid rgba(246,217,138,.55);background:rgba(255,255,255,.08);color:#fff}
+.actions .primary{background:linear-gradient(180deg,#F6D98A,#DDAE45);color:#4E0C0C;border-color:transparent}
+.actions small{font-weight:500;font-size:11.5px;opacity:.85}
+.hint{margin-top:8px;font-size:12.5px;color:#F6DFC0}
+
+.main{max-width:1240px;margin:0 auto;padding:14px 16px 40px}
+.toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.filters{display:flex;gap:6px;flex-wrap:wrap}
+.filters button{border:1.5px solid var(--line2);background:#fff;border-radius:999px;padding:7px 13px;font-weight:650;font-size:13.5px;cursor:pointer;color:var(--ink)}
+.filters button.on{background:var(--red);border-color:var(--red);color:#fff}
+.filters button .n{opacity:.75;margin-left:4px;font-weight:600}
+.result{font-size:13.5px;color:var(--muted);font-weight:600}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(350px,1fr));gap:14px;align-items:start}
+.grid:has(.card:only-child){grid-template-columns:minmax(350px,640px)}
+@media (max-width:1080px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:680px){.ch{flex-wrap:wrap}.tags{flex-direction:row;align-items:center;width:100%;justify-content:flex-start}.meta{text-align:left}.meta br{display:none}.meta{display:flex;gap:12px;flex-wrap:wrap}.meta br{display:none}.grid{grid-template-columns:1fr}.searchbox input{font-size:20px;height:56px}.actions button,.actions a{min-height:48px;flex:1}.toprow{align-items:flex-start}.lang{width:100%;justify-content:space-between}.lang-seg{flex:1;grid-template-columns:1fr 1fr 1fr}.lang-seg button{padding:8px 6px}}
+
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 4px 14px rgba(80,40,10,.06);display:flex;flex-direction:column}
+.card.is-new{border-color:var(--gold);box-shadow:0 0 0 4px rgba(233,196,106,.35),0 6px 18px rgba(80,40,10,.1)}
+.card.ready{border-color:#8CC9A3}
+.card.done{opacity:.72}
+.ch{padding:12px 14px 10px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.num{font-family:"Playfair Display",Georgia,serif;font-weight:800;font-size:28px;color:var(--red2);line-height:1}
+.who{font-weight:750;font-size:17px;margin-top:4px}
+.phone{font-size:15px;white-space:nowrap;color:#4a3428;font-variant-numeric:tabular-nums;letter-spacing:.01em}
+.phone mark{background:#FFE08A;color:inherit;border-radius:4px;padding:0 2px}
+.who mark{background:#FFE08A;color:inherit;border-radius:4px;padding:0 2px}
+.tags{display:flex;flex-direction:column;align-items:flex-end;gap:5px}
+.tag{font-size:10.5px;font-weight:800;letter-spacing:.06em;border-radius:6px;padding:2px 7px;text-transform:uppercase;white-space:nowrap}
+.tag.demo{background:#EFE6F8;color:#55337F}
+.tag.web{background:var(--goldSoft);color:#7a4a00;border:1px solid #E6C878}
+.tag.new{background:var(--red);color:#fff}
+.meta{font-size:12.5px;color:var(--muted);text-align:right;line-height:1.35}
+
+.alert{margin:10px 14px 0;background:linear-gradient(180deg,#FFF4CF,#FFE7A3);border:1.5px solid #E0B23C;border-radius:12px;padding:8px 10px;font-size:13.5px;font-weight:700;color:#6b3f00;display:flex;gap:8px;align-items:flex-start}
+.alert .z{display:block;font-weight:600}
+.notes{margin:8px 14px 0;font-size:13px;background:#F6F1E7;border-radius:10px;padding:6px 10px;color:#4a3428}
+
+.items{list-style:none;margin:8px 0 0;padding:4px 8px}
+.items li{display:flex;align-items:center;gap:10px;padding:8px 6px;border-bottom:1px dashed var(--line);cursor:pointer;border-radius:10px}
+.items li:last-child{border-bottom:0}
+.items li.on{background:var(--greenSoft)}
+.items li .box{flex:0 0 28px;height:28px;border-radius:8px;border:2px solid #B9A68A;background:#fff;display:flex;align-items:center;justify-content:center;font-size:18px;color:#fff;font-weight:800}
+.items li.on .box{background:var(--green);border-color:var(--green)}
+.items li .q{font-weight:800;min-width:26px;font-size:15px}
+.items li .nm{flex:1;font-size:15px;font-weight:600}
+.items li.on .nm{text-decoration:line-through;text-decoration-color:rgba(31,122,69,.55);color:#3d5a48}
+.items li .nm .z{font-family:"Noto Sans CJK SC",sans-serif;color:#8a6a3a;font-weight:500;margin-left:5px}
+.items li.on .nm .z{color:#5d7a68}
+.kind{display:inline-block;font-size:10.5px;font-weight:800;border-radius:6px;padding:2px 6px;margin-left:6px;vertical-align:1px;letter-spacing:.03em}
+.k-drink{background:var(--blueSoft);color:var(--blue);border:1px solid #A9CBEA}
+.k-side{background:var(--sideSoft);color:var(--side);border:1px solid #EBC48A}
+.k-sauce{background:#EFE6F8;color:#55337F;border:1px solid #D3C1EA}
+li.hl-kind{background:#FFF9EA}
+li.hl-kind.on{background:var(--greenSoft)}
+
+.cf{padding:10px 14px 13px;border-top:1px solid var(--line);background:#FDFAF3}
+.prog{display:flex;align-items:center;gap:10px}
+.bar{flex:1;height:9px;border-radius:999px;background:#EDE2CF;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#E0B04A,#C9962B);border-radius:999px;transition:width .2s}
+.card.ready .bar i,.card.done .bar i{background:linear-gradient(90deg,#3E9A63,#1F7A45)}
+.status{font-weight:750;font-size:13.5px;white-space:nowrap}
+.status.s-ready{color:var(--green)}
+.status.s-done{color:var(--muted)}
+.cf-actions{display:flex;gap:8px;margin-top:9px}
+.cf-actions button{flex:1;border-radius:11px;min-height:42px;font-weight:750;font-size:14px;cursor:pointer;border:1.5px solid var(--line2);background:#fff;color:var(--ink)}
+.cf-actions .hand{background:linear-gradient(180deg,#2E8B57,#1F7A45);border-color:transparent;color:#fff}
+.cf-actions .hand:disabled{background:#E6E0D4;color:#9a8c7c;cursor:not-allowed}
+.cf-actions .checkall{flex:0 0 auto;padding:0 12px;font-size:13px}
+
+.empty{grid-column:1/-1;text-align:center;padding:40px 16px;background:#fff;border:1.5px dashed var(--line2);border-radius:18px;color:var(--muted)}
+.empty b{display:block;color:var(--ink);font-size:17px;margin-bottom:4px}
+.legend{margin-top:18px;display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);align-items:center}
+.toast{position:fixed;left:50%;transform:translateX(-50%);top:14px;background:#2B1B14;color:#fff;padding:10px 16px;border-radius:999px;font-size:13.5px;z-index:90;box-shadow:0 8px 20px rgba(0,0,0,.25);opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.show{opacity:1}
+
+/* upgrades: phone order pad, regulars, sound */
+.sound-btn{border:1.5px solid rgba(246,217,138,.55);background:rgba(255,255,255,.08);color:#fff;border-radius:999px;padding:6px 12px;font-size:12.5px;font-weight:700;cursor:pointer;min-height:36px}
+.sound-btn.off{opacity:.75}
+.sync-note{margin-top:8px;font-size:11.5px;color:#F0CFA8}
+.actions .phonebtn{background:linear-gradient(180deg,#F6D98A,#DDAE45);color:#4E0C0C;border-color:transparent}
+.actions .phonebtn span{font-size:15px}
+.regular{margin:0 0 12px;background:linear-gradient(180deg,#FFF4CF,#FFE7A3);border:2px solid #D9A62E;border-radius:16px;padding:12px 14px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;box-shadow:0 4px 14px rgba(160,110,10,.15)}
+.regular .ricon{flex:0 0 42px;height:42px;border-radius:12px;background:#fff;display:flex;align-items:center;justify-content:center;font-size:22px;border:1px solid #E6C878}
+.regular .rbody{flex:1 1 320px;min-width:0}
+.regular .rtitle{font-weight:800;color:#6b3f00;font-size:15px}
+.regular .rname{font-weight:700;font-size:14px;margin-top:1px}
+.regular .rusual{font-size:13.5px;margin-top:3px;color:#3d2a10}
+.regular .rusual b{color:#6b3f00}
+.regular .rdemo{display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:.06em;border-radius:6px;padding:1px 6px;background:#EFE6F8;color:#55337F;margin-left:6px;vertical-align:1px}
+.regular button{border:0;border-radius:12px;padding:12px 16px;font-weight:800;font-size:15px;cursor:pointer;background:linear-gradient(180deg,#9E2323,#741313);color:#fff;min-height:48px;box-shadow:0 6px 16px rgba(122,20,20,.28)}
+.tag.phone{background:#E3F4E9;color:#1F7A45;border:1px solid #A9D8BA}
+.tag.reorder{background:#FBF0D2;color:#7a4a00;border:1px solid #E6C878}
+
+.po-overlay{position:fixed;inset:0;background:rgba(40,12,8,.55);z-index:100;display:flex;justify-content:flex-end}
+.po{background:var(--ivory);width:min(720px,100%);height:100%;overflow:auto;box-shadow:-10px 0 40px rgba(0,0,0,.3);display:flex;flex-direction:column}
+.po-h{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 18px;background:linear-gradient(160deg,#5A0E0E,#8E1B1B);color:#fff;border-bottom:3px solid var(--gold);position:sticky;top:0;z-index:2}
+.po-h h2{margin:0;font-family:"Playfair Display",Georgia,"Noto Serif CJK SC",serif;font-size:22px}
+.po-h .x{border:0;background:rgba(255,255,255,.15);color:#fff;width:38px;height:38px;border-radius:10px;font-size:22px;cursor:pointer}
+.po-b{padding:14px 18px 18px;flex:1}
+.po-fields{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.po label{display:block;font-size:12.5px;font-weight:750;margin-bottom:4px;color:#4a3428}
+.po input.t{width:100%;border:2px solid var(--line2);background:#fff;border-radius:12px;padding:11px 12px;font-size:20px;font-weight:650}
+.po input.t:focus{outline:3px solid #F1D48A;border-color:var(--gold)}
+.po .regular{margin:12px 0 0}
+.po-sec{margin-top:14px}
+.po-sec h3{margin:0 0 7px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--red2);font-weight:800}
+.po-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.po-grid.drinks{grid-template-columns:repeat(4,1fr);background:linear-gradient(180deg,#FFF4CF,#FFE7A3);border:2px solid #D9A62E;border-radius:14px;padding:8px}
+.po-sec.drinksec h3{color:#6b3f00}
+.tile{position:relative;border:1.5px solid var(--line2);background:#fff;border-radius:12px;padding:9px 8px;min-height:64px;cursor:pointer;text-align:left;display:flex;flex-direction:column;justify-content:center;gap:2px}
+.tile .c{font-size:11px;color:var(--muted);font-weight:700}
+.tile .n{font-weight:700;font-size:14px;line-height:1.2}
+.tile .z{font-family:"Noto Sans CJK SC",sans-serif;color:#8a6a3a;font-size:13px}
+.tile .p{font-size:12px;color:var(--red2);font-weight:700}
+.tile .qb{position:absolute;top:-7px;right:-6px;background:var(--red);color:#fff;border-radius:999px;min-width:24px;height:24px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;padding:0 6px;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+.tile.sel{border-color:var(--red);background:#FFF6F0;box-shadow:0 0 0 2px rgba(142,27,27,.18)}
+.drinks .tile{border-color:#E0B84E}
+.po-cart{margin-top:14px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:8px 12px}
+.po-cart .row{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px dashed var(--line);font-size:14.5px}
+.po-cart .row:last-child{border-bottom:0}
+.po-cart .row .nm{flex:1;font-weight:650}
+.po-cart .row .nm .z{font-family:"Noto Sans CJK SC",sans-serif;color:#8a6a3a;font-weight:500;margin-left:4px}
+.po-cart .qty{display:flex;align-items:center;gap:6px}
+.po-cart .qty button{width:32px;height:32px;border-radius:9px;border:1px solid var(--line2);background:#fff;font-size:18px;font-weight:700;color:var(--red2);cursor:pointer}
+.po-cart .empty{color:var(--muted);font-size:13.5px;padding:6px 0}
+.po-f{position:sticky;bottom:0;background:var(--ivory);border-top:1px solid var(--line);padding:10px 18px calc(12px + env(safe-area-inset-bottom));display:flex;gap:10px;align-items:center}
+.po-f .tot{flex:1;font-weight:750}
+.po-f .tot small{display:block;font-weight:500;color:var(--muted);font-size:11.5px}
+.po-f button{border-radius:12px;min-height:50px;padding:0 18px;font-weight:800;font-size:15px;cursor:pointer;border:1.5px solid var(--line2);background:#fff}
+.po-f .send{background:linear-gradient(180deg,#9E2323,#741313);color:#fff;border-color:transparent}
+.po-f .send:disabled{background:#E6E0D4;color:#9a8c7c;cursor:not-allowed}
+.po .err{color:#A11;font-size:12.5px;margin-top:6px}
+@media (max-width:680px){.po-f{flex-wrap:wrap}.po-f .tot{flex:1 1 100%}.po-f .tot small{display:inline}.po-f button{flex:1;padding:6px 8px;font-size:14px;line-height:1.25}.po-grid{grid-template-columns:repeat(2,1fr)}.po-grid.drinks{grid-template-columns:repeat(2,1fr)}.po-fields{grid-template-columns:1fr}.actions .phonebtn{flex-basis:100%}}
+</style>
+</head>
+<body>
+<div class="banner">Interactive preview for <b>Panda Chinese Restaurant</b> · Staff screen demo · Sample orders are marked DEMO</div>
+<nav class="switch" aria-label="Preview pages">
+  <div class="switch-inner">
+    <a href="index.html" data-t="navCustomer">Customer QR Menu<small>顾客点餐</small></a>
+    <a href="counter.html" class="on" aria-current="page" data-t="navCounter">Staff Counter Lookup<small>柜台查单 · EN / 中文</small></a>
+    <a href="why.html" data-t="navWhy">Why This Helps<small>3 quick fixes</small></a>
+  </div>
+</nav>
+
+<header class="top">
+  <div class="top-in">
+    <div class="toprow">
+      <div class="brand">
+        <div class="seal zh" aria-hidden="true">熊猫</div>
+        <div>
+          <h1 id="h-title">Counter Order Lookup &amp; Bag Check</h1>
+          <div class="sub">Panda Chinese Restaurant · 104 Stanford Rd, Lincolnton</div>
+        </div>
+      </div>
+      <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+        <button type="button" class="sound-btn" id="sound-btn" aria-pressed="true">🔔 Sound On</button>
+        <span class="tablet-pill" id="tablet-pill">📱 Runs in the browser on your current tablet · 零新设备</span>
+        <div class="lang" role="group" aria-label="Language">
+          <span class="ll" id="lang-label">Language</span>
+          <div class="lang-seg" id="lang-seg">
+            <button type="button" data-lang="en">English</button>
+            <button type="button" data-lang="zh" class="zh">中文</button>
+            <button type="button" data-lang="bi">EN + 中文</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="searchwrap">
+      <div class="searchbox">
+        <span class="mag" aria-hidden="true">🔎</span>
+        <input id="q" type="search" inputmode="search" autocomplete="off" placeholder="Search phone or name" aria-label="Search phone or name" />
+        <button class="clr" id="clr" type="button" aria-label="Clear search" hidden>×</button>
+      </div>
+      <div class="actions">
+        <button type="button" class="phonebtn" id="btn-phone"><span id="btn-phone-t">📞 + Phone Order</span></button>
+        <a class="primary" href="index.html" id="btn-test"><span>+ Place Test Order</span><small id="btn-test-zh">下测试单</small></a>
+        <button type="button" id="btn-reset"><span id="btn-reset-t">↺ Reset Demo Orders</span><small id="btn-reset-zh">重置演示订单</small></button>
+      </div>
+    </div>
+    <div class="hint" id="hint">Type the last 4 digits of the phone number, the full number, or a name. Results filter as you type.</div>
+    <div class="sync-note" id="sync-note"></div>
+  </div>
+</header>
+
+<main class="main">
+  <div class="toolbar">
+    <div class="filters" id="filters">
+      <button type="button" data-f="active" class="on"></button>
+      <button type="button" data-f="ready"></button>
+      <button type="button" data-f="done"></button>
+      <button type="button" data-f="all"></button>
+    </div>
+    <div class="result" id="result"></div>
+  </div>
+  <div id="regular-slot"></div>
+  <div class="grid" id="grid"></div>
+  <div class="legend">
+    <span><span class="kind k-drink">🥤 DRINK · 饮料</span></span>
+    <span><span class="kind k-side">SIDE · 小食</span></span>
+    <span><span class="kind k-sauce">SAUCE · 酱汁</span></span>
+    <span id="legend-t">Tap each item as it goes in the bag. Demo data only.</span>
+  </div>
+</main>
+
+<div class="po-overlay" id="po" hidden>
+  <div class="po" role="dialog" aria-modal="true" aria-labelledby="po-title">
+    <div class="po-h"><h2 id="po-title">📞 Phone Order</h2><button type="button" class="x" id="po-close" aria-label="Close">×</button></div>
+    <div class="po-b">
+      <div class="po-fields">
+        <div><label for="po-phone" id="po-phone-l">Caller phone (last 4 or full)</label><input class="t" id="po-phone" type="tel" inputmode="tel" autocomplete="off" placeholder="0164" /></div>
+        <div><label for="po-name" id="po-name-l">Name (optional)</label><input class="t" id="po-name" autocomplete="off" placeholder="Name" /></div>
+      </div>
+      <div class="err" id="po-err" hidden></div>
+      <div id="po-regular"></div>
+      <div class="po-sec"><h3 id="po-dishes-h">Top dishes · tap to add</h3><div class="po-grid" id="po-dishes"></div></div>
+      <div class="po-sec drinksec"><h3 id="po-drinks-h">🥤 Drinks &amp; Sides</h3><div class="po-grid drinks" id="po-drinks"></div></div>
+      <div class="po-sec"><h3 id="po-cart-h">This order</h3><div class="po-cart" id="po-cart"></div></div>
+    </div>
+    <div class="po-f">
+      <div class="tot"><span id="po-total">$0.00</span><small id="po-demo-note">Demo only · no real order</small></div>
+      <button type="button" id="po-clear">Clear</button>
+      <button type="button" class="send" id="po-send">Add to Bag-Check Board</button>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function(){
+  var ORDERS_KEY = 'pandaLincolnton.orders.v1';
+  var SEED_KEY = 'pandaLincolnton.seeded.v1';
+  var LANG_KEY = 'pandaLincolnton.lang.v1';
+
+  var T = {
+    title:      ['Counter Order Lookup & Bag Check', '柜台查单与核对打包'],
+    tablet:     ['📱 Runs in the browser on your current tablet · Zero new hardware', '📱 在您现有的平板上用浏览器即可运行 · 无需购买新设备'],
+    langLabel:  ['Language', '语言'],
+    ph:         ['Search phone or name', '输入电话或姓名'],
+    hint:       ['Type the last 4 digits of the phone number, the full number, or a name. Results filter as you type.', '输入电话号码后4位、完整电话号码或姓名，结果即时显示。'],
+    test:       ['+ Place Test Order', '+ 下测试单'],
+    reset:      ['↺ Reset Demo Orders', '↺ 重置演示订单'],
+    fActive:    ['Open orders', '待取订单'],
+    fReady:     ['Ready for Pickup', '可取餐'],
+    fDone:      ['Handed Off', '已取走'],
+    fAll:       ['All', '全部'],
+    verify:     ['Verify Bag', '核对打包'],
+    drinksSides:['Check drinks & sides before handing off', '取餐前请核对饮料和小食'],
+    drink:      ['🥤 DRINK', '饮料'],
+    side:       ['SIDE', '小食'],
+    sauce:      ['SAUCE', '酱汁'],
+    verified:   ['{a} of {b} items verified', '已核对 {a}/{b} 项'],
+    ready:      ['Ready for Pickup', '可取餐'],
+    done:       ['Handed Off', '已取走'],
+    hand:       ['Mark Handed Off', '标记已取走'],
+    undo:       ['Undo Hand Off', '撤销已取走'],
+    checkAll:   ['Check all', '全部勾选'],
+    pickup:     ['Pickup', '取餐'],
+    placed:     ['Placed', '下单'],
+    notes:      ['Note', '备注'],
+    demo:       ['DEMO', '演示'],
+    web:        ['QR MENU ORDER', '扫码订单'],
+    newTag:     ['NEW', '新订单'],
+    none:       ['No orders match', '没有找到订单'],
+    noneSub:    ['Try the last 4 digits of the phone number, or clear the search.', '请试试电话号码后4位，或清除搜索。'],
+    showing:    ['Showing {a} of {b} orders', '显示 {a} / {b} 个订单'],
+    legend:     ['Tap each item as it goes in the bag. Demo data only.', '每放入一样就点一下勾选。仅为演示数据。'],
+    resetDone:  ['Demo orders reset', '演示订单已重置'],
+    asap:       ['ASAP · 15–20 min', '尽快 · 15–20分钟'],
+    navCustomer:['Customer QR Menu', '顾客点餐'],
+    navCounter: ['Staff Counter Lookup', '柜台查单'],
+    navWhy:     ['Why This Helps', '为什么有帮助'],
+    phoneBtn:   ['📞 + Phone Order', '+ 电话点单'],
+    soundOn:    ['🔔 Sound On', '🔔 提示音开'],
+    soundOff:   ['🔕 Sound Off', '🔕 提示音关'],
+    syncNote:   ['☁️ Live setup: customer phone orders sync to this counter tablet over a free-tier cloud connection · still $0/month. In this preview, orders sync between pages on the same device.', '☁️ 正式版：顾客用手机下的订单通过免费云端连接同步到柜台平板 · 仍然每月 $0。此预览中，订单在同一设备的页面之间同步。'],
+    phoneTag:   ['PHONE ORDER', '电话单'],
+    reorderTag: ['REGULAR REORDER', '老顾客重点'],
+    regular:    ['Regular Customer', '老顾客'],
+    usual:      ['Usual Order', '常点菜单'],
+    reorder:    ['⚡ 1-Tap Reorder', '一键重点'],
+    poTitle:    ['📞 Phone Order', '📞 电话点单'],
+    poPhone:    ['Caller phone (last 4 or full)', '来电电话（后4位或完整号码）'],
+    poName:     ['Name (optional)', '姓名（可选）'],
+    namePh:     ['Name', '姓名'],
+    poDishes:   ['Top dishes · tap to add', '热门菜品 · 点击添加'],
+    poDrinks:   ['🥤 Drinks & Sides', '🥤 饮料与配菜'],
+    poCart:     ['This order', '本单内容'],
+    poEmpty:    ['Tap dishes above to add them.', '点击上方菜品添加。'],
+    poClear:    ['Clear', '清空'],
+    poSend:     ['Add to Bag-Check Board', '加入打包板'],
+    poDemo:     ['Demo only · no real order', '仅演示 · 非真实订单'],
+    poNeedPhone:['Enter the caller phone number (at least the last 4 digits).', '请输入来电电话（至少后4位）。'],
+    poNeedItems:['Tap at least one dish, drink, or side.', '请至少选择一个菜品、饮料或配菜。'],
+    poAdded:    ['Phone order #{n} added to the board', '电话单 #{n} 已加入'],
+    reAdded:    ['Usual order #{n} added for {name}', '{name} 的常点菜单 #{n} 已加入'],
+    caller:     ['Phone caller', '来电顾客']
+  };
+
+  var lang = 'en';
+  try { lang = localStorage.getItem(LANG_KEY) || 'en'; } catch(e){}
+  var params = new URLSearchParams(location.search);
+  if (params.get('lang')) lang = params.get('lang');
+  if (['en','zh','bi'].indexOf(lang) < 0) lang = 'en';
+
+  function t(key, vars){
+    var pair = T[key] || [key, key];
+    var s;
+    if (lang === 'zh') s = pair[1];
+    else if (lang === 'bi') s = pair[0] === pair[1] ? pair[0] : pair[0] + ' · ' + pair[1];
+    else s = pair[0];
+    if (vars) Object.keys(vars).forEach(function(k){ s = s.split('{' + k + '}').join(vars[k]); });
+    return s;
+  }
+  function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+
+  // Demo pickup orders — sample data only, fictional 555 phone numbers.
+  function demoOrders(){
+    var base = Date.now();
+    return [
+      { id:'demo-1', num:101, demo:true, name:'Demo Guest A', phone:'(704) 555-0164', pickup:'ASAP · 15–20 min', placed:'5:42 PM', ts: base - 600000,
+        notes:'', status:'open', scenario:true,
+        items:[
+          { name:"General Tso's Chicken", zh:'左宗鸡', code:'S1', qty:1, kind:'entree' },
+          { name:'Beef w. Broccoli', zh:'芥兰牛', code:'81', qty:1, kind:'entree' },
+          { name:'Pork Egg Roll', zh:'春卷', code:'1', qty:2, kind:'side' },
+          { name:'16 Drink', zh:'16oz', code:'', qty:1, kind:'drink' }
+        ]},
+      { id:'demo-2', num:102, demo:true, name:'Demo Guest B', phone:'(704) 555-0192', pickup:'Scheduled · 6:15 PM', placed:'5:48 PM', ts: base - 480000,
+        notes:'', status:'open',
+        items:[
+          { name:'Sesame Chicken', zh:'芝麻鸡', code:'S2', qty:1, kind:'entree' },
+          { name:'Chicken Lo Mein', zh:'鸡捞面', code:'43', qty:1, kind:'entree' },
+          { name:'Crab Rangoon (8)', zh:'蟹角', code:'10', qty:1, kind:'side' },
+          { name:'Bottle soda', zh:'瓶装汽水', code:'', qty:2, kind:'drink' }
+        ]},
+      { id:'demo-3', num:103, demo:true, name:'Demo Guest C', phone:'(704) 555-0137', pickup:'ASAP · 15–20 min', placed:'5:51 PM', ts: base - 360000,
+        notes:'', status:'open',
+        items:[
+          { name:'Chicken Fried Rice', zh:'鸡炒饭', code:'33', qty:1, kind:'entree' },
+          { name:'Steamed Dumplings (8)', zh:'水饺', code:'4', qty:1, kind:'side' },
+          { name:'2oz Shrimp Sauce', zh:'虾汁(2oz)', code:'', qty:1, kind:'sauce' }
+        ]},
+      { id:'demo-4', num:104, demo:true, name:'Demo Guest D', phone:'(704) 555-0185', pickup:'Scheduled · 6:30 PM', placed:'5:55 PM', ts: base - 240000,
+        notes:'', status:'open',
+        items:[
+          { name:'Mongolian Beef', zh:'蒙古牛', code:'S7', qty:1, kind:'entree' },
+          { name:'House Lo Mein', zh:'本楼捞面', code:'46', qty:1, kind:'entree' },
+          { name:'Gallon Tea', zh:'一加仑茶', code:'', qty:1, kind:'drink' }
+        ]},
+      { id:'demo-5', num:105, demo:true, name:'Demo Guest E', phone:'(704) 555-0118', pickup:'ASAP · 15–20 min', placed:'5:58 PM', ts: base - 120000,
+        notes:'', status:'open',
+        items:[
+          { name:"Lunch Special L1 General Tso's Chicken", zh:'午餐特价 左宗鸡', code:'L1', qty:2, kind:'entree' },
+          { name:'Pan Fried Dumplings (8)', zh:'锅贴', code:'5', qty:1, kind:'side' }
+        ]}
+    ].map(function(o){ o.digits = o.phone.replace(/\D/g,''); o.items.forEach(function(i){ i.checked = false; }); return o; });
+  }
+
+  function load(){ try { return JSON.parse(localStorage.getItem(ORDERS_KEY) || 'null'); } catch(e){ return null; } }
+  function save(a){ try { localStorage.setItem(ORDERS_KEY, JSON.stringify(a)); } catch(e){} }
+  function ensureSeeded(){
+    var a = load();
+    var seeded = false; try { seeded = localStorage.getItem(SEED_KEY) === '1'; } catch(e){}
+    if (!a || !seeded){
+      var web = (a || []).filter(function(o){ return !o.demo; });
+      a = demoOrders().concat(web);
+      save(a);
+      try { localStorage.setItem(SEED_KEY, '1'); } catch(e){}
+    }
+    return a;
+  }
+  var orders = ensureSeeded();
+
+  var $ = function(id){ return document.getElementById(id); };
+  var filter = 'active';
+  var newNum = params.get('new') ? parseInt(params.get('new'), 10) : null;
+  if (params.get('q')) $('q').value = params.get('q');
+
+  function itemName(i){
+    var code = i.code ? '<span style="color:var(--muted);font-weight:600;font-size:12.5px;margin-right:4px">' + esc(i.code) + '</span>' : '';
+    var en = esc(i.name), zh = i.zh ? esc(i.zh) : '';
+    if (lang === 'zh') return code + (zh || en);
+    if (lang === 'bi' && zh) return code + en + '<span class="z">' + zh + '</span>';
+    return code + en;
+  }
+  function pickupText(p){
+    if (lang === 'en' || !p) return esc(p);
+    var z = p.indexOf('ASAP') === 0 ? '尽快' : p.replace('Scheduled', '预约');
+    return lang === 'zh' ? esc(z) : esc(p) + ' · ' + esc(z);
+  }
+
+  function counts(o){
+    var units = o.items.length;
+    var done = o.items.filter(function(i){ return i.checked; }).length;
+    return { done: done, total: units };
+  }
+  function stateOf(o){
+    if (o.status === 'handed') return 'done';
+    var c = counts(o);
+    return c.total > 0 && c.done === c.total ? 'ready' : 'open';
+  }
+
+  function highlight(text, q){
+    var safe = esc(text);
+    if (!q) return safe;
+    var digitsQ = q.replace(/\D/g, '');
+    if (digitsQ && /^[\d\s()+-]+$/.test(q)){
+      // highlight matching digits inside formatted phone
+      var idxMap = [], d = '';
+      for (var i = 0; i < text.length; i++){ if (/\d/.test(text[i])){ idxMap.push(i); d += text[i]; } }
+      var at = d.indexOf(digitsQ);
+      if (at < 0) return safe;
+      var s = idxMap[at], e = idxMap[at + digitsQ.length - 1];
+      return esc(text.slice(0, s)) + '<mark>' + esc(text.slice(s, e + 1)) + '</mark>' + esc(text.slice(e + 1));
+    }
+    var p = text.toLowerCase().indexOf(q.toLowerCase());
+    if (p < 0) return safe;
+    return esc(text.slice(0, p)) + '<mark>' + esc(text.slice(p, p + q.length)) + '</mark>' + esc(text.slice(p + q.length));
+  }
+
+  function matches(o, q){
+    if (!q) return true;
+    var digitsQ = q.replace(/\D/g, '');
+    if (digitsQ && /^[\d\s()+-]+$/.test(q)){
+      if ((o.digits || '').indexOf(digitsQ) >= 0) return true;
+      if (String(o.num).indexOf(digitsQ) >= 0) return true;
+      return false;
+    }
+    return (o.name || '').toLowerCase().indexOf(q.toLowerCase()) >= 0;
+  }
+
+  function renderStatic(){
+    document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+    $('h-title').textContent = t('title');
+    $('tablet-pill').textContent = lang === 'en' ? '📱 Runs in the browser on your current tablet · Zero new hardware' : (lang === 'zh' ? T.tablet[1] : '📱 Runs in the browser on your current tablet · 在您现有的平板上运行 · 无需新设备');
+    $('lang-label').textContent = t('langLabel');
+    $('q').placeholder = (lang === 'bi' && window.innerWidth <= 680) ? 'Phone or name · 电话或姓名' : t('ph');
+    $('hint').textContent = t('hint');
+    $('btn-test').querySelector('span').textContent = t('test');
+    $('btn-test-zh').hidden = true;
+    $('btn-reset-t').textContent = t('reset');
+    $('btn-reset-zh').hidden = true;
+    $('legend-t').textContent = t('legend');
+    $('btn-phone-t').textContent = t('phoneBtn');
+    $('sync-note').textContent = t('syncNote');
+    updateSoundBtn();
+    if (!$('po').hidden) renderPhone();
+    renderRegular();
+    Array.prototype.forEach.call(document.querySelectorAll('[data-t]'), function(a){
+      var key = a.getAttribute('data-t');
+      a.childNodes[0].nodeValue = lang === 'bi' ? T[key][0] : t(key);
+      var sm = a.querySelector('small'); if (sm) sm.hidden = lang !== 'en';
+    });
+    Array.prototype.forEach.call($('lang-seg').children, function(b){ b.classList.toggle('on', b.getAttribute('data-lang') === lang); });
+  }
+
+  function render(){
+    orders = load() || orders;
+    var q = $('q').value.trim();
+    $('clr').hidden = !q;
+    var pool = orders.filter(function(o){ return matches(o, q); });
+    var byState = { open:0, ready:0, done:0 };
+    pool.forEach(function(o){ byState[stateOf(o)]++; });
+    var fbtn = $('filters').children;
+    fbtn[0].innerHTML = esc(t('fActive')) + '<span class="n">' + (byState.open + byState.ready) + '</span>';
+    fbtn[1].innerHTML = esc(t('fReady')) + '<span class="n">' + byState.ready + '</span>';
+    fbtn[2].innerHTML = esc(t('fDone')) + '<span class="n">' + byState.done + '</span>';
+    fbtn[3].innerHTML = esc(t('fAll')) + '<span class="n">' + pool.length + '</span>';
+    Array.prototype.forEach.call(fbtn, function(b){ b.classList.toggle('on', b.getAttribute('data-f') === filter); });
+
+    var list = pool.filter(function(o){
+      var s = stateOf(o);
+      if (q) return filter === 'all' || filter === 'active' ? true : s === filter; // searching shows matches in any state except when a specific state tab is picked
+      if (filter === 'all') return true;
+      if (filter === 'active') return s !== 'done';
+      return s === filter;
+    });
+    // newest web orders first, then demo orders by number
+    list.sort(function(a, b){
+      if (!!a.demo !== !!b.demo) return a.demo ? 1 : -1;
+      if (!a.demo) return (b.ts || 0) - (a.ts || 0);
+      return a.num - b.num;
+    });
+    $('result').textContent = t('showing', { a: list.length, b: orders.length });
+    renderRegular();
+
+    if (!list.length){
+      $('grid').innerHTML = '<div class="empty"><b>' + esc(t('none')) + '</b>' + esc(t('noneSub')) + '</div>';
+      return;
+    }
+    $('grid').innerHTML = list.map(function(o){
+      var s = stateOf(o), c = counts(o);
+      var extras = o.items.filter(function(i){ return i.kind && i.kind !== 'entree'; });
+      var extraTxt = extras.map(function(i){
+        var nm = lang === 'zh' ? (i.zh || i.name) : (lang === 'bi' && i.zh ? i.name + ' ' + i.zh : i.name);
+        return (i.qty > 1 ? i.qty + '× ' : '') + nm;
+      }).join(' · ');
+      var cls = 'card' + (s === 'ready' ? ' ready' : '') + (s === 'done' ? ' done' : '') + (newNum && o.num === newNum ? ' is-new' : '');
+      var h = '<article class="' + cls + '" data-id="' + esc(o.id) + '">';
+      h += '<div class="ch"><div><div class="num">#' + esc(o.num) + '</div><div class="who">' + highlight(o.name || '', q) + '</div><div class="phone">' + highlight(o.phone || '', q) + '</div></div>';
+      h += '<div class="tags">' + (newNum && o.num === newNum ? '<span class="tag new">' + esc(t('newTag')) + '</span>' : '') + (o.demo ? '<span class="tag demo">' + esc(t('demo')) + '</span>' : o.source === 'phone' ? '<span class="tag phone">' + esc(t('phoneTag')) + '</span>' : o.source === 'reorder' ? '<span class="tag reorder">' + esc(t('reorderTag')) + '</span>' : '<span class="tag web">' + esc(t('web')) + '</span>') + '<div class="meta"><span>' + esc(t('pickup')) + ': ' + pickupText(o.pickup) + '</span><br><span>' + esc(t('placed')) + ' ' + esc(o.placed || '') + '</span></div></div></div>';
+      if (extras.length){
+        var head = t('drinksSides');
+        h += '<div class="alert"><span>🥤</span><span>' + esc(head) + ': ' + esc(extraTxt) + '</span></div>';
+      }
+      if (o.notes) h += '<div class="notes"><b>' + esc(t('notes')) + ':</b> ' + esc(o.notes) + '</div>';
+      h += '<ul class="items" aria-label="' + esc(t('verify')) + '">';
+      o.items.forEach(function(i, idx){
+        var k = i.kind || 'entree';
+        var badge = k === 'drink' ? '<span class="kind k-drink">' + esc(t('drink')) + '</span>' : k === 'side' ? '<span class="kind k-side">' + esc(t('side')) + '</span>' : k === 'sauce' ? '<span class="kind k-sauce">' + esc(t('sauce')) + '</span>' : '';
+        h += '<li class="' + (i.checked ? 'on ' : '') + (k !== 'entree' ? 'hl-kind' : '') + '" data-idx="' + idx + '" role="checkbox" aria-checked="' + !!i.checked + '" tabindex="0"><span class="box">' + (i.checked ? '✓' : '') + '</span><span class="q">' + esc(i.qty) + '×</span><span class="nm">' + itemName(i) + badge + '</span></li>';
+      });
+      h += '</ul>';
+      var statusTxt = s === 'done' ? t('done') : s === 'ready' ? '✓ ' + t('ready') : t('verified', { a: c.done, b: c.total });
+      var pct = c.total ? Math.round(c.done / c.total * 100) : 0;
+      h += '<div class="cf"><div class="prog"><div class="bar"><i style="width:' + pct + '%"></i></div><span class="status' + (s === 'ready' ? ' s-ready' : s === 'done' ? ' s-done' : '') + '">' + (s === 'open' ? '' : esc(t('verify')) + ': ') + esc(statusTxt) + '</span></div>';
+      h += '<div class="cf-actions">';
+      if (s === 'done') h += '<button type="button" data-act="undo">' + esc(t('undo')) + '</button>';
+      else {
+        h += '<button type="button" class="checkall" data-act="all">' + esc(t('checkAll')) + '</button>';
+        h += '<button type="button" class="hand" data-act="hand"' + (s === 'ready' ? '' : ' disabled') + '>' + esc(t('hand')) + '</button>';
+      }
+      h += '</div></div></article>';
+      return h;
+    }).join('');
+  }
+
+  function findOrder(id){ orders = load() || orders; return orders.filter(function(o){ return o.id === id; })[0]; }
+
+  $('grid').addEventListener('click', function(e){
+    var card = e.target.closest('.card'); if (!card) return;
+    var o = findOrder(card.getAttribute('data-id')); if (!o) return;
+    var li = e.target.closest('li[data-idx]');
+    if (li && o.status !== 'handed'){
+      var it = o.items[+li.getAttribute('data-idx')]; it.checked = !it.checked; save(orders); render(); return;
+    }
+    var b = e.target.closest('button[data-act]'); if (!b) return;
+    var act = b.getAttribute('data-act');
+    if (act === 'all'){ var allOn = o.items.every(function(i){ return i.checked; }); o.items.forEach(function(i){ i.checked = !allOn; }); }
+    if (act === 'hand'){ o.status = 'handed'; }
+    if (act === 'undo'){ o.status = 'open'; }
+    save(orders); render();
+  });
+  $('grid').addEventListener('keydown', function(e){
+    if ((e.key === ' ' || e.key === 'Enter') && e.target.matches('li[data-idx]')){ e.preventDefault(); e.target.click(); }
+  });
+
+  $('q').addEventListener('input', render);
+  $('clr').onclick = function(){ $('q').value = ''; render(); $('q').focus(); };
+  $('filters').addEventListener('click', function(e){ var b = e.target.closest('button'); if (!b) return; filter = b.getAttribute('data-f'); render(); });
+  $('lang-seg').addEventListener('click', function(e){
+    var b = e.target.closest('button'); if (!b) return;
+    lang = b.getAttribute('data-lang');
+    try { localStorage.setItem(LANG_KEY, lang); } catch(x){}
+    renderStatic(); render();
+  });
+  var toastTimer;
+  function toast(m){ var el = $('toast'); el.textContent = m; el.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(function(){ el.classList.remove('show'); }, 1600); }
+  $('btn-reset').onclick = function(){
+    orders = demoOrders(); save(orders);
+    try { localStorage.setItem(SEED_KEY, '1'); localStorage.setItem('pandaLincolnton.seq.v1', JSON.stringify(105)); } catch(e){}
+    $('q').value = ''; filter = 'active'; newNum = null; render(); snapshotIds(); toast(t('resetDone'));
+  };
+
+
+  // ================= upgrades: sound, phone-order pad, regular-customer memory =================
+  var SOUND_KEY = 'pandaLincolnton.sound.v1';
+  var soundOn = true;
+  try { soundOn = localStorage.getItem(SOUND_KEY) !== '0'; } catch(e){}
+  var audioCtx = null;
+  function getCtx(){
+    try {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return null;
+      if (!audioCtx) audioCtx = new AC();
+      if (audioCtx.state === 'suspended') audioCtx.resume().catch(function(){});
+      return audioCtx;
+    } catch(e){ return null; }
+  }
+  function chime(){
+    if (!soundOn) return;
+    var ctx = getCtx(); if (!ctx) return;
+    try {
+      var now = ctx.currentTime;
+      [[880, 0], [1318.5, 0.16]].forEach(function(n){
+        var o = ctx.createOscillator(), g = ctx.createGain();
+        o.type = 'sine'; o.frequency.value = n[0];
+        g.gain.setValueAtTime(0.0001, now + n[1]);
+        g.gain.exponentialRampToValueAtTime(0.35, now + n[1] + 0.02);
+        g.gain.exponentialRampToValueAtTime(0.0001, now + n[1] + 0.55);
+        o.connect(g); g.connect(ctx.destination);
+        o.start(now + n[1]); o.stop(now + n[1] + 0.6);
+      });
+      window.__pandaChimes = (window.__pandaChimes || 0) + 1;
+    } catch(e){}
+  }
+  function updateSoundBtn(){
+    var b = $('sound-btn'); if (!b) return;
+    b.textContent = soundOn ? t('soundOn') : t('soundOff');
+    b.classList.toggle('off', !soundOn);
+    b.setAttribute('aria-pressed', soundOn ? 'true' : 'false');
+  }
+  $('sound-btn').onclick = function(){
+    soundOn = !soundOn;
+    try { localStorage.setItem(SOUND_KEY, soundOn ? '1' : '0'); } catch(e){}
+    updateSoundBtn();
+    if (soundOn) chime();
+  };
+  // unlock audio on first tap (browser autoplay rules)
+  document.addEventListener('pointerdown', function(){ if (soundOn) getCtx(); }, { once: true });
+
+  // Detect new customer (QR menu) orders arriving from another tab/page on this device
+  var knownIds = {};
+  function snapshotIds(){ knownIds = {}; (load() || []).forEach(function(o){ knownIds[o.id] = true; }); }
+  snapshotIds();
+  function checkIncoming(){
+    var a = load() || [], fresh = false;
+    a.forEach(function(o){ if (!knownIds[o.id]) { knownIds[o.id] = true; if (!o.demo) fresh = true; } });
+    if (fresh) chime();
+  }
+
+  function fmtPhoneDigits(d){
+    if (d.length === 10) return '(' + d.slice(0,3) + ') ' + d.slice(3,6) + '-' + d.slice(6);
+    if (d.length === 4) return '(704) 555-' + d;
+    if (d.length === 7) return '(704) ' + d.slice(0,3) + '-' + d.slice(3);
+    return d;
+  }
+  function fmtTime(d){ var h = d.getHours(), m = d.getMinutes(), ap = h >= 12 ? 'PM' : 'AM'; h = h % 12 || 12; return h + ':' + (m < 10 ? '0' : '') + m + ' ' + ap; }
+  function nextNum2(){
+    var n = 0; try { n = parseInt(localStorage.getItem('pandaLincolnton.seq.v1') || '0', 10) || 0; } catch(e){}
+    (load() || []).forEach(function(o){ if (o.num > n) n = o.num; });
+    if (n < 105) n = 105;
+    n += 1;
+    try { localStorage.setItem('pandaLincolnton.seq.v1', JSON.stringify(n)); } catch(e){}
+    return n;
+  }
+
+  // Real Panda dishes and prices from their Beyond Menu listing.
+  var PAD_DISHES = [
+    { id:'p-l1', code:'L1', name:"General Tso's Chicken", zh:'左宗鸡', price:8.55, kind:'entree', lunch:true },
+    { id:'p-l2', code:'L2', name:'Sesame Chicken', zh:'芝麻鸡', price:8.55, kind:'entree', lunch:true },
+    { id:'p-l6', code:'L6', name:'Beef w. Broccoli', zh:'芥兰牛', price:8.55, kind:'entree', lunch:true },
+    { id:'p-s1', code:'S1', name:"General Tso's Chicken", zh:'左宗鸡', price:8.95, plus:'+', kind:'entree' },
+    { id:'p-s2', code:'S2', name:'Sesame Chicken', zh:'芝麻鸡', price:8.95, plus:'+', kind:'entree' },
+    { id:'p-81', code:'81', name:'Beef w. Broccoli', zh:'芥兰牛', price:8.95, plus:'+', kind:'entree' },
+    { id:'p-33', code:'33', name:'Chicken Fried Rice', zh:'鸡炒饭', price:7.55, plus:'+', kind:'entree' },
+    { id:'p-43', code:'43', name:'Chicken Lo Mein', zh:'鸡捞面', price:7.55, plus:'+', kind:'entree' },
+    { id:'p-7',  code:'S7', name:'Mongolian Beef', zh:'蒙古牛', price:13.95, kind:'entree' }
+  ];
+  var PAD_DRINKS = [
+    { id:'p-er', code:'1', name:'Pork Egg Roll', zh:'春卷', price:1.80, kind:'side' },
+    { id:'p-cr', code:'10', name:'Crab Rangoon (8)', zh:'蟹角', price:6.55, kind:'side' },
+    { id:'p-sd', code:'4', name:'Steamed Dumplings (8)', zh:'水饺', price:7.55, kind:'side' },
+    { id:'p-d16', code:'', name:'16oz Drink', zh:'16盎司饮料', price:1.99, kind:'drink' },
+    { id:'p-d32', code:'', name:'32oz Drink', zh:'32盎司饮料', price:2.59, kind:'drink' },
+    { id:'p-sod', code:'', name:'Bottle Soda', zh:'瓶装汽水', price:2.39, kind:'drink' },
+    { id:'p-tea', code:'', name:'Gallon Tea', zh:'一加仑冰茶', price:3.39, kind:'drink' },
+    { id:'p-wat', code:'', name:'Bottle water / can', zh:'瓶装水 / 罐装', price:1.69, kind:'drink' }
+  ];
+  var PAD_ALL = {};
+  PAD_DISHES.concat(PAD_DRINKS).forEach(function(x){ PAD_ALL[x.id] = x; });
+
+  // Demo regulars — sample data only, fictional 555 numbers.
+  var REGULARS = [
+    { last4:'0164', name:'Demo Regular · 0164', usual:['p-s1','p-81','p-er','p-er','p-d16'] },
+    { last4:'8821', name:'Demo Regular · 8821', usual:['p-l2','p-cr','p-sod'] },
+    { last4:'4410', name:'Demo Regular · 4410', usual:['p-33','p-43','p-tea'] },
+    { last4:'0192', name:'Demo Regular · 0192', usual:['p-s2','p-er','p-d32'] }
+  ];
+  function findRegular(text){
+    var d = String(text || '').replace(/\D/g, '');
+    if (d.length < 4) return null;
+    var l4 = d.slice(-4);
+    for (var i = 0; i < REGULARS.length; i++) if (REGULARS[i].last4 === l4) return REGULARS[i];
+    return null;
+  }
+  function usualItems(r){
+    var map = {}, order = [];
+    r.usual.forEach(function(id){ if (!map[id]) { map[id] = 0; order.push(id); } map[id]++; });
+    return order.map(function(id){ var x = PAD_ALL[id]; return { name:x.name, zh:x.zh, code:x.code, qty:map[id], price:x.price, plus:x.plus || '', kind:x.kind, checked:false }; });
+  }
+  function itemLabel(i){
+    var nm = lang === 'zh' ? (i.zh || i.name) : (lang === 'bi' && i.zh ? i.name + ' ' + i.zh : i.name);
+    var icon = i.kind === 'drink' ? ' 🥤' : '';
+    return (i.qty > 1 ? i.qty + '× ' : '') + nm + icon;
+  }
+  function regularHtml(r, where){
+    var items = usualItems(r);
+    return '<div class="regular" data-where="' + where + '" data-last4="' + r.last4 + '">' +
+      '<div class="ricon">⭐</div><div class="rbody">' +
+      '<div class="rtitle">' + esc(t('regular')) + '<span class="rdemo">DEMO · 演示</span></div>' +
+      '<div class="rname">' + esc(r.name) + ' · (704) 555-' + r.last4 + '</div>' +
+      '<div class="rusual"><b>' + esc(t('usual')) + ':</b> ' + esc(items.map(itemLabel).join(' · ')) + '</div>' +
+      '</div><button type="button" data-reorder="' + r.last4 + '">' + esc(t('reorder')) + '</button></div>';
+  }
+  function renderRegular(){
+    var slot = $('regular-slot'); if (!slot) return;
+    var r = findRegular($('q').value.trim());
+    var q = $('q').value.trim();
+    // only for digit searches
+    if (r && !/^[\d\s()+-]+$/.test(q)) r = null;
+    slot.innerHTML = r ? regularHtml(r, 'search') : '';
+  }
+  function placeOrder(opts){
+    var now = new Date();
+    var digits = opts.digits;
+    var o = {
+      id: opts.source + '-' + Date.now() + '-' + Math.floor(Math.random()*1000), num: nextNum2(), demo:false, source: opts.source,
+      name: opts.name, phone: fmtPhoneDigits(digits), digits: digits.length === 4 ? '704555' + digits : digits,
+      pickup: 'ASAP · 15–20 min', placed: fmtTime(now), ts: now.getTime(), notes: '', status:'open',
+      items: opts.items.map(function(i){ return { name:i.name, zh:i.zh, code:i.code, qty:i.qty, price:i.price, plus:i.plus || '', kind:i.kind, checked:false }; })
+    };
+    var a = load() || orders; a.push(o); save(a); orders = a;
+    knownIds[o.id] = true;
+    newNum = o.num;
+    filter = 'active';
+    return o;
+  }
+  function reorder(last4){
+    var r = REGULARS.filter(function(x){ return x.last4 === last4; })[0]; if (!r) return;
+    var o = placeOrder({ source:'reorder', digits:last4, name:r.name, items:usualItems(r) });
+    closePhone();
+    $('q').value = '';
+    render();
+    chime();
+    toast(t('reAdded', { n:o.num, name:r.name }));
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  document.addEventListener('click', function(e){
+    var b = e.target.closest('button[data-reorder]'); if (!b) return;
+    reorder(b.getAttribute('data-reorder'));
+  });
+
+  // ---------- phone order pad ----------
+  var poCart = {};
+  function openPhone(){
+    poCart = {};
+    $('po-phone').value = ''; $('po-name').value = ''; $('po-err').hidden = true;
+    $('po').hidden = false; document.body.style.overflow = 'hidden';
+    renderPhone();
+    setTimeout(function(){ $('po-phone').focus(); }, 50);
+  }
+  function closePhone(){ $('po').hidden = true; document.body.style.overflow = ''; }
+  function tileHtml(x){
+    var q = poCart[x.id] || 0;
+    var code = x.code ? '<span class="c">' + esc(x.code) + (x.lunch ? (lang === 'zh' ? ' · 午餐' : lang === 'bi' ? ' · lunch 午餐' : ' · lunch') : '') + '</span>' : '';
+    var nm;
+    if (lang === 'zh') nm = '<span class="n zh">' + esc(x.zh || x.name) + '</span>';
+    else if (lang === 'bi') nm = '<span class="n">' + esc(x.name) + '</span>' + (x.zh ? '<span class="z">' + esc(x.zh) + '</span>' : '');
+    else nm = '<span class="n">' + esc(x.name) + '</span>';
+    return '<button type="button" class="tile' + (q ? ' sel' : '') + '" data-pad="' + x.id + '">' + (q ? '<span class="qb">' + q + '</span>' : '') + code + nm + '<span class="p">$' + x.price.toFixed(2) + (x.plus || '') + '</span></button>';
+  }
+  function renderPhone(){
+    $('po-title').textContent = t('poTitle');
+    $('po-phone-l').textContent = t('poPhone');
+    $('po-name-l').textContent = t('poName');
+    $('po-name').placeholder = t('namePh');
+    $('po-dishes-h').textContent = t('poDishes');
+    $('po-drinks-h').textContent = t('poDrinks');
+    $('po-cart-h').textContent = t('poCart');
+    $('po-clear').textContent = t('poClear');
+    $('po-send').textContent = t('poSend');
+    $('po-demo-note').textContent = t('poDemo');
+    $('po-dishes').innerHTML = PAD_DISHES.map(tileHtml).join('');
+    $('po-drinks').innerHTML = PAD_DRINKS.map(tileHtml).join('');
+    var ids = Object.keys(poCart).filter(function(k){ return poCart[k] > 0; });
+    var total = 0, plus = false;
+    $('po-cart').innerHTML = ids.length ? ids.map(function(id){
+      var x = PAD_ALL[id]; total += x.price * poCart[id]; if (x.plus) plus = true;
+      var nm = lang === 'zh' ? esc(x.zh || x.name) : esc(x.name) + (lang === 'bi' && x.zh ? '<span class="z">' + esc(x.zh) + '</span>' : '');
+      return '<div class="row" data-pad="' + id + '"><span class="nm">' + (x.code ? esc(x.code) + ' ' : '') + nm + '</span><span class="qty"><button type="button" data-dec>−</button><span>' + poCart[id] + '</span><button type="button" data-inc>+</button></span><span>$' + (x.price * poCart[id]).toFixed(2) + (x.plus || '') + '</span></div>';
+    }).join('') : '<div class="empty">' + esc(t('poEmpty')) + '</div>';
+    $('po-total').textContent = '$' + total.toFixed(2) + (plus ? '+' : '');
+    $('po-send').disabled = !ids.length;
+    var r = findRegular($('po-phone').value);
+    $('po-regular').innerHTML = r ? regularHtml(r, 'phone') : '';
+  }
+  $('btn-phone').onclick = openPhone;
+  $('po-close').onclick = closePhone;
+  $('po').addEventListener('click', function(e){ if (e.target === $('po')) closePhone(); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && !$('po').hidden) closePhone(); });
+  $('po-phone').addEventListener('input', function(){ renderPhone(); });
+  $('po-dishes').addEventListener('click', function(e){ var b = e.target.closest('[data-pad]'); if (!b) return; var id = b.getAttribute('data-pad'); poCart[id] = (poCart[id] || 0) + 1; renderPhone(); });
+  $('po-drinks').addEventListener('click', function(e){ var b = e.target.closest('[data-pad]'); if (!b) return; var id = b.getAttribute('data-pad'); poCart[id] = (poCart[id] || 0) + 1; renderPhone(); });
+  $('po-cart').addEventListener('click', function(e){
+    var b = e.target.closest('button'); if (!b) return;
+    var id = b.closest('[data-pad]').getAttribute('data-pad');
+    if (b.hasAttribute('data-inc')) poCart[id] = (poCart[id] || 0) + 1;
+    if (b.hasAttribute('data-dec')) { poCart[id] = (poCart[id] || 0) - 1; if (poCart[id] <= 0) delete poCart[id]; }
+    renderPhone();
+  });
+  $('po-clear').onclick = function(){ poCart = {}; renderPhone(); };
+  $('po-send').onclick = function(){
+    var err = $('po-err'); err.hidden = true;
+    var digits = $('po-phone').value.replace(/\D/g, '');
+    var ids = Object.keys(poCart).filter(function(k){ return poCart[k] > 0; });
+    if (digits.length < 4){ err.textContent = t('poNeedPhone'); err.hidden = false; $('po-phone').focus(); return; }
+    if (!ids.length){ err.textContent = t('poNeedItems'); err.hidden = false; return; }
+    var r = findRegular(digits);
+    var name = $('po-name').value.trim() || (r ? r.name : t('caller') + ' · ' + digits.slice(-4));
+    var items = ids.map(function(id){ var x = PAD_ALL[id]; return { name:x.name, zh:x.zh, code:x.code, qty:poCart[id], price:x.price, plus:x.plus || '', kind:x.kind }; });
+    var o = placeOrder({ source:'phone', digits:digits, name:name, items:items });
+    closePhone();
+    $('q').value = '';
+    render();
+    chime();
+    toast(t('poAdded', { n:o.num }));
+  };
+
+  window.addEventListener('storage', function(e){ if (e.key === ORDERS_KEY) checkIncoming(); });
+  setInterval(checkIncoming, 1500);
+
+  window.addEventListener('storage', function(e){ if (e.key === ORDERS_KEY) render(); });
+  window.addEventListener('focus', render);
+  document.addEventListener('visibilitychange', function(){ if (!document.hidden) render(); });
+
+  renderStatic(); render();
+  if (params.get('q')) setTimeout(function(){ $('q').focus(); $('q').blur(); }, 50);
+})();
+</script>
+</body>
+</html>
