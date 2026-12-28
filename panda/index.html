@@ -381,7 +381,7 @@ section.menu{scroll-margin-top:196px}
       ['D13','Beef w. Broccoli','芥兰牛',10.95,''],
       ['D4','Chicken Lo Mein','鸡捞面',10.55,'']
     ]},
-    { id:'sides', title:'Drinks & Sides', zh:'饮料和小吃', sub:'Add these so drinks, egg rolls, and sauces are written right on the order.', sides:true, items:[
+    { id:'sides', title:'Drinks & Sides', zh:'饮料和小吃', sub:'One tap adds a drink, egg roll, or sauce to your order.', sides:true, items:[
       ['','Pork Egg Roll (1)','春卷',1.80,'','',false,'side'],
       ['','Crab Rangoon (8)','蟹角',6.55,'','',false,'side'],
       ['','Steamed Dumplings (8)','水饺',7.55,'','',false,'side'],
@@ -415,7 +415,7 @@ section.menu{scroll-margin-top:196px}
     MENU.forEach(function(cat){
       html += '<section class="menu" id="menu-' + cat.id + '"><div class="sec-h"><h2>' + esc(cat.title) + (cat.zh ? '<small>' + esc(cat.zh) + '</small>' : '') + '</h2></div>';
       if (cat.sub) html += '<p class="sec-sub">' + esc(cat.sub) + '</p>';
-      html += (cat.sides ? '<div class="sides"><div class="callout">✅ <span>Every drink, egg roll, and sauce added here shows up on the counter screen with a bright badge, so the bag is packed right the first time.</span></div><div class="items">' : '<div class="items">');
+      html += (cat.sides ? '<div class="sides"><div class="callout">✅ <span>Add a drink, egg roll, or sauce in one tap. Each one shows up on the counter screen with a bright badge, so pickup stays quick and smooth.</span></div><div class="items">' : '<div class="items">');
       cat.items.forEach(function(it){
         html += '<div class="item" data-id="' + it.id + '"><div class="info"><div class="nm">' + (it.code ? '<span class="code">' + esc(it.code) + '</span>' : '') + esc(it.name) + (it.spicy ? ' <span class="spicy" title="Spicy">🌶️</span>' : '') + (it.zh ? '<span class="z">' + esc(it.zh) + '</span>' : '') + '</div>' + (it.desc ? '<div class="ds">' + esc(it.desc) + '</div>' : '') + '</div><div class="pr">' + money(it.price) + it.plus + '</div><div class="ctl"></div></div>';
       });
