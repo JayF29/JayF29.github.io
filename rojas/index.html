@@ -747,6 +747,16 @@ footer.end .links a{display:inline-flex;align-items:center;min-height:40px}
 .pref-note{margin:-2px 0 12px;font-family:"Plus Jakarta Sans",sans-serif;font-size:12px;line-height:1.45;color:#aaaeb6;font-weight:400}
 #step3>.pref-note{margin:10px 0 0}
 .menu-note{margin:14px 0 0;font-family:"Plus Jakarta Sans",sans-serif;font-size:12px;line-height:1.5;color:#aaaeb6}
+
+.regulars{margin-top:28px;border:1px solid var(--line-strong);border-radius:8px;overflow:hidden;background:linear-gradient(145deg,#101a30 0%,#090b10 65%)}
+.regulars-top{padding:22px 18px 16px}
+.regulars-kicker{display:block;color:#83b5ff;font-size:10px;letter-spacing:.08em;margin-bottom:10px}
+.regulars h3{font-size:36px;line-height:1;margin:0 0 10px}
+.regulars p{margin:0;color:#b9c2d1;font-size:13.5px;line-height:1.5}
+.regulars-link{display:inline-flex;align-items:center;min-height:44px;color:#8fbcff;font-size:13px;font-weight:700;text-decoration:none}
+.regulars-share{padding:16px 18px 18px;border-top:1px solid var(--line)}
+#shareRojas{width:100%;margin-top:12px;font-family:inherit}
+#shareManual{box-sizing:border-box;width:100%;margin-top:10px;padding:12px;background:#050608;color:#fff;border:1px solid var(--line-strong);border-radius:4px;font-size:16px}
 </style>
 </head>
 <body>
@@ -1120,6 +1130,23 @@ footer.end .links a{display:inline-flex;align-items:center;min-height:40px}
         </a>
       </div>
       <p class="menu-note" data-en="Services, prices, and times as listed on Rojas’s Booksy. Check Booksy for the final total before confirming." data-es="Servicios, precios y duración según el Booksy de Rojas. Revisa el total final en Booksy antes de confirmar.">Services, prices, and times as listed on Rojas’s Booksy. Check Booksy for the final total before confirming.</p>
+      <div class="regulars" id="regulars">
+        <div class="regulars-top">
+          <span class="regulars-kicker mono" data-en="BOOKSY LOYALTY PROGRAM" data-es="PROGRAMA DE LEALTAD EN BOOKSY">BOOKSY LOYALTY PROGRAM</span>
+          <h3 class="disp chrome" data-en="FOR REGULAR CLIENTS." data-es="PARA CLIENTES FRECUENTES.">FOR REGULAR CLIENTS.</h3>
+          <p data-en="Rojas’s Booksy profile lists a loyalty program. Ask Rojas directly how it works." data-es="El perfil de Rojas en Booksy incluye un programa de lealtad. Pregúntale directamente a Rojas cómo funciona.">Rojas’s Booksy profile lists a loyalty program. Ask Rojas directly how it works.</p>
+          <a class="regulars-link" data-book href="https://booksy.com/en-us/1446119_rojascutzzzz_barber-shop_26822_lincolnton" data-en="View Rojas on Booksy →" data-es="Ver a Rojas en Booksy →">View Rojas on Booksy →</a>
+        </div>
+        <div class="regulars-share">
+          <p data-en="Like your cut? Send this page to a friend." data-es="¿Te gustó tu corte? Envíale esta página a un amigo.">Like your cut? Send this page to a friend.</p>
+          <button type="button" class="btn btn-blue" id="shareRojas">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3m0 0L8 7m4-4 4 4"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>
+            <span data-en="Share Rojas with a friend" data-es="Comparte a Rojas con un amigo">Share Rojas with a friend</span>
+          </button>
+          <input id="shareManual" type="text" readonly hidden value="https://jayf29.github.io/rojas/" aria-label="Rojas website link">
+        </div>
+      </div>
+
     </div>
   </section>
 
@@ -1501,6 +1528,44 @@ footer.end .links a{display:inline-flex;align-items:center;min-height:40px}
     document.getElementById("bpReferenceImg").removeAttribute("src");
     document.getElementById("referenceFile").value="";
     this.hidden=true;updateBuilder();
+  });
+
+
+  document.getElementById("shareRojas").addEventListener("click",async function(){
+    var url="https://jayf29.github.io/rojas/";
+    var manual=document.getElementById("shareManual");
+    manual.hidden=true;
+    if(typeof navigator.share==="function"){
+      try{
+        await navigator.share({
+          title:"Rojas · Lincolnton, NC",
+          text:lang==="es"?"Mira los cortes de Rojas en Lincolnton.":"Check out Rojas’s cuts in Lincolnton.",
+          url:url
+        });
+        return;
+      }catch(e){
+        if(e&&e.name==="AbortError")return;
+      }
+    }
+    var ok=false;
+    try{
+      if(navigator.clipboard&&navigator.clipboard.writeText){
+        await navigator.clipboard.writeText(url);ok=true;
+      }
+    }catch(e){}
+    manual.hidden=false;
+    manual.value=url;
+    manual.focus({preventScroll:true});
+    manual.select();
+    if(!ok){try{ok=document.execCommand("copy");}catch(e){}}
+    if(ok){
+      manual.hidden=true;
+      document.getElementById("shareRojas").focus({preventScroll:true});
+      showToast(lang==="es"?"Enlace copiado ✓":"Link copied ✓");
+    }else{
+      manual.setAttribute("aria-label",lang==="es"?"Enlace del sitio de Rojas":"Rojas website link");
+      showToast(lang==="es"?"Selecciona y copia el enlace":"Select and copy the link");
+    }
   });
 
   // Customize / summary view toggle
