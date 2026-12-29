@@ -1,0 +1,1814 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#050608">
+<meta name="robots" content="noindex, nofollow">
+<title>ROJAS — Precisión es el Arte · Lincolnton, NC</title>
+<meta name="description" content="Rojas (rojascutzzzz) — Premium Barber in Lincolnton, NC. Fades, tapers, DeZigns, beard work, blonde highlights & house calls. 5.0 from 105 Booksy reviews.">
+<style>
+@font-face{font-family:"Bebas Neue";src:url("assets/bebas.ttf") format("truetype");font-display:swap}
+@font-face{font-family:"Instrument Serif";src:url("assets/serif-italic.ttf") format("truetype");font-style:italic;font-display:swap}
+@font-face{font-family:"Plus Jakarta Sans";src:url("assets/jakarta.ttf") format("truetype");font-weight:200 800;font-display:swap}
+@font-face{font-family:"Space Mono";src:url("assets/mono.ttf") format("truetype");font-display:swap}
+
+:root{
+  --bg:#050608;
+  --bg-elev:#0b0d13;
+  --surface:#0e1119;
+  --line:rgba(255,255,255,.11);
+  --line-strong:rgba(255,255,255,.22);
+  --text:#f4f6fa;
+  --muted:#9aa3b2;
+  --cobalt:#3b82f6;
+  --cobalt-bright:#6ea8ff;
+  --cobalt-glow:rgba(59,130,246,.36);
+  --chrome:linear-gradient(180deg,#ffffff 0%,#e2e7f0 32%,#8791a3 52%,#f4f7fc 72%,#adb5c4 100%);
+  --chrome-h:linear-gradient(90deg,#bfc7d5 0%,#ffffff 35%,#95a0b3 65%,#eef2f8 100%);
+}
+
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth;scroll-padding-top:64px;background:var(--bg)}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:"Plus Jakarta Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  font-size:15px;
+  line-height:1.5;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+  padding-bottom:calc(84px + env(safe-area-inset-bottom));
+}
+
+/* Subtle studio grain */
+body::before{
+  content:"";
+  position:fixed;inset:0;pointer-events:none;z-index:90;opacity:.04;
+  background-image:radial-gradient(rgba(255,255,255,.8) .6px, transparent .6px);
+  background-size:3px 3px;
+}
+
+img{display:block;max-width:100%}
+a{color:inherit}
+button{font-family:inherit}
+.wrap{width:min(100%,520px);margin:0 auto;padding:0 18px}
+.disp{font-family:"Bebas Neue","Arial Narrow",Impact,sans-serif;font-weight:400;letter-spacing:.03em;margin:0}
+.serif{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400}
+.mono{font-family:"Space Mono",ui-monospace,monospace;letter-spacing:.08em}
+.chrome{background:var(--chrome);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* Top bar */
+header.bar{
+  position:fixed;top:0;left:0;right:0;z-index:60;
+  background:linear-gradient(180deg,rgba(5,6,8,.88) 0%,rgba(5,6,8,.42) 100%);
+  backdrop-filter:blur(12px) saturate(140%);
+  -webkit-backdrop-filter:blur(12px) saturate(140%);
+  border-bottom:1px solid rgba(255,255,255,.07);
+}
+header.bar .inner{
+  width:min(100%,520px);margin:0 auto;padding:0 16px;height:56px;
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+}
+.mark{display:flex;align-items:center;gap:9px;text-decoration:none}
+.crest{width:34px;height:34px;flex:none;filter:drop-shadow(0 0 10px rgba(59,130,246,.45))}
+.mark-txt{display:flex;flex-direction:column;line-height:1}
+.mark-txt b{font-family:"Bebas Neue",sans-serif;font-size:22px;letter-spacing:.12em;font-weight:400}
+.mark-txt span{font-family:"Space Mono",monospace;font-size:9px;letter-spacing:.2em;color:var(--muted);text-transform:uppercase;margin-top:1px}
+
+.lang-switch{
+  display:inline-flex;border:1px solid var(--line-strong);
+  background:rgba(10,12,18,.8);padding:2px;border-radius:4px;
+}
+.lang-switch button{
+  border:0;background:transparent;color:var(--muted);
+  font-family:"Space Mono",monospace;font-size:11px;padding:5px 9px;cursor:pointer;
+  transition:color .2s,background .2s;border-radius:2px;
+}
+.lang-switch button[aria-pressed="true"]{
+  background:var(--chrome);color:#050608;font-weight:700;
+}
+
+/* Editorial Cover Hero */
+.cover{
+  position:relative;
+  min-height:100svh;
+  display:flex;flex-direction:column;justify-content:flex-end;
+  padding-top:64px;
+  overflow:hidden;
+  background:#050608;
+}
+.cover-media{
+  position:absolute;inset:0;z-index:0;
+}
+.cover-media img{
+  width:100%;height:100%;object-fit:cover;object-position:56% 18%;
+  filter:contrast(1.06) saturate(.95);
+  transform:scale(1.02);
+}
+.cover-media::before{
+  content:"";position:absolute;inset:0;z-index:1;
+  background:
+    radial-gradient(80% 50% at 88% 14%, rgba(59,130,246,.34), transparent 62%),
+    linear-gradient(180deg, rgba(5,6,8,.55) 0%, rgba(5,6,8,.10) 32%, rgba(5,6,8,.76) 66%, #050608 97%);
+}
+.cover-content{
+  position:relative;z-index:2;padding:0 18px 26px;width:min(100%,520px);margin:0 auto;
+}
+.cover-kicker{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  font-size:10px;color:var(--cobalt-bright);text-transform:uppercase;
+  border-top:1px solid rgba(255,255,255,.16);padding-top:10px;margin-bottom:8px;
+}
+.cover-kicker .dot{
+  display:inline-flex;align-items:center;gap:6px;color:#d8e4ff;
+}
+.cover-kicker .dot::before{
+  content:"";width:6px;height:6px;border-radius:50%;background:var(--cobalt-bright);
+  box-shadow:0 0 10px var(--cobalt);
+}
+.hero-title{
+  font-size:clamp(84px, 24vw, 112px);
+  line-height:.82;
+  letter-spacing:.02em;
+  margin:0;
+}
+.hero-subline{
+  display:flex;align-items:baseline;justify-content:space-between;gap:10px;
+  margin:6px 0 14px;flex-wrap:wrap;
+}
+.hero-subline .serif{
+  font-size:29px;line-height:1.05;color:#eef2fa;letter-spacing:.01em;
+}
+.hero-subline .yr{
+  font-size:10px;color:var(--muted);text-transform:uppercase;
+}
+.hero-desc{
+  margin:0 0 16px;color:#cfd6e3;font-size:14.5px;max-width:34ch;
+}
+.proof-strip{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+  margin-bottom:16px;
+}
+.proof-strip div{
+  padding:9px 6px;
+}
+.proof-strip div:not(:last-child){border-right:1px solid var(--line)}
+.proof-strip b{
+  display:block;font-family:"Bebas Neue",sans-serif;font-size:25px;line-height:1;letter-spacing:.03em;
+}
+.proof-strip span{
+  display:block;font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-top:2px;
+}
+.hero-actions{display:grid;grid-template-columns:1.25fr 1fr;gap:10px}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  min-height:48px;padding:0 16px;font-weight:700;font-size:14px;
+  text-decoration:none;cursor:pointer;border:1px solid transparent;border-radius:4px;
+  transition:transform .16s ease, box-shadow .2s ease, border-color .2s ease;
+}
+.btn:active{transform:scale(.98)}
+.btn-blue{
+  background:linear-gradient(180deg,#599cff 0%,#2668e6 100%);
+  color:#fff;
+  box-shadow:0 10px 28px rgba(38,104,230,.42), inset 0 1px 0 rgba(255,255,255,.35);
+}
+.btn-outline{
+  background:rgba(12,15,24,.72);
+  border-color:var(--line-strong);
+  color:#f3f5f8;
+}
+.btn-chrome{
+  background:var(--chrome);color:#050608;
+}
+
+/* Marquee Ticker */
+.ticker{
+  overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+  background:#090b10;padding:10px 0;white-space:nowrap;
+}
+.ticker-track{
+  display:inline-flex;gap:22px;
+  animation:marquee 24s linear infinite;
+  font-family:"Space Mono",monospace;font-size:11px;letter-spacing:.18em;color:#bcc6d8;text-transform:uppercase;
+}
+.ticker-track em{font-style:normal;color:var(--cobalt-bright)}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.ticker-track{animation:none}}
+
+/* Section Headers */
+section{padding:48px 0 8px}
+.sec-meta{
+  display:flex;align-items:center;justify-content:space-between;
+  font-size:10.5px;color:var(--cobalt-bright);text-transform:uppercase;
+  border-top:1px solid var(--line);padding-top:12px;margin-bottom:10px;
+}
+.sec-meta .tag-es{color:var(--muted)}
+.sec-title{font-size:52px;line-height:.88}
+.sec-lead{color:#b7c0cf;font-size:14.5px;margin:8px 0 18px;max-width:38ch}
+
+/* Section 01: Editorial Lookbook */
+.filter-bar{
+  display:flex;gap:16px;overflow-x:auto;padding-bottom:12px;margin-bottom:14px;
+  border-bottom:1px solid var(--line);scrollbar-width:none;
+}
+.filter-bar::-webkit-scrollbar{display:none}
+.filter-bar button{
+  flex:none;background:none;border:0;padding:4px 0;cursor:pointer;
+  font-family:"Space Mono",monospace;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--muted);position:relative;
+}
+.filter-bar button[aria-pressed="true"]{color:#fff}
+.filter-bar button[aria-pressed="true"]::after{
+  content:"";position:absolute;left:0;right:0;bottom:-13px;height:2px;
+  background:var(--cobalt-bright);box-shadow:0 0 10px var(--cobalt);
+}
+
+.lookbook{display:flex;flex-direction:column;gap:14px}
+.lb-feature{
+  position:relative;margin:0;overflow:hidden;border:1px solid var(--line);background:#0c0f16;
+  cursor:pointer;
+}
+.lb-feature .img-wrap{position:relative;aspect-ratio:4/3;overflow:hidden}
+.lb-feature img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.lb-feature:active img{transform:scale(1.03)}
+.lb-feature .badge-idx{
+  position:absolute;top:10px;left:10px;background:rgba(5,6,8,.78);
+  border:1px solid var(--line-strong);padding:3px 7px;font-size:10px;color:#dbe4f5;
+}
+.lb-feature figcaption{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:12px 14px;border-top:1px solid var(--line);background:#090b10;
+}
+.lb-feature figcaption b{display:block;font-family:"Bebas Neue",sans-serif;font-size:24px;letter-spacing:.04em;line-height:1}
+.lb-feature figcaption span{display:block;font-size:12px;color:var(--muted);margin-top:2px}
+.lb-cta{
+  flex:none;font-family:"Space Mono",monospace;font-size:10.5px;text-transform:uppercase;
+  padding:8px 11px;border:1px solid var(--line-strong);text-decoration:none;color:#fff;
+  background:rgba(255,255,255,.04);border-radius:3px;white-space:nowrap;
+}
+
+.lb-pair{display:grid;grid-template-columns:1.15fr .85fr;gap:12px;align-items:start}
+.lb-pair.rev{grid-template-columns:.85fr 1.15fr}
+.lb-item{
+  margin:0;border:1px solid var(--line);background:#090b10;overflow:hidden;cursor:pointer;
+}
+.lb-item .img-wrap{position:relative;overflow:hidden}
+.lb-item.tall .img-wrap{aspect-ratio:3/4}
+.lb-item.sq .img-wrap{aspect-ratio:1/1}
+.lb-item img{width:100%;height:100%;object-fit:cover}
+.lb-item .badge-idx{
+  position:absolute;top:8px;left:8px;background:rgba(5,6,8,.76);
+  border:1px solid rgba(255,255,255,.18);padding:2px 6px;font-size:9.5px;color:#dbe4f5;
+}
+.lb-item figcaption{
+  padding:9px 10px;border-top:1px solid var(--line);
+  display:flex;align-items:center;justify-content:space-between;gap:6px;
+}
+.lb-item figcaption b{font-family:"Bebas Neue",sans-serif;font-size:19px;letter-spacing:.04em;line-height:1}
+.lb-item figcaption a{
+  font-family:"Space Mono",monospace;font-size:10px;color:var(--cobalt-bright);
+  text-decoration:none;text-transform:uppercase;white-space:nowrap;
+}
+.lb-note{
+  margin:6px 0 0;font-size:12px;color:var(--muted);
+  border-left:2px solid var(--cobalt);padding-left:10px;
+}
+
+/* Section 02: Interactive Cut & DeZign Builder */
+.studio-box{
+  border:1px solid rgba(59,130,246,.35);
+  background:
+    radial-gradient(100% 55% at 50% 0%, rgba(59,130,246,.16), transparent 65%),
+    #090c13;
+  overflow:hidden;
+}
+.studio-top{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:10px 14px;border-bottom:1px solid var(--line);
+  background:rgba(5,6,8,.6);
+}
+.studio-top .status{
+  display:flex;align-items:center;gap:7px;font-size:10px;color:#c9d9ff;text-transform:uppercase;
+}
+.studio-top .status i{
+  width:7px;height:7px;border-radius:50%;background:var(--cobalt-bright);
+  box-shadow:0 0 10px var(--cobalt);display:inline-block;
+}
+.view-toggle{
+  display:inline-flex;border:1px solid var(--line-strong);border-radius:3px;overflow:hidden;
+}
+.view-toggle button{
+  border:0;background:transparent;color:var(--muted);
+  font-family:"Space Mono",monospace;font-size:10px;padding:5px 8px;cursor:pointer;text-transform:uppercase;
+}
+.view-toggle button[aria-pressed="true"]{background:var(--cobalt);color:#fff}
+
+/* Live Blueprint Canvas */
+.blueprint{
+  position:relative;padding:16px 14px 14px;
+  border-bottom:1px solid var(--line);
+  background:
+    linear-gradient(rgba(255,255,255,.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.03) 1px, transparent 1px),
+    radial-gradient(75% 75% at 50% 45%, rgba(59,130,246,.18), transparent 70%);
+  background-size:24px 24px, 24px 24px, 100% 100%;
+  display:grid;grid-template-columns:138px 1fr;gap:14px;align-items:center;
+}
+.bp-svg-wrap{
+  position:relative;width:138px;height:156px;
+  border:1px solid rgba(255,255,255,.12);background:rgba(5,6,8,.78);
+  display:grid;place-items:center;overflow:hidden;
+}
+.bp-svg-wrap::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  box-shadow:inset 0 0 24px rgba(59,130,246,.22);
+}
+.bp-readout{min-width:0}
+.bp-readout .kicker{font-size:10px;color:var(--cobalt-bright);text-transform:uppercase}
+.bp-readout .live-name{
+  font-family:"Bebas Neue",sans-serif;font-size:30px;line-height:.95;margin:4px 0 6px;
+}
+.bp-tags{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:10px}
+.bp-tags span{
+  font-family:"Space Mono",monospace;font-size:9.5px;text-transform:uppercase;
+  padding:3px 6px;border:1px solid var(--line-strong);color:#dce3f0;background:rgba(255,255,255,.04);
+}
+.bp-price{
+  display:flex;align-items:baseline;gap:8px;border-top:1px solid var(--line);padding-top:8px;
+}
+.bp-price b{font-family:"Bebas Neue",sans-serif;font-size:32px;line-height:1}
+.bp-price small{font-size:11.5px;color:var(--muted)}
+.bp-design-note{
+  font-size:11px;color:var(--cobalt-bright);margin-top:4px;
+}
+
+/* Builder Controls */
+.builder-controls{padding:14px}
+.ctrl-group{margin-bottom:14px}
+.ctrl-group:last-child{margin-bottom:0}
+.ctrl-label{
+  display:flex;justify-content:space-between;align-items:center;
+  font-family:"Space Mono",monospace;font-size:10px;color:var(--muted);
+  text-transform:uppercase;margin-bottom:7px;
+}
+.pill-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:7px}
+.pill-grid.three{grid-template-columns:repeat(3,1fr)}
+.opt-btn{
+  border:1px solid var(--line);background:#0c1018;color:#d6dce8;
+  padding:9px 8px;text-align:left;cursor:pointer;border-radius:3px;
+  display:flex;flex-direction:column;gap:2px;transition:border-color .15s, background .15s;
+}
+.opt-btn b{font-size:12.5px;font-weight:700;line-height:1.15}
+.opt-btn span{font-family:"Space Mono",monospace;font-size:10px;color:var(--muted)}
+.opt-btn[aria-pressed="true"]{
+  border-color:var(--cobalt-bright);
+  background:rgba(59,130,246,.16);
+  color:#fff;
+  box-shadow:0 0 0 1px rgba(110,168,255,.35);
+}
+.opt-btn[aria-pressed="true"] span{color:#b9d4ff}
+
+.note-input{
+  width:100%;background:#06080d;border:1px solid var(--line-strong);color:#fff;
+  padding:10px 11px;font-family:inherit;font-size:13.5px;border-radius:3px;
+}
+.note-input::placeholder{color:#6d7688}
+.note-input:focus{outline:none;border-color:var(--cobalt-bright)}
+
+/* Barber Brief View */
+.barber-ticket{
+  padding:16px 14px;background:#07090f;border-bottom:1px solid var(--line);
+}
+.ticket-head{
+  display:flex;justify-content:space-between;align-items:center;
+  border-bottom:1px dashed var(--line-strong);padding-bottom:10px;margin-bottom:12px;
+}
+.ticket-head b{font-family:"Bebas Neue",sans-serif;font-size:26px;letter-spacing:.05em}
+.ticket-head span{
+  font-family:"Space Mono",monospace;font-size:10px;color:var(--cobalt-bright);
+  border:1px solid rgba(59,130,246,.45);padding:3px 7px;text-transform:uppercase;
+}
+.ticket-rows{display:grid;gap:8px;font-size:13.5px}
+.ticket-row{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid rgba(255,255,255,.06);padding-bottom:6px}
+.ticket-row span:first-child{font-family:"Space Mono",monospace;font-size:10.5px;color:var(--muted);text-transform:uppercase}
+.ticket-row b{text-align:right;font-weight:600}
+
+.studio-actions{
+  padding:14px;border-top:1px solid var(--line);background:#07090f;
+  display:grid;grid-template-columns:1fr 1.2fr;gap:9px;
+}
+.demo-disclaimer{
+  padding:0 14px 12px;background:#07090f;margin:0;
+  font-size:11px;color:#7f8899;line-height:1.4;
+}
+
+/* Section 03: Signature / Premium Services */
+.sig-list{display:flex;flex-direction:column;border-top:1px solid var(--line)}
+.sig-band{
+  position:relative;border-bottom:1px solid var(--line);
+  padding:20px 0;display:grid;grid-template-columns:1fr 104px;gap:14px;align-items:center;
+}
+.sig-band.mobile-band{
+  background:radial-gradient(90% 90% at 95% 50%, rgba(59,130,246,.16), transparent 65%);
+  padding:22px 14px;margin:0 -14px;border-left:2px solid var(--cobalt);
+}
+.sig-num{font-size:10.5px;color:var(--cobalt-bright);text-transform:uppercase}
+.sig-band h3{font-size:36px;line-height:.92;margin:4px 0 6px}
+.sig-band p{margin:0 0 12px;color:#b9c2d1;font-size:13.5px}
+.sig-foot{display:flex;align-items:center;gap:12px}
+.sig-price{font-family:"Bebas Neue",sans-serif;font-size:34px;line-height:1}
+.sig-dur{font-family:"Space Mono",monospace;font-size:10.5px;color:var(--muted);text-transform:uppercase}
+.sig-thumb{
+  width:104px;height:126px;object-fit:cover;border:1px solid var(--line-strong);
+}
+.sig-icon-box{
+  width:104px;height:126px;border:1px solid rgba(59,130,246,.45);
+  background:linear-gradient(160deg,#10192b,#07090f);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
+  text-align:center;padding:8px;
+}
+.sig-icon-box span{font-family:"Space Mono",monospace;font-size:9px;color:var(--cobalt-bright);text-transform:uppercase}
+
+/* Full Menu Ledger */
+.ledger-head{
+  display:flex;justify-content:space-between;align-items:baseline;
+  margin:26px 0 10px;
+}
+.ledger-head h3{font-size:28px}
+.ledger-head span{font-size:10.5px;color:var(--muted);text-transform:uppercase}
+.ledger{border-top:1px solid var(--line)}
+.ledger a{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:13px 2px;border-bottom:1px solid var(--line);text-decoration:none;
+}
+.ledger a:active{background:rgba(255,255,255,.03)}
+.ledger .l-name b{display:block;font-size:15px;font-weight:600}
+.ledger .l-name span{font-family:"Space Mono",monospace;font-size:11px;color:var(--muted)}
+.ledger .l-right{display:flex;align-items:center;gap:10px}
+.ledger .l-price{font-family:"Bebas Neue",sans-serif;font-size:28px;line-height:1}
+.ledger .l-arrow{color:var(--cobalt-bright);font-size:16px}
+
+/* Section 04: La Silla / Studio + Proof */
+.studio-split{
+  display:grid;grid-template-columns:1fr;gap:14px;
+}
+.vibe-frame{
+  position:relative;overflow:hidden;border:1px solid var(--line);
+  aspect-ratio:4/5;max-height:420px;width:100%;
+}
+.vibe-frame img{width:100%;height:100%;object-fit:cover;object-position:50% 25%}
+.vibe-frame::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg,transparent 45%,rgba(5,6,8,.92) 100%);
+}
+.vibe-cap{
+  position:absolute;left:16px;right:16px;bottom:14px;z-index:2;
+}
+.vibe-cap .serif{font-size:28px;line-height:1.1;color:#fff;margin:0}
+.vibe-cap span{display:block;font-size:10.5px;color:var(--cobalt-bright);text-transform:uppercase;margin-top:4px}
+
+.pillars{
+  display:grid;grid-template-columns:1fr;border-top:1px solid var(--line);
+}
+.pillar{
+  display:grid;grid-template-columns:36px 1fr;gap:10px;
+  padding:13px 0;border-bottom:1px solid var(--line);
+}
+.pillar .p-idx{font-size:11px;color:var(--cobalt-bright);padding-top:2px}
+.pillar b{display:block;font-size:15px;margin-bottom:2px}
+.pillar p{margin:0;color:var(--muted);font-size:13.5px}
+
+/* Review Spotlight */
+.review-hero{
+  margin:22px 0;padding:22px 18px;
+  border:1px solid var(--line);
+  background:linear-gradient(160deg,#0f131f,#07090e);
+  position:relative;
+}
+.review-hero::before{
+  content:"“";position:absolute;top:6px;right:14px;
+  font-family:"Instrument Serif",serif;font-style:italic;font-size:74px;line-height:1;
+  color:rgba(59,130,246,.22);
+}
+.review-stars{color:#f5c451;letter-spacing:2px;font-size:13px;margin-bottom:8px}
+.review-hero blockquote{
+  margin:0;font-family:"Instrument Serif",serif;font-style:italic;
+  font-size:29px;line-height:1.15;color:#f5f7fb;
+}
+.review-hero .who{
+  margin-top:10px;font-family:"Space Mono",monospace;font-size:10.5px;
+  color:var(--muted);text-transform:uppercase;
+}
+
+/* Hours & Lincolnton */
+.hours-tbl{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}
+.hours-tbl td{padding:9px 2px;border-bottom:1px solid var(--line)}
+.hours-tbl td:last-child{text-align:right;font-family:"Space Mono",monospace;font-size:12.5px;color:#dce2ed}
+.hours-tbl tr.today td{color:#fff;font-weight:700}
+.hours-tbl tr.today td:first-child::after{
+  content:attr(data-today);margin-left:8px;font-family:"Space Mono",monospace;
+  font-size:9.5px;background:var(--cobalt);color:#fff;padding:2px 6px;border-radius:2px;vertical-align:middle;
+}
+.loc-card{
+  margin-top:16px;padding:14px;border:1px solid var(--line);background:#090b10;
+  display:flex;gap:12px;align-items:flex-start;
+}
+.loc-card img{width:76px;height:76px;background:#fff;padding:4px;border-radius:4px;flex:none}
+.loc-card b{display:block;font-size:15px}
+.loc-card p{margin:4px 0 0;color:var(--muted);font-size:12.5px;line-height:1.4}
+
+/* Footer */
+footer.end{
+  padding:36px 0 24px;text-align:center;color:var(--muted);font-size:12px;
+  border-top:1px solid var(--line);margin-top:34px;
+}
+footer.end .links{display:flex;justify-content:center;gap:18px;margin:10px 0 12px}
+footer.end a{font-family:"Space Mono",monospace;font-size:11px;text-transform:uppercase;color:#d6dce8;text-decoration:none}
+
+/* Minimal Floating Dock */
+.dock{
+  position:fixed;left:0;right:0;bottom:0;z-index:55;
+  padding:8px 14px calc(10px + env(safe-area-inset-bottom));
+  background:linear-gradient(180deg,rgba(5,6,8,0) 0%,rgba(5,6,8,.94) 40%);
+  pointer-events:none;
+  transform:translateY(120%);opacity:0;
+  transition:transform .26s cubic-bezier(.2,.8,.2,1),opacity .22s ease;
+}
+.dock.show{transform:translateY(0);opacity:1;}
+.dock-in{
+  width:min(100%,492px);margin:0 auto;pointer-events:auto;
+  display:grid;grid-template-columns:1fr auto;gap:8px;
+  background:rgba(12,15,23,.92);border:1px solid rgba(255,255,255,.15);
+  padding:6px;border-radius:6px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+}
+.dock-in .btn{min-height:44px;font-size:13.5px}
+
+/* Lookbook Zoom Sheet */
+.sheet{
+  position:fixed;inset:0;z-index:80;background:rgba(3,4,6,.88);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  display:flex;align-items:flex-end;justify-content:center;padding:16px;
+}
+.sheet-card{
+  width:min(100%,460px);background:#0c0f16;border:1px solid var(--line-strong);
+  overflow:hidden;
+}
+.sheet-card img{width:100%;max-height:56svh;object-fit:cover}
+.sheet-body{padding:14px 16px 16px}
+.sheet-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.sheet-top h3{font-size:32px;line-height:.95}
+.sheet-close{
+  background:none;border:1px solid var(--line-strong);color:#fff;
+  width:34px;height:34px;cursor:pointer;font-size:18px;line-height:1;
+}
+.sheet-body p{margin:6px 0 14px;color:#b8c1d1;font-size:13.5px}
+
+.toast{
+  position:fixed;left:50%;bottom:88px;transform:translateX(-50%) translateY(10px);
+  background:#fff;color:#050608;padding:9px 15px;border-radius:4px;
+  font-family:"Space Mono",monospace;font-size:11.5px;font-weight:700;
+  opacity:0;transition:.2s;pointer-events:none;z-index:95;white-space:nowrap;
+}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+[hidden]{display:none!important}
+
+/* Mobile polish: preserve the existing visual identity */
+html{overflow-x:clip;scroll-padding-top:72px}
+body{overflow-x:clip;width:100%}
+html.sheet-open,html.sheet-open body{overflow:hidden}
+.sec-title.chrome{padding-top:.16em;margin-top:-.16em;padding-bottom:.08em}
+.bp-readout .live-name.chrome,.sheet-top h3.chrome{padding-top:.12em;margin-top:-.12em}
+header.bar{background:rgba(5,6,8,.88)}
+.lang-switch button{min-width:40px;min-height:36px}
+.cover-content{padding-bottom:30px}
+.hero-desc{color:#e0e5ee;text-shadow:0 1px 8px rgba(0,0,0,.6)}
+.proof-strip{background:rgba(5,6,8,.35)}
+button,a{touch-action:manipulation}
+:focus-visible{outline:2px solid var(--cobalt-bright);outline-offset:3px}
+.filter-bar{gap:7px;padding:3px 0 13px}
+.filter-bar button{min-height:38px;padding:7px 12px;border:1px solid var(--line);border-radius:30px;background:#0b0e15}
+.filter-bar button[aria-pressed="true"]{background:#eaf0fa;color:#080b12;border-color:#eaf0fa}
+.filter-bar button[aria-pressed="true"]::after{display:none}
+.lookbook figure{border-radius:10px;overflow:hidden}
+a.lb-note{display:flex;align-items:center;min-height:44px;text-decoration:none;color:#b9d4ff;border-left-color:var(--cobalt);font-size:13px}
+.lb-pair .lb-item figcaption{min-height:48px;gap:5px;padding:8px}
+.lb-item figcaption a{display:inline-flex;align-items:center;justify-content:center;min-height:36px;flex:none;padding:0 2px}
+.lb-item figcaption b{min-width:0}
+.lb-cta{min-height:38px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px}
+
+.studio-box{overflow:visible;border-radius:14px;border-color:rgba(110,168,255,.3);box-shadow:0 20px 60px rgba(0,0,0,.38),0 0 35px rgba(59,130,246,.07)}
+.builder-sticky{position:sticky;top:56px;z-index:20;background:#090c13;border-radius:13px 13px 0 0;box-shadow:0 8px 20px rgba(0,0,0,.3)}
+.studio-top{min-height:43px;padding:5px 10px 5px 12px;border-radius:13px 13px 0 0;gap:8px}
+.studio-top .status{font-size:9px;letter-spacing:.06em}
+.view-toggle{border-radius:7px;padding:2px;gap:2px;background:#050608}
+.view-toggle button{min-height:32px;padding:5px 10px;border-radius:4px;font-family:"Plus Jakarta Sans",sans-serif;font-size:11px;font-weight:700;text-transform:none}
+.view-toggle button[aria-pressed="true"]{background:#2563eb;color:#fff}
+.blueprint{padding:10px;grid-template-columns:45% minmax(0,1fr);gap:12px;align-items:stretch;background:radial-gradient(100% 100% at 25% 40%,#14233d 0%,#090c13 70%)}
+.bp-svg-wrap{width:100%;height:auto;aspect-ratio:1;border-radius:9px;background:#070b15;border-color:rgba(255,255,255,.14);align-self:center}
+.bp-svg-wrap::after{box-shadow:inset 0 -18px 24px rgba(5,6,8,.35)}
+.bp-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#bpSvg{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
+.bp-svg-wrap::after{z-index:1}
+.bp-visit{position:absolute;left:6px;top:6px;z-index:3;background:rgba(30,83,178,.94);border:1px solid rgba(255,255,255,.25);border-radius:4px;padding:3px 5px;font-size:8px;color:#fff;letter-spacing:.04em}
+.bp-reference{position:absolute;right:5px;bottom:5px;z-index:3;width:44px;height:44px;border:2px solid #fff;border-radius:6px;overflow:hidden;background:#111}
+.bp-reference img{width:100%;height:100%;object-fit:cover}
+.bp-readout{display:flex;flex-direction:column;justify-content:center;padding:2px 2px}
+.bp-readout .kicker{font-size:8.5px}
+.bp-readout .live-name{font-size:29px;line-height:.98;margin:4px 0 5px;overflow-wrap:anywhere}
+.bp-description{font-size:11px;line-height:1.35;color:#b7c0cf;margin-bottom:8px}
+.bp-selections{margin:0 0 8px;display:grid;gap:4px}
+.bp-selections>div{display:grid;grid-template-columns:1fr;gap:0}
+.bp-selections dt{font-size:9px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted)}
+.bp-selections dd{margin:0;font-size:12px;font-weight:650;line-height:1.25;color:#f4f6fa}
+.bp-price{padding-top:6px;gap:6px;flex-wrap:wrap}
+.bp-price b{font-size:29px}
+.bp-price small{font-size:11px}
+.bp-design-note{font-size:10px;line-height:1.25;margin-top:3px}
+.builder-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:8px 10px;background:#090c13;border-bottom:1px solid var(--line)}
+.builder-steps[hidden]{display:none!important}
+.builder-steps button{min-height:42px;display:flex;align-items:center;justify-content:center;gap:6px;border:1px solid transparent;border-radius:7px;background:#111722;color:#aab4c5;font-size:12px;font-weight:700;cursor:pointer;padding:5px 3px}
+.builder-steps button i{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:rgba(255,255,255,.08);font-style:normal;font-size:10px;flex:none}
+.builder-steps button[aria-selected="true"]{background:#2563eb;border-color:#6ea8ff;color:#fff}
+.builder-steps button[aria-selected="true"] i{background:rgba(255,255,255,.2)}
+.builder-controls{padding:14px 12px 12px}
+.ctrl-group{margin:0}
+.ctrl-label{font-family:"Plus Jakarta Sans",sans-serif;font-size:13px;letter-spacing:0;text-transform:none;color:#f4f6fa;font-weight:700;margin-bottom:10px}
+#svcCount{display:none}
+.ctrl-label>span:last-child:not(:first-child){font-weight:400;color:var(--muted);font-size:11px}
+.pill-grid{gap:8px}
+.opt-btn{position:relative;min-height:62px;border-radius:8px;padding:11px 12px;justify-content:center;gap:4px;overflow:visible}
+.opt-btn b{font-size:13px;line-height:1.25}
+.opt-btn span{font-family:"Plus Jakarta Sans",sans-serif;font-size:11px;line-height:1.3}
+.opt-btn[aria-pressed="true"]{background:#12284a;border-color:#6ea8ff;box-shadow:inset 0 0 0 1px rgba(110,168,255,.45)}
+.opt-btn[aria-pressed="true"]::after{content:"";position:absolute;top:7px;right:7px;width:7px;height:7px;border-radius:50%;background:#8cbcff;box-shadow:0 0 0 3px rgba(110,168,255,.16)}
+.opt-btn[data-svc="house"]{flex-direction:row;justify-content:space-between;align-items:center;min-height:49px;padding-right:27px}
+.fade-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.fade-opt{padding:5px 5px 9px;align-items:stretch;gap:5px}
+.fade-thumb{width:100%;aspect-ratio:1.35;object-fit:cover;object-position:50% 25%;border-radius:5px;background:#070b15}
+.opt-btn .opt-copy{display:flex;flex-direction:column;gap:2px;padding:0 3px;color:inherit}
+.fade-opt b{font-size:12px}
+.fade-opt .opt-copy>span{font-size:10.5px}
+.design-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.design-opt{align-items:center;text-align:center;padding:10px 5px 9px;min-height:88px;gap:4px}
+.design-icon{width:35px;height:29px;color:#aebdd3;flex:none}
+.design-opt[aria-pressed="true"] .design-icon{color:#9cc8ff}
+.design-opt b{font-size:12px;line-height:1.2}
+.design-opt>span{font-size:10.5px}
+.step-actions{display:flex;gap:8px;margin-top:12px}
+.step-next,.step-back{min-height:44px;border-radius:8px;cursor:pointer;font-size:13px;font-weight:700;padding:10px 14px}
+.step-next{flex:1;border:1px solid rgba(110,168,255,.5);background:rgba(59,130,246,.14);color:#e7f0ff}
+.step-back{border:1px solid var(--line-strong);background:#0c1018;color:#d6dce8}
+.notes-group{margin-top:16px}
+.notes-group label{display:block;font-size:12px;font-weight:600;margin-bottom:7px}
+.note-input{font-size:16px;border-radius:8px;min-height:46px;resize:vertical;line-height:1.4}
+.note-input::placeholder{color:#8993a5}
+.note-meta{text-align:right;font-size:10px;color:var(--muted);margin-top:3px}
+.reference-upload{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px;padding:10px;border:1px dashed var(--line-strong);border-radius:8px}
+.reference-upload input{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
+.upload-btn{display:inline-flex;align-items:center;min-height:40px;padding:8px 12px;border-radius:6px;background:#17243a;color:#fff;font-size:12px;font-weight:700;cursor:pointer}
+.reference-upload input:focus-visible + #removeReference,.reference-upload:focus-within .upload-btn{outline:2px solid var(--cobalt-bright);outline-offset:2px}
+#removeReference{background:transparent;border:1px solid var(--line-strong);color:#fff;border-radius:6px;min-height:40px;padding:6px 10px}
+.reference-upload p{flex-basis:100%;margin:0;font-size:11px;color:var(--muted)}
+.studio-actions{background:#090c13;border-top:1px solid var(--line);padding:12px}
+.studio-actions .btn{border-radius:8px;padding:8px 10px;text-align:center}
+.demo-disclaimer{font-size:11px;color:#9aa3b2;background:#090c13;padding:0 12px 13px;border-radius:0 0 14px 14px}
+.ticket-head{gap:8px}
+.ticket-head b{font-size:27px}
+.ticket-head span{font-size:8.5px}
+.ticket-row{padding:4px 0 8px;align-items:flex-start}
+.ticket-row span:first-child{flex:0 0 76px;font-family:"Plus Jakarta Sans",sans-serif;font-size:12px;text-transform:none}
+.ticket-row b{min-width:0;overflow-wrap:anywhere;white-space:pre-wrap}
+.edit-cut{margin-top:10px;min-height:40px;border:0;background:transparent;color:#8cbcff;font-size:13px;font-weight:700;padding:0;cursor:pointer}
+#manualCopy{margin-top:10px;min-height:130px}
+.sig-band{gap:16px}
+.sig-thumb,.sig-icon-box,.vibe-frame,.review-hero,.loc-card{border-radius:10px}
+.ledger a{min-height:54px}
+.sheet{padding:12px;align-items:center;justify-content:center}
+.sheet-card{border-radius:12px;max-height:calc(100svh - 24px);overflow-y:auto;box-shadow:0 24px 80px rgba(0,0,0,.7)}
+.sheet-card img{width:100%;max-height:60svh;object-fit:contain;background:#050608}
+.sheet-body{padding:16px}
+.sheet-top{align-items:flex-start;gap:12px;margin-bottom:8px}
+.sheet-close{width:44px;height:44px;flex:none;border-radius:50%;border:1px solid var(--line-strong);background:#151b27;color:#fff;font-size:28px;line-height:1;cursor:pointer;display:grid;place-items:center;padding:0}
+.sheet-body .btn{display:flex;border-radius:8px}
+
+.dock{
+ position:fixed;top:auto;left:0;right:0;bottom:0;
+ width:100%;max-width:100vw;margin:0;box-sizing:border-box;
+ display:flex;justify-content:center;
+ padding:8px max(14px,env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left));
+ transform:none;opacity:0;visibility:hidden;
+ transition:opacity .22s ease,visibility 0s linear .22s;
+}
+.dock.show{transform:none;opacity:1;visibility:visible;transition:opacity .22s ease,visibility 0s;}
+.dock-in{width:100%;max-width:492px;min-width:0;margin:0 auto;border-radius:12px;grid-template-columns:minmax(0,1fr) auto;background:rgba(12,15,23,.97);box-shadow:0 8px 28px rgba(0,0,0,.5)}
+.dock-in .btn{min-width:0;border-radius:8px;white-space:nowrap;min-height:44px}
+.toast{left:14px;right:14px;margin:0 auto;width:max-content;max-width:calc(100% - 28px);white-space:normal;text-align:center;transform:translateY(10px);border-radius:8px;font-family:"Plus Jakarta Sans",sans-serif;font-size:12px}
+.toast.on{transform:translateY(0)}
+footer.end .links a{display:inline-flex;align-items:center;min-height:40px}
+
+@media(max-width:359px){
+ .blueprint{grid-template-columns:45% minmax(0,1fr);gap:8px;padding:8px}
+ .bp-readout .live-name{font-size:24px}
+ .bp-description{display:none}
+ .ticket-head b{font-size:23px}
+ .sec-meta{gap:8px;flex-wrap:wrap}
+}
+@media(max-height:700px){
+ .blueprint{grid-template-columns:40% minmax(0,1fr);padding:7px 10px;gap:10px}
+ .bp-description{display:none}
+ .bp-readout .live-name{font-size:24px;margin:2px 0 4px}
+ .bp-selections{display:none}
+ .studio-top{min-height:38px}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ *,*::before,*::after{animation-duration:.01ms!important;transition-duration:0s!important;scroll-behavior:auto!important}
+}
+
+.filter-bar{display:flex;justify-content:space-between;gap:4px;overflow-x:auto}
+.filter-bar button{padding:7px 5px;flex:1 0 auto;font-size:10.5px;letter-spacing:.01em;text-align:center;min-height:40px}
+.blueprint{grid-template-columns:48% minmax(0,1fr)}
+.bp-visit{top:auto;bottom:6px;left:6px;font-size:8.5px;padding:4px 6px}
+@media(max-width:359px){
+ .filter-bar{flex-wrap:wrap;justify-content:flex-start}
+ .filter-bar button{flex:0 0 auto;padding:6px 9px}
+}
+
+.bp-svg-wrap{align-self:center}
+.bp-description{margin-bottom:6px}
+#manualCopy{scroll-margin-top:380px}
+@media(min-width:360px){
+ .blueprint{grid-template-columns:49% minmax(0,1fr);gap:11px}
+}
+.fade-thumb{aspect-ratio:1.25;object-position:50% 15%}
+.pref-note{margin:-2px 0 12px;font-family:"Plus Jakarta Sans",sans-serif;font-size:12px;line-height:1.45;color:#aaaeb6;font-weight:400}
+#step3>.pref-note{margin:10px 0 0}
+.menu-note{margin:14px 0 0;font-family:"Plus Jakarta Sans",sans-serif;font-size:12px;line-height:1.5;color:#aaaeb6}
+
+.regulars{margin-top:28px;border:1px solid var(--line-strong);border-radius:8px;overflow:hidden;background:linear-gradient(145deg,#101a30 0%,#090b10 65%)}
+.regulars-top{padding:22px 18px 16px}
+.regulars-kicker{display:block;color:#83b5ff;font-size:10px;letter-spacing:.08em;margin-bottom:10px}
+.regulars h3{font-size:36px;line-height:1;margin:0 0 10px}
+.regulars p{margin:0;color:#b9c2d1;font-size:13.5px;line-height:1.5}
+.regulars-link{display:inline-flex;align-items:center;min-height:44px;color:#8fbcff;font-size:13px;font-weight:700;text-decoration:none}
+.regulars-share{padding:16px 18px 18px;border-top:1px solid var(--line)}
+#shareRojas{width:100%;margin-top:12px;font-family:inherit}
+#shareManual{box-sizing:border-box;width:100%;margin-top:10px;padding:12px;background:#050608;color:#fff;border:1px solid var(--line-strong);border-radius:4px;font-size:16px}
+
+/* ===== v3 app layout ===== */
+body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+main{padding-top:56px}
+.tab[hidden]{display:none!important}
+.tab{padding:0 0 18px}
+.tab.enter{animation:tabIn .24s ease both}
+@keyframes tabIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.tab-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:16px 0 10px}
+.tab-head h2{font-size:38px;line-height:.95;margin:0}
+.tab-head span{font-family:"Space Mono",monospace;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+
+/* Home */
+.home-hero{position:relative;height:318px;overflow:hidden;background:#050608}
+.home-hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:56% 20%;filter:contrast(1.06) saturate(.95)}
+.home-hero::after{content:"";position:absolute;inset:0;background:radial-gradient(80% 50% at 88% 10%,rgba(59,130,246,.32),transparent 62%),linear-gradient(180deg,rgba(5,6,8,.25) 0%,rgba(5,6,8,.15) 35%,rgba(5,6,8,.82) 72%,#050608 100%)}
+.home-hero-in{position:absolute;z-index:2;left:0;right:0;bottom:0;width:min(100%,520px);margin:0 auto;padding:0 18px 14px;display:flex;flex-direction:column;align-items:flex-start}
+.home-kicker{font-size:9.5px;letter-spacing:.18em;color:#c3ccdb}
+.home-hero h1{font-size:64px;line-height:.86;margin:6px 0 2px}
+.home-tag{font-size:20px;color:#e6e9f0}
+.home-proof{display:flex;align-items:center;gap:7px;margin:10px 0 12px;font-size:12.5px;color:#c3ccdb}
+.home-proof b{color:#fff;font-size:15px}
+.home-proof i{width:3px;height:3px;border-radius:50%;background:#6b7485;margin:0 3px}
+.home-book{width:100%;min-height:50px;border-radius:8px;font-size:15px}
+.home-body{padding-top:12px}
+.row-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.row-head b{font-size:14px}
+.row-head a{color:#8fbcff;font-size:12.5px;font-weight:700;text-decoration:none;min-height:32px;display:inline-flex;align-items:center}
+.home-strip{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -18px;padding:0 18px 4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.home-strip::-webkit-scrollbar{display:none}
+.home-cut{flex:0 0 118px;scroll-snap-align:start;padding:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#0b0e15;color:#fff;text-align:left;cursor:pointer;font-family:inherit}
+.home-cut img{display:block;width:100%;height:132px;object-fit:cover}
+.home-cut b{display:block;padding:7px 8px 8px;font-family:"Bebas Neue",sans-serif;font-weight:400;font-size:16px;letter-spacing:.04em;line-height:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.shortcuts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}
+.shortcuts a{display:flex;flex-direction:column;gap:2px;padding:10px 8px;border:1px solid var(--line);border-radius:10px;background:linear-gradient(160deg,#101a30,#090b10);text-decoration:none;color:#fff;min-height:58px}
+.shortcuts b{font-family:"Bebas Neue",sans-serif;font-weight:400;font-size:19px;letter-spacing:.04em;line-height:1}
+.shortcuts span{font-size:10px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* Cuts */
+#tab-cuts .filter-bar{margin:0 0 10px}
+.cut-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.cut-card{margin:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#0b0e15;cursor:pointer}
+.cut-card[hidden]{display:none!important}
+.cut-card .img-wrap{aspect-ratio:4/5!important;overflow:hidden}
+.cut-card img{width:100%;height:100%;object-fit:cover;display:block}
+.cut-card figcaption{display:block;padding:8px 9px 9px;min-height:0}
+.cut-card figcaption b{display:block;font-family:"Bebas Neue",sans-serif;font-weight:400;font-size:17px;letter-spacing:.04em;line-height:1}
+.ig-link{display:flex;align-items:center;min-height:44px;margin-top:8px;color:#b9d4ff;font-size:13px;text-decoration:none}
+.sheet-actions{display:grid;grid-template-columns:1.3fr 1fr;gap:8px}
+.sheet-actions .btn{width:100%;border-radius:8px}
+
+/* Build */
+#tab-build .wrap{padding-top:12px}
+#tab-build .tab-head{display:none}
+.studio-actions{grid-template-columns:1fr!important}
+.studio-actions .btn{width:100%}
+#stepNext{display:none}
+.step-actions{justify-content:flex-start}
+.ctrl-group.step-in{animation:stepIn .26s ease both}
+@keyframes stepIn{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:none}}
+
+/* Services */
+.svc-list{display:grid;gap:9px}
+.svc-row{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:11px;align-items:center;padding:9px;border:1px solid var(--line);border-radius:12px;background:#0a0d14}
+.svc-row.hot{border-color:rgba(110,168,255,.38);background:linear-gradient(150deg,#101a30,#090b10)}
+.svc-thumb{width:64px;height:64px;border-radius:9px;object-fit:cover;display:block}
+.svc-icon{display:grid;place-items:center;background:#0c1424;border:1px solid rgba(110,168,255,.3)}
+.svc-main{display:flex;flex-direction:column;gap:2px;min-width:0}
+.svc-main b{font-family:"Bebas Neue",sans-serif;font-weight:400;font-size:21px;letter-spacing:.04em;line-height:1}
+.svc-desc{font-size:11.5px;color:#aeb7c6;line-height:1.3}
+.svc-meta{font-size:12px;color:#c3ccdb}
+.svc-meta strong{color:#fff;font-size:14px}
+.svc-actions{display:flex;flex-direction:column;gap:6px}
+.svc-actions .lb-cta,.svc-build{min-width:64px;min-height:36px;display:inline-flex;align-items:center;justify-content:center;border-radius:7px;font-size:12.5px;font-weight:700;text-decoration:none;font-family:inherit;cursor:pointer}
+.svc-actions .lb-cta{background:linear-gradient(180deg,#599cff,#2668e6);color:#fff}
+.svc-build{border:1px solid var(--line-strong);background:rgba(12,15,24,.72);color:#f3f5f8}
+
+/* Info */
+.info-review{padding:14px;border:1px solid var(--line);border-radius:12px;background:#090b10}
+.info-rating{display:flex;align-items:baseline;gap:8px}
+.info-rating b{font-size:26px}
+.info-rating span{font-size:12px;color:var(--muted)}
+.info-review blockquote{margin:8px 0 6px;font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-size:21px;line-height:1.2}
+.info-review .who{font-family:"Space Mono",monospace;font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+#tab-info .regulars{margin-top:12px}
+#tab-info .regulars-top{padding:16px 16px 10px}
+#tab-info .regulars h3{font-size:32px}
+#tab-info .regulars-share{padding:12px 16px 14px}
+#tab-info #shareRojas{margin-top:0}
+.info-rows{margin-top:12px;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.info-row{border-bottom:1px solid var(--line);background:#090b10}
+.info-row:last-child{border-bottom:0}
+.info-row summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:52px;padding:0 14px;cursor:pointer;font-size:14px}
+.info-row summary::-webkit-details-marker{display:none}
+.info-row summary span{font-size:12px;color:var(--muted)}
+.info-row summary::after{content:"+";color:#8fbcff;font-size:18px;margin-left:4px}
+.info-row[open] summary::after{content:"–"}
+.info-row .hours-tbl{margin:0 14px 10px;width:calc(100% - 28px)}
+.info-small{margin:0 14px 12px;font-size:12.5px;color:#b7c0cf;line-height:1.45}
+.info-row .loc-card{margin:0 14px 12px}
+.info-row .loc-card a{display:inline-flex;margin-top:6px;color:#8fbcff;font-size:12.5px;font-weight:700;text-decoration:none}
+.preview-label{margin:6px 0 0;font-size:10.5px;color:#6f7888}
+
+/* Tab bar */
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:55;display:grid;grid-template-columns:repeat(5,1fr);gap:2px;padding:6px 6px calc(6px + env(safe-area-inset-bottom));background:rgba(7,9,14,.96);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid rgba(255,255,255,.09)}
+.tabbar a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:52px;border-radius:10px;color:#8d97a8;text-decoration:none;font-size:10.5px;font-weight:700;transition:color .18s ease,background .18s ease}
+.tabbar svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tabbar a[aria-current="page"]{color:#fff;background:linear-gradient(180deg,rgba(89,156,255,.28),rgba(38,104,230,.16))}
+.tabbar a[data-go="build"] svg{stroke:#9cc2ff}
+.toast{bottom:calc(84px + env(safe-area-inset-bottom))!important}
+html.sheet-open .tabbar{visibility:hidden}
+@media (prefers-reduced-motion:reduce){.tab.enter,.ctrl-group.step-in{animation:none!important}.tabbar a{transition:none}}
+
+
+/* compact builder so each step clears the tab bar */
+#tab-build .wrap{padding-top:8px}
+#tab-build .studio-top{min-height:38px;padding-top:3px;padding-bottom:3px}
+#tab-build .blueprint{padding:7px 10px}
+#tab-build .bp-svg-wrap{width:64%;justify-self:center}
+#tab-build .builder-steps{padding:6px 10px}
+#tab-build .builder-steps button{min-height:38px}
+#tab-build .builder-controls{padding:10px 12px 8px}
+#tab-build .pref-note{margin-bottom:8px}
+#tab-build .fade-thumb{aspect-ratio:2.05}
+#tab-build .step-actions{margin-top:8px}
+#tab-build .studio-actions{margin-top:8px}
+#tab-build .demo-disclaimer{margin-top:6px}
+.sheet-actions{grid-template-columns:1fr}
+
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <div class="inner">
+    <a class="mark" href="#home" aria-label="Rojas Home">
+      <!-- Custom chrome winged RC crest inspired by his Booksy emblem -->
+      <svg class="crest" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs>
+          <linearGradient id="cg" x1="24" y1="4" x2="24" y2="44" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#ffffff"/>
+            <stop offset="48%" stop-color="#9ca6b8"/>
+            <stop offset="72%" stop-color="#f2f5fb"/>
+            <stop offset="100%" stop-color="#7c8799"/>
+          </linearGradient>
+        </defs>
+        <path d="M17 11L20 6L24 10L28 6L31 11H17Z" fill="url(#cg)"/>
+        <path d="M6 21C10 21 13 23 15 26C11 26 8 24 6 21ZM4 26C9 26 12 27.5 15 30C10.5 30 7 28.5 4 26ZM42 21C38 21 35 23 33 26C37 26 40 24 42 21ZM44 26C39 26 36 27.5 33 30C37.5 30 41 28.5 44 26Z" fill="url(#cg)" opacity=".88"/>
+        <text x="24" y="34" text-anchor="middle" fill="url(#cg)" font-family="Bebas Neue, sans-serif" font-size="24" letter-spacing="1">R</text>
+        <rect x="2" y="2" width="44" height="44" rx="22" stroke="rgba(59,130,246,.55)" stroke-width="1.2"/>
+      </svg>
+      <span class="mark-txt">
+        <b class="chrome">ROJAS</b>
+        <span>LINCOLNTON · NC</span>
+      </span>
+    </a>
+    <div class="lang-switch" role="group" aria-label="Language">
+      <button type="button" data-lang="en" aria-pressed="true">EN</button>
+      <button type="button" data-lang="es" aria-pressed="false">ES</button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+<section class="tab" id="tab-home" data-tab="home" aria-label="Home">
+  <div class="home-hero">
+    <img src="assets/barber-action.jpg" alt="Isaac (Rojas) cutting hair in his Lincolnton studio">
+    <div class="home-hero-in">
+      <span class="home-kicker mono">LINCOLNTON, NC · @ROJASCUTZZZZ</span>
+      <h1 class="disp chrome">ROJAS</h1>
+      <span class="serif home-tag">Precisión es el arte.</span>
+      <div class="home-proof"><b>5.0 ★</b><span data-en="105 Booksy reviews" data-es="105 reseñas en Booksy">105 Booksy reviews</span><i></i><b>5+</b><span data-en="years" data-es="años">years</span></div>
+      <a class="btn btn-blue home-book" data-book href="https://booksy.com/en-us/1446119_rojascutzzzz_barber-shop_26822_lincolnton" data-en="Book on Booksy" data-es="Reservar en Booksy">Book on Booksy</a>
+    </div>
+  </div>
+  <div class="wrap home-body">
+    <div class="row-head"><b data-en="His cuts" data-es="Sus cortes">His cuts</b><a href="#cuts" data-en="See all →" data-es="Ver todos →">See all →</a></div>
+    <div class="home-strip" aria-label="Rojas cuts">
+      <button type="button" class="home-cut" data-open-cut="0"><img src="assets/dezign-freestyle.jpg" alt="" loading="lazy"><b data-en="Freestyle DeZign" data-es="Diseño Freestyle">Freestyle DeZign</b></button><button type="button" class="home-cut" data-open-cut="1"><img src="assets/beard-fade.jpg" alt="" loading="lazy"><b data-en="Skin Fade + Full Beard" data-es="Skin Fade + Barba">Skin Fade + Full Beard</b></button><button type="button" class="home-cut" data-open-cut="4"><img src="assets/highlights-top.jpg" alt="" loading="lazy"><b data-en="Blonde Highlights" data-es="Mechas Rubias">Blonde Highlights</b></button><button type="button" class="home-cut" data-open-cut="5"><img src="assets/highlights-side.jpg" alt="" loading="lazy"><b data-en="Highlights + Clean Taper" data-es="Mechas + Taper Limpio">Highlights + Clean Taper</b></button><button type="button" class="home-cut" data-open-cut="3"><img src="assets/curls.jpg" alt="" loading="lazy"><b data-en="Curls + Sharp Lineup" data-es="Rizos + Línea Marcada">Curls + Sharp Lineup</b></button><button type="button" class="home-cut" data-open-cut="2"><img src="assets/design-bald.jpg" alt="" loading="lazy"><b data-en="Razor Beard Detail" data-es="Perfilado de Barba">Razor Beard Detail</b></button>
+    </div>
+    <div class="shortcuts">
+      <a href="#cuts"><b data-en="Cuts" data-es="Cortes">Cuts</b><span data-en="Gallery" data-es="Galería">Gallery</span></a>
+      <a href="#build"><b data-en="Build" data-es="Armar">Build</b><span data-en="Your cut" data-es="Tu corte">Your cut</span></a>
+      <a href="#services"><b data-en="Services" data-es="Servicios">Services</b><span data-en="Prices" data-es="Precios">Prices</span></a>
+      <a href="#info"><b data-en="Info" data-es="Info">Info</b><span data-en="Hours & more" data-es="Horario y más">Hours & more</span></a>
+    </div>
+  </div>
+</section>
+<section class="tab" id="tab-cuts" data-tab="cuts" hidden>
+  <div class="wrap">
+    <div class="tab-head"><h2 class="disp chrome" data-en="CUTS" data-es="CORTES">CUTS</h2><span data-en="Tap a cut to enlarge" data-es="Toca un corte para ampliar">Tap a cut to enlarge</span></div>
+    <div class="filter-bar" role="group" aria-label="Filter cuts">
+      <button type="button" data-filter="all" aria-pressed="true" data-en="All" data-es="Todos">All</button>
+      <button type="button" data-filter="dezigns" aria-pressed="false">DeZigns</button>
+      <button type="button" data-filter="fades" aria-pressed="false">Fades</button>
+      <button type="button" data-filter="highlights" aria-pressed="false" data-en="Highlights" data-es="Mechas">Highlights</button>
+      <button type="button" data-filter="beard" aria-pressed="false" data-en="Beard" data-es="Barba">Beard</button>
+    </div>
+    <div class="cut-grid" id="lookbook">
+      <figure class="cut-card" data-svc-book="cut" data-book-href="https://booksy.com/en-us/1446119_rojascutzzzz_barber-shop_26822_lincolnton?do=open-widget&variantId=17695751" data-cat="dezigns fades" data-img="assets/dezign-freestyle.jpg" data-title-en="Freestyle DeZign" data-title-es="Diseño Freestyle" data-desc-en="Custom razor linework carved clean into a mid fade. Get the look with a Male Haircut for $35 (45 min), plus your design." data-desc-es="Diseño a navaja sobre un mid fade. Pide tu Corte de caballero por $35 (45 min) y cuéntale a Rojas tu diseño.">
+          <div class="img-wrap">
+            <img src="assets/dezign-freestyle.jpg" alt="Freestyle custom hair design by Rojas">
+          </div>
+          <figcaption><b class="chrome" data-en="FREESTYLE DEZIGN" data-es="DISEÑO FREESTYLE">FREESTYLE DEZIGN</b>
+          </figcaption>
+        </figure><figure class="cut-card" data-svc-book="beard" data-book-href="https://booksy.com/en-us/1446119_rojascutzzzz_barber-shop_26822_lincolnton?do=open-widget&variantId=22934563" data-cat="fades beard" data-img="assets/beard-fade.jpg" data-title-en="Skin Fade + Full Beard" data-title-es="Skin Fade + Barba" data-desc-en="A seamless skin fade blended into a sculpted beard. Book Haircut and Beard for $45 (1 hr)." data-desc-es="Un skin fade conectado con una barba bien definida. Reserva Corte y barba por $45 (1 hora).">
+            <div class="img-wrap">
+              <img src="assets/beard-fade.jpg" alt="Skin fade with sculpted beard">
+            </div>
+            <figcaption><b data-en="SKIN FADE + BEARD" data-es="FADE + BARBA">SKIN FADE + BEARD</b>
+            </figcaption>
+          </figure><figure class="cut-card" data-svc-book="beard" data-book-href="https://booksy.com/en-us/1446119_rojascutzzzz_barber-shop_26822_lincolnton?do=open-widget&variantId=22934563" data-cat="beard" data-img="assets/design-bald.jpg" data-title-en="Razor Beard Detail" data-title-es="Perfilado de Barba" data-desc-en="Crisp razor beard edges and a clean finish. Pair yours with a fresh cut: Haircut and Beard, $45 (1 hr)." data-desc-es="Barba perfilada a navaja con un acabado impecable. Combínala con un corte: Corte y barba, $45 (1 hora).">
+            <div class="img-wrap">
+              <img src="assets/design-bald.jpg" alt="Crisp razor beard lineup">
+            </div>
+            <figcaption><b data-en="BEARD LINEUP" data-es="BARBA AL RAS">BEARD LINEUP</b>
+            </figcaption>
+          </figure><figure class="cut-card" data-svc-book="cut" data-book-href="https://booksy.com/en-us/1446119_rojascutzzzz_barber-shop_26822_lincolnton?do=open-widget&variantId=17695751" data-cat="fades" data-img="assets/curls.jpg" data-title-en="Curls + Sharp Lineup" data-title-es="Rizos + Línea Marcada" data-desc-en="Natural curls on top with a sharp front hairline. Book a Male Haircut for $35 (45 min)." data-desc-es="Rizos naturales arriba con la frente bien definida. Reserva un Corte de caballero por $35 (45 min).">
+            <div class="img-wrap">
+              <img src="assets/curls.jpg" alt="Curly hair with sharp lineup">
+            </div>
+            <figcaption><b data-en="CURLS + LINEUP" data-es="RIZOS + LÍNEA">CURLS + LINEUP</b>
+            </figcaption>
+          </figure><figure class="cut-card" data-svc-book="highlights" data-book-href="https://booksy.com/en-us/1446119_rojascutzzzz_barber-shop_26822_lincolnton?do=open-widget&variantId=21932112" data-cat="highlights" data-img="assets/highlights-top.jpg" data-title-en="Blonde Highlights" data-title-es="Mechas Rubias" data-desc-en="Bright blonde highlights that bring out every curl. Book Blonde Highlights for $100 (2 hr)." data-desc-es="Mechas rubias luminosas que resaltan cada rizo. Reserva Mechas rubias por $100 (2 horas).">
+            <div class="img-wrap">
+              <img src="assets/highlights-top.jpg" alt="Blonde highlights on curls">
+            </div>
+            <figcaption><b data-en="HIGHLIGHTS" data-es="MECHAS RUBIAS">HIGHLIGHTS</b>
+            </figcaption>
+          </figure><figure class="cut-card" data-svc-book="highlights" data-book-href="https://booksy.com/en-us/1446119_rojascutzzzz_barber-shop_26822_lincolnton?do=open-widget&variantId=21932112" data-cat="highlights fades" data-img="assets/highlights-side.jpg" data-title-en="Highlights + Clean Taper" data-title-es="Mechas + Taper Limpio" data-desc-en="Textured blonde highlights above a clean side taper. Book Blonde Highlights for $100 (2 hr)." data-desc-es="Mechas rubias con textura sobre un taper limpio a los lados. Reserva Mechas rubias por $100 (2 horas).">
+          <div class="img-wrap" style="aspect-ratio:16/10">
+            <img src="assets/highlights-side.jpg" alt="Blonde highlights with taper" style="object-position:50% 35%">
+          </div>
+          <figcaption><b class="chrome" data-en="HIGHLIGHTS + TAPER" data-es="MECHAS + TAPER">HIGHLIGHTS + TAPER</b>
+          </figcaption>
+        </figure>
+    </div>
+    <a class="ig-link" href="https://www.instagram.com/rojascutzzzz/" target="_blank" rel="noopener" data-en="More cuts on Instagram →" data-es="Más cortes en Instagram →">More cuts on Instagram →</a>
+  </div>
+</section>
+  <!-- 02 // ARMA TU CORTE · CUT BUILDER -->
+  <section class="tab" id="tab-build" data-tab="build" hidden>
+    <div class="wrap">
+      <div class="tab-head"><h2 class="disp chrome" data-en="BUILD YOUR CUT" data-es="ARMA TU CORTE">BUILD YOUR CUT</h2></div>
+
+      <div class="studio-box" id="studioBox">
+        <div class="builder-sticky" id="builderSticky">
+          <div class="studio-top">
+            <span class="status mono"><i></i><span data-en="YOUR LIVE PREVIEW" data-es="TU VISTA PREVIA">YOUR LIVE PREVIEW</span></span>
+            <div class="view-toggle" role="group" aria-label="Preview mode">
+              <button data-en="Customize" data-es="Personalizar" type="button" data-view="client" aria-pressed="true">Customize</button>
+              <button data-en="My Cut" data-es="Mi corte" type="button" data-view="barber" aria-pressed="false">My Cut</button>
+            </div>
+          </div>
+
+          <div class="blueprint" id="blueprint">
+            <div class="bp-svg-wrap">
+              <img id="bpPhoto" class="bp-photo" alt="Preview of selected haircut" width="620" height="620">
+              <img id="bpBeard" class="bp-photo" src="assets/preview-beard.webp" alt="" width="620" height="620" hidden>
+              <svg id="bpSvg" viewBox="0 0 620 620" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <defs>
+                  <filter id="shaveSoft" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation=".65"/></filter>
+                </defs>
+                <g id="designLayer" stroke-linecap="round" stroke-linejoin="round"></g>
+              </svg>
+              <span class="bp-visit mono" id="mobileBadge" hidden></span>
+              <div class="bp-reference" id="bpReference" hidden><img id="bpReferenceImg" alt=""></div>
+            </div>
+            <div class="bp-readout" aria-live="polite">
+              <div class="kicker mono" data-en="YOUR SELECTION" data-es="TU SELECCIÓN">YOUR SELECTION</div>
+              <div class="live-name chrome" id="bpTitle">MID SKIN FADE</div>
+              <div id="bpDescription" class="bp-description"></div>
+              <dl class="bp-selections">
+                <div><dt><span data-en="Service" data-es="Servicio">Service</span></dt><dd id="bpService">Male Haircut</dd></div>
+                <div><dt><span data-en="DeZign" data-es="Diseño">DeZign</span></dt><dd id="bpDesign">No Design</dd></div>
+              </dl>
+              <div class="bp-price"><b id="bpPrice">$35</b><small id="bpDur">45 min</small></div>
+              <div class="bp-design-note" id="bpDesignNote" hidden></div>
+            </div>
+          </div>
+
+          <div class="builder-steps" role="tablist" aria-label="Customize your cut" id="builderSteps">
+            <button type="button" role="tab" id="stepTab1" data-step="1" aria-controls="step1" aria-selected="true"><i>1</i><span data-en="Service" data-es="Servicio">Service</span></button>
+            <button type="button" role="tab" id="stepTab2" data-step="2" aria-controls="step2" aria-selected="false"><i>2</i><span data-en="Style" data-es="Estilo">Style</span></button>
+            <button type="button" role="tab" id="stepTab3" data-step="3" aria-controls="step3" aria-selected="false"><i>3</i><span data-en="DeZign" data-es="Diseño">DeZign</span></button>
+          </div>
+        </div>
+
+        <div id="clientView">
+          <div class="builder-controls">
+            <div class="ctrl-group" id="step1" role="tabpanel" aria-labelledby="stepTab1">
+              <div class="ctrl-label"><span data-en="Choose your service" data-es="Elige tu servicio">Choose your service</span><span id="svcCount">5</span></div>
+              <div class="pill-grid">
+                <button type="button" class="opt-btn" data-svc="cut" aria-pressed="true"><b data-en="Male Haircut" data-es="Corte de caballero">Male Haircut</b><span>$35 · 45 min</span></button><button type="button" class="opt-btn" data-svc="beard" aria-pressed="false"><b data-en="Haircut &amp; Beard" data-es="Corte y barba">Haircut &amp; Beard</b><span>$45 · 1 hr</span></button><button type="button" class="opt-btn" data-svc="lineup" aria-pressed="false"><b data-en="Line Up" data-es="Línea / perfilado">Line Up</b><span>$20 · 20 min</span></button><button type="button" class="opt-btn" data-svc="highlights" aria-pressed="false"><b data-en="Blonde Highlights" data-es="Mechas rubias">Blonde Highlights</b><span>$100 · 2 hr</span></button><button type="button" class="opt-btn" data-svc="house" aria-pressed="false" style="grid-column:1/-1"><b data-en="House Call (Mobile Service)" data-es="Servicio a domicilio">House Call (Mobile Service)</b><span>$100 · 2 hr</span></button>
+              </div>
+            </div>
+            <div class="ctrl-group" id="step2" role="tabpanel" aria-labelledby="stepTab2" hidden>
+              <div class="ctrl-label"><span data-en="Pick your style" data-es="Elige tu estilo">Pick your style</span></div>
+<p class="pref-note" id="stylePrefNote"></p>
+              <div class="pill-grid three fade-grid">
+                <button type="button" class="opt-btn fade-opt" data-fade="mid" aria-pressed="true"><img class="fade-thumb" data-thumb="mid" alt=""><span class="opt-copy"><b data-en="Mid Fade" data-es="Mid Fade">Mid Fade</b><span data-en="Balanced" data-es="Clásico">Balanced</span></span></button><button type="button" class="opt-btn fade-opt" data-fade="low" aria-pressed="false"><img class="fade-thumb" data-thumb="low" alt=""><span class="opt-copy"><b data-en="Taper Fade" data-es="Taper Fade">Taper Fade</b><span data-en="Clean neck" data-es="Sutil">Clean neck</span></span></button><button type="button" class="opt-btn fade-opt" data-fade="burst" aria-pressed="false"><img class="fade-thumb" data-thumb="burst" alt=""><span class="opt-copy"><b data-en="Burst Fade" data-es="Burst Fade">Burst Fade</b><span data-en="Curved" data-es="Curvo">Curved</span></span></button><button type="button" class="opt-btn fade-opt" data-fade="curls" aria-pressed="false"><img class="fade-thumb" data-thumb="curls" alt=""><span class="opt-copy"><b data-en="Curly Hair" data-es="Cabello rizado">Curly Hair</b><span data-en="Natural top" data-es="Natural">Natural top</span></span></button>
+              </div>
+            </div>
+            <div class="ctrl-group" id="step3" role="tabpanel" aria-labelledby="stepTab3" hidden>
+              <div class="ctrl-label"><span data-en="Finish with a DeZign" data-es="Termina con un diseño">Finish with a DeZign</span><span data-en="Optional" data-es="Opcional">Optional</span></div>
+              <div class="pill-grid three design-grid">
+                <button type="button" class="opt-btn design-opt" data-design="none" aria-pressed="true"><svg class="design-icon" viewBox="0 0 40 33" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="20" cy="16" r="11"/><path d="M12 23L28 9"/></svg><b data-en="No Design" data-es="Sin diseño">No Design</b><span>—</span></button><button type="button" class="opt-btn design-opt" data-design="freestyle" aria-pressed="false"><svg class="design-icon" viewBox="0 0 40 33" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 22C12 4 18 5 17 15S28 28 30 13C31 7 35 7 37 10"/><path d="M8 27Q22 30 36 23"/></svg><b data-en="Freestyle" data-es="Freestyle">Freestyle</b><span data-en="Custom" data-es="Personalizado">Custom</span></button><button type="button" class="opt-btn design-opt" data-design="custom" aria-pressed="false"><svg class="design-icon" viewBox="0 0 40 33" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="5" width="26" height="23" rx="3"/><circle cx="15" cy="12" r="2"/><path d="M8 25L17 17L23 22L27 18L33 24"/></svg><b data-en="Own Photo" data-es="Mi foto">Own Photo</b><span data-en="Bring ref" data-es="Referencia">Bring ref</span></button>
+              </div>
+<div class="reference-upload" id="referenceUpload" hidden>
+                <label for="referenceFile" class="upload-btn"><span data-en="Choose a reference photo" data-es="Elegir foto de referencia">Choose a reference photo</span></label>
+                <input type="file" id="referenceFile" accept="image/*">
+                <button type="button" id="removeReference" hidden data-en="Remove" data-es="Quitar">Remove</button>
+                <p data-en="Your photo stays on your device. Bring it to your appointment or send it to Rojas on Instagram." data-es="Tu foto se queda en tu dispositivo. Muéstrasela a Rojas en tu cita o envíasela por Instagram.">Your photo stays on your device. Bring it to your appointment or send it to Rojas on Instagram.</p>
+              </div>
+              <div class="notes-group">
+                <label for="cutNote" data-en="Notes for Rojas (Optional)" data-es="Notas para Rojas (opcional)">Notes for Rojas (Optional)</label>
+                <textarea id="cutNote" class="note-input" maxlength="100" rows="2" placeholder="e.g. Keep length on top"></textarea>
+                <div class="note-meta"><span id="noteCount">0</span>/100</div>
+              </div>
+            </div>
+            <div class="step-actions">
+              <button class="step-back" data-en="Back" data-es="Atrás" type="button" id="stepBack" hidden>Back</button>
+              <button type="button" class="step-next" id="stepNext">Next: Haircut →</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="barberView" class="barber-ticket" hidden>
+          <div class="ticket-head">
+            <b class="chrome" data-en="YOUR CUT · ROJAS" data-es="TU CORTE · ROJAS">YOUR CUT · ROJAS</b>
+            <span data-en="CUT SUMMARY" data-es="RESUMEN DEL CORTE">CUT SUMMARY</span>
+          </div>
+          <div class="ticket-rows" id="ticketRows"></div>
+          <button class="edit-cut" data-en="← Edit my cut" data-es="← Editar mi corte" type="button" id="editCut">← Edit my cut</button>
+          <textarea id="manualCopy" class="note-input" readonly hidden aria-label="Copy your cut summary"></textarea>
+        </div>
+
+        <div class="studio-actions">
+          <a class="btn btn-blue" id="builderBook" data-en="Copy &amp; book on Booksy" data-es="Copiar y reservar en Booksy" data-book data-svc-book="cut" href="https://booksy.com/en-us/1446119_rojascutzzzz_barber-shop_26822_lincolnton?do=open-widget&variantId=17695751">Copy &amp; book on Booksy</a>
+        </div>
+        <p class="demo-disclaimer" data-en="Illustration only. Copy &amp; book saves your cut summary so you can paste it into your Booksy notes." data-es="Solo ilustración. Copiar y reservar guarda el resumen de tu corte para pegarlo en tus notas de Booksy.">Illustration only. Copy &amp; book saves your cut summary so you can paste it into your Booksy notes.</p>
+      </div>
+      <div id="previewStore" hidden><img data-preview="mid" src="assets/preview-mid.webp" alt="" decoding="async"><img data-preview="mid-hl" src="assets/preview-mid-hl.webp" alt="" decoding="async"><img data-preview="low" src="assets/preview-low.webp" alt="" decoding="async"><img data-preview="low-hl" src="assets/preview-low-hl.webp" alt="" decoding="async"><img data-preview="high" src="assets/preview-high.webp" alt="" decoding="async"><img data-preview="high-hl" src="assets/preview-high-hl.webp" alt="" decoding="async"><img data-preview="burst" src="assets/preview-burst.webp" alt="" decoding="async"><img data-preview="burst-hl" src="assets/preview-burst-hl.webp" alt="" decoding="async"><img data-preview="curls" src="assets/preview-curls.webp" alt="" decoding="async"><img data-preview="curls-hl" src="assets/preview-curls-hl.webp" alt="" decoding="async"><img data-preview="sharp" src="assets/preview-sharp.webp" alt="" decoding="async"><img data-preview="sharp-hl" src="assets/preview-sharp-hl.webp" alt="" decoding="async"></div>
+    </div>
+  </section>
+
+
+<section class="tab" id="tab-services" data-tab="services" hidden>
+  <div class="wrap">
+    <div class="tab-head"><h2 class="disp chrome" data-en="SERVICES" data-es="SERVICIOS">SERVICES</h2><span data-en="Booksy prices" data-es="Precios de Booksy">Booksy prices</span></div>
+    <div class="svc-list">
+      <article class="svc-row">
+      <img class="svc-thumb" src="assets/curls.jpg" alt="" loading="lazy">
+      <div class="svc-main">
+        <b data-en="Male Haircut" data-es="Corte de caballero">Male Haircut</b>
+        <span class="svc-desc" data-en="Fades, tapers, and lineups." data-es="Fades, tapers y líneas.">Fades, tapers, and lineups.</span>
+        <span class="svc-meta"><strong>$35</strong> · <span data-en="45 min" data-es="45 min">45 min</span></span>
+      </div>
+      <div class="svc-actions">
+        <a class="lb-cta" data-book data-svc-book="cut" href="https://booksy.com/en-us/1446119_rojascutzzzz_barber-shop_26822_lincolnton?do=open-widget&variantId=17695751" data-en="Book" data-es="Reservar">Book</a>
+        <button type="button" class="svc-build" data-build-svc="cut" data-en="Build" data-es="Armar">Build</button>
+      </div>
+    </article>
+      <article class="svc-row">
+      <img class="svc-thumb" src="assets/design-bald.jpg" alt="" loading="lazy">
+      <div class="svc-main">
+        <b data-en="Line Up" data-es="Línea / perfilado">Line Up</b>
+        <span class="svc-desc" data-en="Clean edges and hairline." data-es="Bordes y contorno limpios.">Clean edges and hairline.</span>
+        <span class="svc-meta"><strong>$20</strong> · <span data-en="20 min" data-es="20 min">20 min</span></span>
+      </div>
+      <div class="svc-actions">
+        <a class="lb-cta" data-book data-svc-book="lineup" href="https://booksy.com/en-us/1446119_rojascutzzzz_barber-shop_26822_lincolnton?do=open-widget&variantId=21737629" data-en="Book" data-es="Reservar">Book</a>
+        <button type="button" class="svc-build" data-build-svc="lineup" data-en="Build" data-es="Armar">Build</button>
+      </div>
+    </article>
+      <article class="svc-row hot">
+      <img class="svc-thumb" src="assets/beard-fade.jpg" alt="" loading="lazy">
+      <div class="svc-main">
+        <b data-en="Haircut and Beard" data-es="Corte y barba">Haircut and Beard</b>
+        <span class="svc-desc" data-en="A fresh cut with a sharp, sculpted beard." data-es="Un corte fresco con barba bien definida.">A fresh cut with a sharp, sculpted beard.</span>
+        <span class="svc-meta"><strong>$45</strong> · <span data-en="1 hr" data-es="1 hora">1 hr</span></span>
+      </div>
+      <div class="svc-actions">
+        <a class="lb-cta" data-book data-svc-book="beard" href="https://booksy.com/en-us/1446119_rojascutzzzz_barber-shop_26822_lincolnton?do=open-widget&variantId=22934563" data-en="Book" data-es="Reservar">Book</a>
+        <button type="button" class="svc-build" data-build-svc="beard" data-en="Build" data-es="Armar">Build</button>
+      </div>
+    </article>
+      <article class="svc-row hot">
+      <img class="svc-thumb" src="assets/highlights-top.jpg" alt="" loading="lazy">
+      <div class="svc-main">
+        <b data-en="Highlights Blonde" data-es="Mechas rubias">Highlights Blonde</b>
+        <span class="svc-desc" data-en="Standout blonde highlights." data-es="Mechas rubias que resaltan.">Standout blonde highlights.</span>
+        <span class="svc-meta"><strong>$100</strong> · <span data-en="2 hr" data-es="2 horas">2 hr</span></span>
+      </div>
+      <div class="svc-actions">
+        <a class="lb-cta" data-book data-svc-book="highlights" href="https://booksy.com/en-us/1446119_rojascutzzzz_barber-shop_26822_lincolnton?do=open-widget&variantId=21932112" data-en="Book" data-es="Reservar">Book</a>
+        <button type="button" class="svc-build" data-build-svc="highlights" data-en="Build" data-es="Armar">Build</button>
+      </div>
+    </article>
+      <article class="svc-row hot">
+      <span class="svc-thumb svc-icon" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#6ea8ff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path d="M10 19.5V14h4v5.5"/></svg></span>
+      <div class="svc-main">
+        <b data-en="House Call" data-es="Servicio a domicilio">House Call</b>
+        <span class="svc-desc" data-en="Rojas comes to you. Mobile service." data-es="Rojas va hasta donde estés. A domicilio.">Rojas comes to you. Mobile service.</span>
+        <span class="svc-meta"><strong>$100</strong> · <span data-en="2 hr" data-es="2 horas">2 hr</span></span>
+      </div>
+      <div class="svc-actions">
+        <a class="lb-cta" data-book data-svc-book="house" href="https://booksy.com/en-us/1446119_rojascutzzzz_barber-shop_26822_lincolnton?do=open-widget&variantId=21910621" data-en="Book" data-es="Reservar">Book</a>
+        <button type="button" class="svc-build" data-build-svc="house" data-en="Build" data-es="Armar">Build</button>
+      </div>
+    </article>
+    </div>
+  </div>
+</section>
+<section class="tab" id="tab-info" data-tab="info" hidden>
+  <div class="wrap">
+    <div class="tab-head"><h2 class="disp chrome" data-en="INFO" data-es="INFO">INFO</h2><span>Lincolnton, NC</span></div>
+    <div class="info-review">
+      <div class="info-rating"><b class="chrome">5.0 ★</b><span data-en="105 Booksy reviews" data-es="105 reseñas en Booksy">105 Booksy reviews</span></div>
+      <blockquote lang="es">“me lo dejo bien cortadito, asi como me gusta”</blockquote>
+      <span class="who" data-en="Christian · Booksy review" data-es="Christian · reseña en Booksy">Christian · Booksy review</span>
+    </div>
+    <div class="regulars" id="regulars">
+      <div class="regulars-top">
+        <span class="regulars-kicker mono" data-en="LOYALTY" data-es="LEALTAD">LOYALTY</span>
+        <h3 class="disp chrome" data-en="KEEP COMING BACK." data-es="VUELVE SIEMPRE.">KEEP COMING BACK.</h3>
+        <p data-en="Rojas offers a loyalty program for regulars. Ask him about it at your next cut." data-es="Rojas ofrece un programa de lealtad para sus clientes frecuentes. Pregúntale en tu próximo corte.">Rojas offers a loyalty program for regulars. Ask him about it at your next cut.</p>
+      </div>
+      <div class="regulars-share">
+        <button type="button" class="btn btn-blue" id="shareRojas">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3m0 0L8 7m4-4 4 4"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>
+          <span data-en="Share Rojas with a friend" data-es="Comparte a Rojas con un amigo">Share Rojas with a friend</span>
+        </button>
+        <input id="shareManual" type="text" readonly hidden value="https://jayf29.github.io/rojas-new/" aria-label="Rojas website link">
+      </div>
+    </div>
+    <div class="info-rows">
+      <details class="info-row">
+        <summary><b data-en="Hours" data-es="Horario">Hours</b><span data-en="Mon–Sat · on Booksy" data-es="Lun–Sáb · en Booksy">Mon–Sat · on Booksy</span></summary>
+        <table class="hours-tbl">
+        <tbody>
+          <tr data-day="1"><td data-en="Monday" data-es="Lunes">Monday</td><td>4:00 PM – 6:30 PM</td></tr>
+          <tr data-day="2"><td data-en="Tuesday" data-es="Martes">Tuesday</td><td>4:30 PM – 6:30 PM</td></tr>
+          <tr data-day="3"><td data-en="Wednesday" data-es="Miércoles">Wednesday</td><td>4:30 PM – 6:00 PM</td></tr>
+          <tr data-day="4"><td data-en="Thursday" data-es="Jueves">Thursday</td><td>3:30 PM – 7:00 PM</td></tr>
+          <tr data-day="5"><td data-en="Friday" data-es="Viernes">Friday</td><td>11:00 AM – 6:00 PM</td></tr>
+          <tr data-day="6"><td data-en="Saturday" data-es="Sábado">Saturday</td><td>11:00 AM – 5:00 PM</td></tr>
+          <tr data-day="0"><td data-en="Sunday" data-es="Domingo">Sunday</td><td data-en="Not listed" data-es="No listado">Not listed</td></tr>
+        </tbody>
+      </table>
+        <p class="info-small" data-en="Closed Dec 31 &amp; Jan 1." data-es="Cerrado el 31 de dic y el 1 de ene.">Closed Dec 31 &amp; Jan 1.</p>
+      </details>
+      <details class="info-row">
+        <summary><b data-en="Good to know" data-es="Para saber">Good to know</b><span data-en="Cash · Parking · Wi-Fi" data-es="Efectivo · Estacionamiento · Wi-Fi">Cash · Parking · Wi-Fi</span></summary>
+        <p class="info-small" data-en="By appointment on Booksy. Cash accepted. Parking, Wi-Fi, and a child-friendly space." data-es="Con cita por Booksy. Se acepta efectivo. Estacionamiento, Wi-Fi y un espacio para niños.">By appointment on Booksy. Cash accepted. Parking, Wi-Fi, and a child-friendly space.</p>
+      </details>
+      <details class="info-row">
+        <summary><b data-en="Location" data-es="Ubicación">Location</b><span>Lincolnton, NC</span></summary>
+        <div class="loc-card">
+          <img src="assets/qr-booksy.png" alt="QR code to Rojas on Booksy" width="76" height="76">
+          <div><b>Lincolnton, NC</b><p data-en="Find the studio on Booksy." data-es="Encuentra el estudio en Booksy.">Find the studio on Booksy.</p>
+          <a data-book href="https://booksy.com/en-us/1446119_rojascutzzzz_barber-shop_26822_lincolnton" data-en="Open Booksy →" data-es="Abrir Booksy →">Open Booksy →</a></div>
+        </div>
+      </details>
+    </div>
+    <a class="ig-link" href="https://www.instagram.com/rojascutzzzz/" target="_blank" rel="noopener">Instagram · @rojascutzzzz →</a>
+    <p class="preview-label" data-en="Custom preview concept for Rojas · All bookings stay on Booksy." data-es="Concepto a medida para Rojas · Todas las reservas siguen en Booksy.">Custom preview concept for Rojas · All bookings stay on Booksy.</p>
+  </div>
+</section>
+</main>
+
+<nav class="tabbar" aria-label="Sections">
+  <a href="#home" data-go="home" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z"/></svg><span data-en="Home" data-es="Inicio">Home</span></a>
+  <a href="#cuts" data-go="cuts"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m4 18 5-5 4 4 3-3 4 4"/></svg><span data-en="Cuts" data-es="Cortes">Cuts</span></a>
+  <a href="#build" data-go="build"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4l10-10-4-4L4 16z"/><path d="m12 8 4 4"/></svg><span data-en="Build" data-es="Armar">Build</span></a>
+  <a href="#services" data-go="services"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span data-en="Services" data-es="Servicios">Services</span></a>
+  <a href="#info" data-go="info"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><span data-en="Info" data-es="Info">Info</span></a>
+</nav>
+<!-- LOOKBOOK INSPECT SHEET -->
+<div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+  <div class="sheet-card">
+    <img id="sheetImg" src="" alt="">
+    <div class="sheet-body">
+      <div class="sheet-top">
+        <h3 class="disp chrome" id="sheetTitle"></h3>
+        <button type="button" class="sheet-close" id="sheetClose" aria-label="Close">×</button>
+      </div>
+      <p id="sheetDesc"></p>
+      <div class="sheet-actions"><a class="btn btn-blue" id="sheetBook" data-book href="https://booksy.com/en-us/1446119_rojascutzzzz_barber-shop_26822_lincolnton" data-en="Book this style on Booksy" data-es="Reservar este estilo en Booksy">Book this style on Booksy</a><button type="button" class="btn btn-outline" id="sheetBuild" data-en="Build this look" data-es="Armar este look">Build this look</button></div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function(){
+  var BOOK_EN = "https://booksy.com/en-us/1446119_rojascutzzzz_barber-shop_26822_lincolnton";
+  var BOOK_ES = "https://booksy.com/es-us/1446119_rojascutzzzz_barber-shop_26822_lincolnton";
+  // Booksy service variant IDs (from Rojas's Booksy page structured data); these open booking with that service selected.
+  var SVC_VARIANT = { cut:"17695751", beard:"22934563", lineup:"21737629", highlights:"21932112", house:"21910621" };
+  var lang = "en";
+  try {
+    var saved = localStorage.getItem("rojasV2Lang");
+    if (saved === "es" || saved === "en") lang = saved;
+  } catch(e){}
+
+  var state = { svc:"cut", fade:"mid", design:"none", view:"client" };
+
+  var SVC = {
+    cut: { en:"Male Haircut", es:"Corte de caballero", price:"$35", durEn:"45 min", durEs:"45 min", beard:false, hl:false, mobile:false },
+    beard: { en:"Haircut & Beard", es:"Corte y barba", price:"$45", durEn:"1 hr", durEs:"1 hora", beard:true, hl:false, mobile:false },
+    lineup: { en:"Line Up", es:"Línea / perfilado", price:"$20", durEn:"20 min", durEs:"20 min", beard:false, hl:false, mobile:false },
+    highlights: { en:"Blonde Highlights", es:"Mechas rubias", price:"$100", durEn:"2 hr", durEs:"2 horas", beard:false, hl:true, mobile:false },
+    house: { en:"House Call", es:"Servicio a domicilio", price:"$100", durEn:"2 hr", durEs:"2 horas", beard:false, hl:false, mobile:true }
+  };
+
+  var FADE = {
+    mid:   { en:"Mid Fade", es:"Mid Fade", de:"Smooth blend starting midway up the sides.", ds:"Degradado suave que comienza a media altura.", x:365, y:163, sy:.95 },
+    low:   { en:"Taper Fade", es:"Taper Fade", de:"A gradual taper around the ears and neck, with more length above.", ds:"Una transición gradual alrededor de las orejas y la nuca, con más largo arriba.", x:365, y:190, sy:1 },
+    high:  { en:"High Skin Fade", es:"High Skin Fade", de:"Bare sides with a high blend and defined top.", ds:"Lados al ras, degradado alto y parte superior definida.", x:370, y:143, sy:.82 },
+    burst: { en:"Burst Fade", es:"Burst Fade", de:"A curved fade around the ear, leaving length at the back.", ds:"Degradado curvo alrededor de la oreja, con más largo atrás.", x:365, y:167, sy:.95 },
+    curls: { en:"Curly Hair", es:"Cabello rizado", de:"Natural texture on top with a crisp front hairline.", ds:"Rizos naturales arriba y contorno frontal definido.", x:365, y:166, sy:.85 },
+    sharp: { en:"Clean Edge Up", es:"Contorno definido", de:"An even short cut with a sharp, clean hairline.", ds:"Corte corto uniforme con un contorno limpio y definido.", x:365, y:190, sy:1 }
+  };
+
+  var DESIGN = {
+    none:      { en:"No Design", es:"Sin diseño", paths:[] },
+    lines:     { en:"Sharp Razor Lines", es:"Líneas a navaja", paths:["M-78 -18 Q0 -43 80 -25","M-70 2 Q5 -22 86 -5","M-53 22 Q10 0 72 15"] },
+    freestyle: { en:"Freestyle DeZign", es:"Diseño Freestyle", paths:["M-82 20 C-65 -40 -25 -48 -22 -16 C-19 15 4 31 16 2 C28 -34 55 -39 81 -17 C48 -18 40 4 48 17 C57 32 75 23 87 8","M-70 34 C-25 43 5 42 29 31","M-57 -38 L-43 -45"] },
+    bolt:      { en:"Lightning Bolt", es:"Rayo a navaja", paths:["M18 -49 L-43 8 L0 5 L-22 47 L57 -12 L12 -7 L43 -49 Z"] },
+    part:      { en:"Hard Razor Part", es:"Raya marcada", paths:[] },
+    custom:    { en:"Custom Reference Photo", es:"Foto de referencia propia", paths:[] }
+  };
+  var previews = {};
+  document.querySelectorAll("#previewStore [data-preview]").forEach(function(im){ previews[im.dataset.preview] = im.getAttribute("src"); });
+  document.querySelectorAll("[data-thumb]").forEach(function(im){ im.src=previews[im.dataset.thumb]; });
+  var referenceURL = "";
+  var currentStep = 1;
+
+  function updateBuilder(){
+    var s = SVC[state.svc];
+    var f = state.svc === "lineup" ? { en:"Line Up only", es:"Solo línea", de:"Line Up service: $20, 20 minutes. Write any details for Rojas in your notes.", ds:"Servicio de línea: $20, 20 minutos. Escribe los detalles para Rojas en tus notas.", x:365, y:163, sy:.95 } : FADE[state.fade];
+    var d = DESIGN[state.design];
+    document.querySelector("#step2 .fade-grid").hidden = state.svc === "lineup";
+    var sp = document.getElementById("stylePrefNote");
+    sp.textContent = lang==="es" ? "Dile a Rojas el look que quieres. Él confirmará los detalles del diseño." : "Tell Rojas the look you want. He’ll confirm any design details.";
+    if(state.svc==="lineup") sp.textContent=lang==="es"?"Mantén tus bordes impecables con una línea. Escribe abajo cualquier detalle.":"Keep your edges sharp with a Line Up. Add any details in your notes.";
+
+    document.getElementById("bpTitle").textContent = f[lang].toUpperCase();
+    document.getElementById("bpPrice").textContent = s.price;
+    document.getElementById("bpDur").textContent = lang === "es" ? s.durEs : s.durEn;
+    document.getElementById("bpDescription").textContent = lang === "es" ? f.ds : f.de;
+    document.getElementById("bpService").textContent = s[lang];
+    var bb=document.getElementById("builderBook");
+    if(bb){ bb.setAttribute("data-svc-book",state.svc); bb.href=(lang==="es"?BOOK_ES:BOOK_EN)+"?do=open-widget&variantId="+SVC_VARIANT[state.svc]; }
+    document.getElementById("bpDesign").textContent = d[lang];
+
+    var dn = document.getElementById("bpDesignNote");
+    dn.hidden = true;
+    dn.textContent = lang === "es" ? "Diseño: confirma los detalles con Rojas" : "DeZign: confirm details with Rojas";
+
+    var photo=document.getElementById("bpPhoto");
+    var desired=previews[(state.svc === "lineup" ? "curls" : state.fade) + (s.hl ? "-hl" : "")];
+    if(photo.getAttribute("src")!==desired) photo.setAttribute("src",desired);
+    photo.alt=(lang==="es"?"Vista previa: ":"Preview: ")+f[lang]+" · "+s[lang]+" · "+d[lang];
+    document.getElementById("bpBeard").hidden=!s.beard;
+
+    var layer=document.getElementById("designLayer");
+    var markup="";
+    if(state.design==="part"){
+      var py=state.fade==="curls"?145:state.fade==="high"?133:140;
+      markup='<path d="M123 '+py+' C190 '+(py-27)+' 280 '+(py-43)+' 385 '+(py-48)+'" fill="none" stroke="#17110e" stroke-width="10" opacity=".65"/>'+
+             '<path d="M123 '+py+' C190 '+(py-27)+' 280 '+(py-43)+' 385 '+(py-48)+'" fill="none" stroke="#c49a77" stroke-width="6"/>';
+    }else if(d.paths.length){
+      var under=d.paths.map(function(path){return '<path d="'+path+'" />';}).join("");
+      markup='<g transform="translate('+f.x+' '+f.y+') scale(1 '+f.sy+')" fill="none">'+
+        '<g stroke="#8b674d" stroke-width="9" opacity=".65" filter="url(#shaveSoft)">'+under+'</g>'+
+        '<g stroke="#bd936f" stroke-width="6.5">'+under+'</g></g>';
+    }
+    layer.innerHTML=markup;
+
+    var visit=document.getElementById("mobileBadge");
+    visit.hidden=!(s.mobile || state.svc==="lineup");
+    visit.textContent=s.mobile?(lang==="es"?"A DOMICILIO":"HOUSE CALL"):(lang==="es"?"CONTORNO":"LINE UP");
+    document.getElementById("referenceUpload").hidden=state.design!=="custom";
+    document.getElementById("bpReference").hidden=!(state.design==="custom"&&referenceURL);
+
+    var noteVal=(document.getElementById("cutNote").value||"").trim();
+    document.getElementById("noteCount").textContent=document.getElementById("cutNote").value.length;
+    var rows=[
+      [lang==="es"?"Servicio":"Service",s[lang]+" ("+s.price+")"],
+      [lang==="es"?"Duración":"Duration",lang==="es"?s.durEs:s.durEn],
+      [lang==="es"?"Estilo preferido":"Preferred style",f[lang]],
+      [lang==="es"?"Diseño preferido":"Preferred design",d[lang]],
+      [lang==="es"?"Notas":"Notes",noteVal||(lang==="es"?"Sin notas":"None")]
+    ];
+    var tr=document.getElementById("ticketRows");
+    tr.textContent="";
+    rows.forEach(function(row){
+      var div=document.createElement("div");div.className="ticket-row";
+      var label=document.createElement("span");label.textContent=row[0];
+      var value=document.createElement("b");value.textContent=row[1];
+      div.appendChild(label);div.appendChild(value);tr.appendChild(div);
+    });
+    syncSteps();
+  }
+
+  function syncSteps(){
+    document.querySelectorAll("[data-step]").forEach(function(b){
+      var active=Number(b.dataset.step)===currentStep;
+      b.setAttribute("aria-selected",active?"true":"false");
+      b.tabIndex=active?0:-1;
+      document.getElementById("step"+b.dataset.step).hidden=!active;
+    });
+    document.getElementById("stepBack").hidden=currentStep===1;
+    var labels=lang==="es"?["Siguiente: Corte →","Siguiente: Diseño →","Ver mi corte →"]:["Next: Haircut →","Next: DeZign →","Review my cut →"];
+    document.getElementById("stepNext").textContent=labels[currentStep-1];
+  }
+
+  function alignBuilder(){
+    var box=document.getElementById("studioBox");
+    var top=box.getBoundingClientRect().top;
+    var header=document.querySelector("header.bar").getBoundingClientRect().height;
+    var panel=state.view==="barber"?document.getElementById("barberView"):document.querySelector("#clientView .step-actions");
+    var bottom=panel.getBoundingClientRect().bottom;
+    if(top<header-2 || bottom>window.innerHeight-88){
+      window.scrollTo({top:window.scrollY+top-header,behavior:"instant"});
+    }
+  }
+
+  function setView(view,move){
+    state.view=view;
+    document.querySelectorAll(".view-toggle button").forEach(function(x){x.setAttribute("aria-pressed",x.dataset.view===view?"true":"false");});
+    document.getElementById("clientView").hidden=view!=="client";
+    document.getElementById("barberView").hidden=view!=="barber";
+    document.getElementById("builderSteps").hidden=view!=="client";
+    if(move) alignBuilder();
+  }
+  function setStep(n,move){
+    currentStep=n;
+    setView("client",false);
+    syncSteps();
+    if(move) alignBuilder();
+  }
+
+  function setLang(l){
+    lang = l;
+    var oldToast=document.getElementById("toast");
+    if(oldToast)oldToast.classList.remove("on");
+    document.documentElement.lang = l;
+    document.querySelectorAll("[data-en]").forEach(function(el){
+      var v = el.getAttribute("data-" + l);
+      if (v !== null) el.innerHTML = v;
+    });
+    document.querySelectorAll(".lang-switch button").forEach(function(b){
+      b.setAttribute("aria-pressed", b.dataset.lang === l ? "true" : "false");
+    });
+    document.querySelectorAll("a[data-book]").forEach(function(a){
+      var base = l === "es" ? BOOK_ES : BOOK_EN;
+      var v = a.getAttribute("data-svc-book");
+      a.href = (v && SVC_VARIANT[v]) ? base + "?do=open-widget&variantId=" + SVC_VARIANT[v] : base;
+    });
+    var today = document.querySelector(".hours-tbl tr.today td");
+    if (today) today.setAttribute("data-today", l === "es" ? "HOY" : "TODAY");
+    document.querySelectorAll("#lookbook figure").forEach(function(fig){
+      fig.setAttribute("aria-label",(l==="es"?"Ampliar foto: ":"Enlarge photo: ")+fig.getAttribute("data-title-"+l));
+    });
+    document.querySelector(".filter-bar").setAttribute("aria-label",l==="es"?"Filtrar cortes":"Filter cuts");
+    document.querySelector(".lang-switch").setAttribute("aria-label",l==="es"?"Idioma":"Language");
+    document.querySelector(".view-toggle").setAttribute("aria-label",l==="es"?"Vista previa":"Preview mode");
+    document.getElementById("builderSteps").setAttribute("aria-label",l==="es"?"Personaliza tu corte":"Customize your cut");
+    document.getElementById("sheetClose").setAttribute("aria-label",l==="es"?"Cerrar":"Close");
+    var note=document.getElementById("cutNote");
+    if(note)note.placeholder=l==="es"?"Ej.: deja el largo arriba y define el contorno":"e.g. Keep length on top, sharp front hairline";
+    var currentSheet=document.getElementById("sheet");
+    if(currentSheet&&!currentSheet.hidden&&activeFigure){
+      document.getElementById("sheetTitle").textContent=activeFigure.getAttribute("data-title-"+l)||"";
+      document.getElementById("sheetDesc").textContent=activeFigure.getAttribute("data-desc-"+l)||"";
+      document.getElementById("sheetImg").alt=activeFigure.getAttribute("data-title-"+l)||"";
+    }
+    updateBuilder();
+    try { localStorage.setItem("rojasV2Lang", l); } catch(e){}
+  }
+
+  document.querySelectorAll(".lang-switch button").forEach(function(b){
+    b.addEventListener("click", function(){ setLang(b.dataset.lang); });
+  });
+
+  // Builder button bindings
+  document.querySelectorAll("[data-svc]").forEach(function(b){
+    b.addEventListener("click", function(){
+      state.svc = b.dataset.svc;
+      document.querySelectorAll("[data-svc]").forEach(function(x){ x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+      updateBuilder();
+    });
+  });
+  document.querySelectorAll("[data-fade]").forEach(function(b){
+    b.addEventListener("click", function(){
+      state.fade = b.dataset.fade;
+      document.querySelectorAll("[data-fade]").forEach(function(x){ x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+      updateBuilder();
+    });
+  });
+  document.querySelectorAll("[data-design]").forEach(function(b){
+    b.addEventListener("click", function(){
+      state.design = b.dataset.design;
+      document.querySelectorAll("[data-design]").forEach(function(x){ x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+      updateBuilder();
+    });
+  });
+  document.getElementById("cutNote").addEventListener("input", updateBuilder);
+
+  document.querySelectorAll("[data-step]").forEach(function(b){
+    b.addEventListener("click",function(){setStep(Number(b.dataset.step),true);});
+    b.addEventListener("keydown",function(e){
+      var n=null;
+      if(e.key==="ArrowRight")n=currentStep%3+1;
+      if(e.key==="ArrowLeft")n=(currentStep+1)%3+1;
+      if(e.key==="Home")n=1;
+      if(e.key==="End")n=3;
+      if(n){e.preventDefault();setStep(n,true);document.getElementById("stepTab"+n).focus({preventScroll:true});}
+    });
+  });
+  document.getElementById("stepNext").addEventListener("click",function(){
+    if(currentStep<3)setStep(currentStep+1,true);
+    else setView("barber",true);
+  });
+  document.getElementById("stepBack").addEventListener("click",function(){setStep(Math.max(1,currentStep-1),true);});
+  document.getElementById("editCut").addEventListener("click",function(){setStep(currentStep,true);});
+
+  document.getElementById("referenceFile").addEventListener("change",function(){
+    var file=this.files&&this.files[0];
+    if(!file)return;
+    if(!file.type.startsWith("image/")){
+      showToast(lang==="es"?"Elige un archivo de imagen":"Choose an image file");this.value="";return;
+    }
+    var reader=new FileReader();
+    reader.onload=function(){
+      var im=new Image();
+      im.onload=function(){
+        referenceURL=String(reader.result);
+        document.getElementById("bpReferenceImg").src=referenceURL;
+        document.getElementById("bpReferenceImg").alt=lang==="es"?"Tu foto de referencia":"Your reference photo";
+        document.getElementById("removeReference").hidden=false;
+        updateBuilder();
+      };
+      im.onerror=function(){showToast(lang==="es"?"No se pudo abrir esta foto":"Could not open this photo");};
+      im.src=String(reader.result);
+    };
+    reader.onerror=function(){showToast(lang==="es"?"No se pudo abrir esta foto":"Could not open this photo");};
+    reader.readAsDataURL(file);
+  });
+  document.getElementById("removeReference").addEventListener("click",function(){
+    referenceURL="";
+    document.getElementById("bpReferenceImg").removeAttribute("src");
+    document.getElementById("referenceFile").value="";
+    this.hidden=true;updateBuilder();
+  });
+
+
+  document.getElementById("shareRojas").addEventListener("click",async function(){
+    var url="https://jayf29.github.io/rojas-new/";
+    var manual=document.getElementById("shareManual");
+    manual.hidden=true;
+    if(typeof navigator.share==="function"){
+      try{
+        await navigator.share({
+          title:"Rojas · Lincolnton, NC",
+          text:lang==="es"?"Mira los cortes de Rojas en Lincolnton.":"Check out Rojas’s cuts in Lincolnton.",
+          url:url
+        });
+        return;
+      }catch(e){
+        if(e&&e.name==="AbortError")return;
+      }
+    }
+    var ok=false;
+    try{
+      if(navigator.clipboard&&navigator.clipboard.writeText){
+        await navigator.clipboard.writeText(url);ok=true;
+      }
+    }catch(e){}
+    manual.hidden=false;
+    manual.value=url;
+    manual.focus({preventScroll:true});
+    manual.select();
+    if(!ok){try{ok=document.execCommand("copy");}catch(e){}}
+    if(ok){
+      manual.hidden=true;
+      document.getElementById("shareRojas").focus({preventScroll:true});
+      showToast(lang==="es"?"Enlace copiado ✓":"Link copied ✓");
+    }else{
+      manual.setAttribute("aria-label",lang==="es"?"Enlace del sitio de Rojas":"Rojas website link");
+      showToast(lang==="es"?"Selecciona y copia el enlace":"Select and copy the link");
+    }
+  });
+
+  // Customize / summary view toggle
+  document.querySelectorAll(".view-toggle button").forEach(function(b){
+    b.addEventListener("click",function(){setView(b.dataset.view,true);});
+  });
+
+  // Copy brief, with fallback for browsers that restrict clipboard access.
+  var toast=document.getElementById("toast");
+  var toastTimer;
+  function showToast(msg){
+    toast.textContent=msg;
+    toast.classList.add("on");
+    clearTimeout(toastTimer);
+    toastTimer=setTimeout(function(){toast.classList.remove("on");},2300);
+  }
+  // Lookbook filter
+  document.querySelectorAll(".filter-bar button").forEach(function(b){
+    b.addEventListener("click", function(){
+      var f = b.dataset.filter;
+      document.querySelectorAll(".filter-bar button").forEach(function(x){ x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+      document.querySelectorAll("#lookbook figure").forEach(function(fig){
+        var cats = (fig.dataset.cat || "").split(" ");
+        fig.hidden = !(f === "all" || cats.indexOf(f) !== -1);
+      });
+      // Hide empty pair wrappers if both children hidden
+      document.querySelectorAll("#lookbook .lb-pair").forEach(function(p){
+        var anyVis = Array.prototype.some.call(p.querySelectorAll("figure"), function(c){ return !c.hidden; });
+        p.hidden = !anyVis;
+      });
+    });
+  });
+
+  // Lookbook zoom sheet
+  var sheet = document.getElementById("sheet");
+  var activeFigure=null;
+  function openSheet(fig){
+    activeFigure=fig;
+    document.getElementById("sheetImg").src=fig.dataset.img;
+    document.getElementById("sheetImg").alt=fig.getAttribute("data-title-"+lang)||"";
+    document.getElementById("sheetTitle").textContent=fig.getAttribute("data-title-"+lang)||"";
+    document.getElementById("sheetDesc").textContent=fig.getAttribute("data-desc-"+lang)||"";
+    var sb=document.getElementById("sheetBook");
+    var fa=fig.querySelector("a[data-book]");
+    var fv=fig.getAttribute("data-svc-book")||(fa?fa.getAttribute("data-svc-book"):null);
+    if(sb){
+      if(fv) sb.setAttribute("data-svc-book",fv); else sb.removeAttribute("data-svc-book");
+      sb.href=(fv&&SVC_VARIANT[fv])?(lang==="es"?BOOK_ES:BOOK_EN)+"?do=open-widget&variantId="+SVC_VARIANT[fv]:(lang==="es"?BOOK_ES:BOOK_EN);
+    }
+    sheet.hidden=false;
+    document.documentElement.classList.add("sheet-open");
+    document.getElementById("sheetClose").focus({preventScroll:true});
+  }
+  function closeSheet(){
+    if(sheet.hidden)return;
+    sheet.hidden=true;
+    document.documentElement.classList.remove("sheet-open");
+    if(activeFigure)activeFigure.focus({preventScroll:true});
+    activeFigure=null;
+  }
+  document.querySelectorAll("#lookbook figure").forEach(function(fig){
+    fig.setAttribute("role","group");
+    fig.tabIndex=0;
+    fig.addEventListener("click",function(e){
+      if(e.target.closest("a"))return;
+      openSheet(fig);
+    });
+    fig.addEventListener("keydown",function(e){
+      if(e.target===fig&&(e.key==="Enter"||e.key===" ")){e.preventDefault();openSheet(fig);}
+    });
+  });
+  document.getElementById("sheetClose").addEventListener("click",closeSheet);
+  sheet.addEventListener("click",function(e){if(e.target===sheet)closeSheet();});
+  document.addEventListener("keydown",function(e){
+    if(sheet.hidden)return;
+    if(e.key==="Escape")closeSheet();
+    if(e.key==="Tab"){
+      var items=Array.from(sheet.querySelectorAll("button,a[href]"));
+      var first=items[0],last=items[items.length-1];
+      if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}
+      else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}
+    }
+  });
+
+  // Translate textarea placeholder on language change
+  var cutNoteEl = document.getElementById("cutNote");
+  var origSetLang = setLang;
+  setLang = function(l){
+    origSetLang(l);
+    if (cutNoteEl) {
+      cutNoteEl.placeholder = l === "es"
+        ? "Ej: largo arriba con textura, línea natural en la frente, ven a mi dirección..."
+        : "e.g. Keep length on top, natural front hairline, coming to my place...";
+    }
+  };
+
+  // Reveal floating dock after scrolling past the cover hero
+  var dockEl = document.querySelector(".dock");
+  function syncDock(){
+    if (!dockEl) return;
+    var visible=(window.scrollY||document.documentElement.scrollTop||0)>340;
+    dockEl.classList.toggle("show",visible);
+    dockEl.inert=!visible;
+    dockEl.setAttribute("aria-hidden",visible?"false":"true");
+  }
+  window.addEventListener("scroll",syncDock,{passive:true});
+  window.addEventListener("resize",syncDock,{passive:true});
+  window.addEventListener("pageshow",syncDock);
+  window.addEventListener("hashchange",syncDock);
+  document.addEventListener("transitionend",syncDock);
+  syncDock();
+
+  // Highlight today's hours
+  var day = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].indexOf(new Intl.DateTimeFormat("en-US",{weekday:"short",timeZone:"America/New_York"}).format(new Date()));
+  var row = document.querySelector('.hours-tbl tr[data-day="' + day + '"]');
+  if (row) row.classList.add("today");
+
+
+  // ===== v3 tabs, auto-advance, copy & book =====
+  var TABS=["home","cuts","build","services","info"];
+  var ALIAS={top:"home",work:"cuts",builder:"build",studio:"info",services:"services"};
+  var reduceMotion=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var currentTab="home";
+  function tabFromHash(){
+    var k=(location.hash||"").replace(/^#/,"").toLowerCase();
+    if(TABS.indexOf(k)!==-1)return k;
+    return ALIAS[k]||"home";
+  }
+  function showTab(name,opts){
+    opts=opts||{};
+    if(TABS.indexOf(name)===-1)name="home";
+    currentTab=name;
+    document.querySelectorAll(".tab").forEach(function(s){
+      var on=s.dataset.tab===name;
+      s.hidden=!on;
+      if(on&&!reduceMotion){s.classList.remove("enter");void s.offsetWidth;s.classList.add("enter");}
+    });
+    document.querySelectorAll(".tabbar a").forEach(function(a){
+      if(a.dataset.go===name)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");
+    });
+    if(opts.push&&location.hash!=="#"+name)history.pushState({tab:name},"", "#"+name);
+    if(opts.scroll!==false)window.scrollTo({top:0,behavior:"instant"});
+  }
+  document.querySelectorAll("[data-go]").forEach(function(a){
+    a.addEventListener("click",function(e){
+      e.preventDefault();
+      var t=a.dataset.go;
+      if(t===currentTab){window.scrollTo({top:0,behavior:reduceMotion?"instant":"smooth"});return;}
+      showTab(t,{push:true});
+    });
+  });
+  document.querySelectorAll('.shortcuts a, .row-head a, a.mark').forEach(function(a){
+    a.addEventListener("click",function(e){
+      var t=(a.getAttribute("href")||"").replace("#","");
+      if(TABS.indexOf(t)===-1)return;
+      e.preventDefault();
+      showTab(t,{push:t!==currentTab});
+    });
+  });
+  window.addEventListener("popstate",function(){showTab(tabFromHash());});
+  window.addEventListener("hashchange",function(){var t=tabFromHash();if(t!==currentTab)showTab(t);});
+
+  function openBuilderWith(svc){
+    if(svc&&SVC[svc]){
+      state.svc=svc;
+      document.querySelectorAll("[data-svc]").forEach(function(x){x.setAttribute("aria-pressed",x.dataset.svc===svc?"true":"false");});
+      updateBuilder();
+    }
+    setStep(svc==="lineup"?3:2,false);
+    if(!sheet.hidden)closeSheet();
+    showTab("build",{push:true});
+  }
+  document.querySelectorAll("[data-build-svc]").forEach(function(b){
+    b.addEventListener("click",function(){openBuilderWith(b.dataset.buildSvc);});
+  });
+  document.querySelectorAll(".home-cut").forEach(function(b){
+    b.addEventListener("click",function(){
+      var figs=document.querySelectorAll("#lookbook figure");
+      var f=figs[Number(b.dataset.openCut)];
+      if(f)openSheet(f);
+    });
+  });
+  var sheetBuild=document.getElementById("sheetBuild");
+  if(sheetBuild)sheetBuild.addEventListener("click",function(){
+    var f=activeFigure;
+    openBuilderWith(f?f.getAttribute("data-svc-book"):null);
+  });
+
+  // Auto-advance: show the choice briefly, then move on.
+  var advTimer=null;
+  function autoAdvance(from,to){
+    clearTimeout(advTimer);
+    advTimer=setTimeout(function(){
+      if(currentStep!==from||currentTab!=="build")return;
+      if(to==="review")setView("barber",true);else setStep(to,true);
+    },reduceMotion?60:350);
+  }
+  document.querySelectorAll("[data-svc]").forEach(function(b){
+    b.addEventListener("click",function(){autoAdvance(1,b.dataset.svc==="lineup"?3:2);});
+  });
+  document.querySelectorAll("[data-fade]").forEach(function(b){
+    b.addEventListener("click",function(){autoAdvance(2,3);});
+  });
+  document.querySelectorAll("[data-design]").forEach(function(b){
+    b.addEventListener("click",function(){ if(b.dataset.design!=="custom") autoAdvance(3,"review"); });
+  });
+  document.querySelectorAll("[data-step],#stepBack,#editCut").forEach(function(b){
+    b.addEventListener("click",function(){clearTimeout(advTimer);});
+  });
+  document.querySelectorAll(".ctrl-group").forEach(function(g){});
+  var stepObs=new MutationObserver(function(){});
+  [1,2,3].forEach(function(n){
+    var el=document.getElementById("step"+n);
+    new MutationObserver(function(){
+      if(!el.hidden&&!reduceMotion){el.classList.remove("step-in");void el.offsetWidth;el.classList.add("step-in");}
+    }).observe(el,{attributes:true,attributeFilter:["hidden"]});
+  });
+
+  // Copy summary, then open Booksy with the chosen service.
+  function cutSummaryText(){
+    var s=SVC[state.svc],f=state.svc==="lineup"?{en:"Line Up only",es:"Solo línea"}:FADE[state.fade],d=DESIGN[state.design];
+    var note=(document.getElementById("cutNote").value||"").trim();
+    return lang==="es"
+      ?"Idea para Rojas:\n• Servicio: "+s.es+" ("+s.price+")\n• Estilo preferido: "+f.es+"\n• Diseño: "+d.es+(note?"\n• Nota: "+note:"")
+      :"Cut brief for Rojas:\n• Service: "+s.en+" ("+s.price+")\n• Preferred style: "+f.en+"\n• DeZign: "+d.en+(note?"\n• Note: "+note:"");
+  }
+  function copyTextSync(text){
+    var area=document.createElement("textarea");
+    area.value=text;area.setAttribute("readonly","");
+    area.style.cssText="position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;font-size:16px";
+    document.body.appendChild(area);
+    area.focus({preventScroll:true});area.select();area.setSelectionRange(0,text.length);
+    var ok=false;try{ok=document.execCommand("copy");}catch(e){}
+    area.remove();return ok;
+  }
+  document.getElementById("builderBook").addEventListener("click",function(e){
+    if(e.metaKey||e.ctrlKey||e.shiftKey||e.button===1)return;
+    e.preventDefault();
+    var href=this.href;
+    var text=cutSummaryText();
+    var go=function(){ window.location.href=href; };
+    var copied=copyTextSync(text);
+    if(copied){showToast(lang==="es"?"Resumen copiado ✓ Abriendo Booksy…":"Summary copied ✓ Opening Booksy…");setTimeout(go,reduceMotion?150:700);return;}
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){
+        showToast(lang==="es"?"Resumen copiado ✓ Abriendo Booksy…":"Summary copied ✓ Opening Booksy…");
+        setTimeout(go,reduceMotion?150:700);
+      }).catch(go);
+    }else go();
+  });
+
+  if(!history.state)history.replaceState({tab:tabFromHash()},"",location.hash||"#home");
+  showTab(tabFromHash(),{scroll:false});
+
+  setLang(lang);
+})();
+</script>
+</body>
+</html>
