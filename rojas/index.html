@@ -1317,9 +1317,15 @@ footer.end{padding:16px 0 100px}
   // Booksy service variant IDs (from Rojas's Booksy page structured data); these open booking with that service selected.
   var SVC_VARIANT = { cut:"17695751", beard:"22934563", lineup:"21737629", highlights:"21932112", house:"21910621" };
   var lang = "en";
+  var browserLang = String(navigator.language || (navigator.languages && navigator.languages[0]) || "").toLowerCase();
+  if (/^es(?:-|_)/.test(browserLang) || browserLang === "es") lang = "es";
   try {
     var saved = localStorage.getItem("rojasV2Lang");
     if (saved === "es" || saved === "en") lang = saved;
+  } catch(e){}
+  try {
+    var urlLang = new URLSearchParams(location.search).get("lang");
+    if (urlLang === "es" || urlLang === "en") lang = urlLang;
   } catch(e){}
 
   var state = { svc:"cut", fade:"mid", design:"none", view:"client" };
@@ -1557,11 +1563,21 @@ footer.end{padding:16px 0 100px}
       document.getElementById("sheetImg").alt=activeFigure.getAttribute("data-title-"+l)||"";
     }
     updateBuilder();
-    try { localStorage.setItem("rojasV2Lang", l); } catch(e){}
   }
 
   document.querySelectorAll(".lang-switch button").forEach(function(b){
-    b.addEventListener("click", function(){ setLang(b.dataset.lang); });
+    b.addEventListener("click", function(){
+      var l=b.dataset.lang;
+      setLang(l);
+      try { localStorage.setItem("rojasV2Lang", l); } catch(e){}
+      try {
+        var u=new URL(location.href);
+        if(u.searchParams.has("lang")){
+          u.searchParams.set("lang",l);
+          history.replaceState(history.state,"",u.href);
+        }
+      }catch(e){}
+    });
   });
 
   // Builder button bindings
@@ -1617,7 +1633,7 @@ footer.end{padding:16px 0 100px}
       try{
         await navigator.share({
           title:"Rojas · Lincolnton, NC",
-          text:lang==="es"?"¿Te gustó tu corte? Te recomiendo a Rojas en Lincolnton.":"Like your cut? I recommend Rojas in Lincolnton.",
+          text:lang==="es"?"Yo me corto con Rojas en Lincolnton. ¡Mira su trabajo!":"I get my cuts with Rojas in Lincolnton. Check out his work!",
           url:url
         });
         return;
