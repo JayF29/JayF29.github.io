@@ -757,6 +757,133 @@ footer.end .links a{display:inline-flex;align-items:center;min-height:40px}
 .regulars-share{padding:16px 18px 18px;border-top:1px solid var(--line)}
 #shareRojas{width:100%;margin-top:12px;font-family:inherit}
 #shareManual{box-sizing:border-box;width:100%;margin-top:10px;padding:12px;background:#050608;color:#fff;border:1px solid var(--line-strong);border-radius:4px;font-size:16px}
+
+/* ===== upgrade ===== */
+.cover-kicker .dot{
+  padding:6px 11px 6px 9px;border-radius:999px;
+  background:rgba(4,6,10,.78);
+  border:1px solid rgba(255,255,255,.22);
+  color:#f6f8fd;
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+  text-shadow:0 1px 2px rgba(0,0,0,.9);
+  box-shadow:0 2px 14px rgba(0,0,0,.35);
+}
+.cover-kicker>span:last-child{
+  padding:6px 10px;border-radius:999px;background:rgba(4,6,10,.55);color:#e8eefc;
+  text-shadow:0 1px 2px rgba(0,0,0,.8);
+}
+.ref-banner{
+  display:inline-block;margin:12px 0 0;padding:6px 12px;border-radius:999px;
+  background:rgba(59,130,246,.18);border:1px solid rgba(120,170,255,.45);
+  color:#eaf1ff;font-size:12.5px;
+}
+.ref-banner[hidden]{display:none}
+.jump{
+  display:flex;gap:8px;justify-content:center;
+  width:min(100%,520px);margin:0 auto;padding:10px 18px 2px;
+}
+.jump a{
+  flex:1;text-align:center;text-decoration:none;
+  font-family:"Space Mono",monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;
+  color:#d6deee;padding:9px 4px;border:1px solid var(--line-strong);border-radius:999px;background:#0a0c12;
+}
+section{padding:30px 0 4px}
+.sec-title{font-size:44px}
+.sec-lead{margin:6px 0 12px}
+.cut-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cut-grid .lb-pair{display:contents}
+.cut-grid figure{margin:0;cursor:pointer}
+.cut-grid .img-wrap,.cut-grid .lb-feature .img-wrap{aspect-ratio:4/5!important;border-radius:4px;overflow:hidden}
+.cut-grid .img-wrap img{width:100%;height:100%;object-fit:cover}
+.cut-grid figcaption{padding:7px 2px 2px}
+.cut-grid figcaption span{display:none}
+.cut-grid figcaption b{font-size:13px}
+.lb-note{margin-top:12px}
+.svc-list{border-top:1px solid var(--line)}
+.svc-row{display:grid;grid-template-columns:58px 1fr auto;gap:12px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line)}
+.svc-thumb{width:58px;height:58px;object-fit:cover;border-radius:4px;background:#0c0f16}
+.svc-icon{display:flex;align-items:center;justify-content:center;border:1px solid var(--line)}
+.svc-main{display:flex;flex-direction:column;gap:2px;min-width:0}
+.svc-main b{font-family:"Bebas Neue",Impact,sans-serif;font-size:21px;letter-spacing:.03em;font-weight:400;color:#f2f5fb}
+.svc-desc{font-size:12px;color:var(--muted);line-height:1.3}
+.svc-meta{font-size:12.5px;color:#d5dcea}
+.svc-meta strong{color:#fff}
+.svc-actions{display:flex;flex-direction:column;gap:6px}
+.svc-actions .lb-cta,.svc-build{
+  min-width:64px;text-align:center;font-family:"Space Mono",monospace;font-size:10.5px;text-transform:uppercase;
+  padding:7px 9px;border-radius:3px;text-decoration:none;cursor:pointer;
+}
+.svc-actions .lb-cta{background:var(--cobalt);color:#fff;border:1px solid var(--cobalt)}
+.svc-build{background:transparent;color:#dce3f0;border:1px solid var(--line-strong)}
+.regulars{margin-top:22px}
+.ref-card{display:flex;flex-direction:column;gap:8px}
+.ref-copy b{display:block;font-size:30px;line-height:1}
+.ref-copy .serif{display:block;font-size:20px;color:#eef2fa;margin-top:2px}
+.ref-copy p{margin:8px 0 0;font-size:13px;color:#b7c0cf;line-height:1.4}
+.ref-label{font-family:"Space Mono",monospace;font-size:10.5px;text-transform:uppercase;color:var(--muted);margin-top:4px}
+.ref-input{
+  width:100%;min-height:44px;padding:10px 12px;border-radius:4px;
+  border:1px solid var(--line-strong);background:#07090f;color:#fff;font:inherit;font-size:16px;
+}
+.ref-card-link{align-self:flex-start;font-size:12.5px;color:#9cc2ff;text-decoration:none;margin-top:2px}
+.info-rows{border-top:1px solid var(--line);margin-top:14px}
+.info-row{border-bottom:1px solid var(--line)}
+.info-row summary{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:13px 0;cursor:pointer;list-style:none}
+.info-row summary::-webkit-details-marker{display:none}
+.info-row summary b{font-size:15px;color:#f2f5fb}
+.info-row summary span{font-size:12px;color:var(--muted)}
+.info-row summary::after{content:"+";color:#9cc2ff;font-size:18px}
+.info-row[open] summary::after{content:"–"}
+.info-row .hours-tbl,.info-row .loc-card,.info-small{margin:0 0 12px}
+.info-small{font-size:13px;color:#c3ccdb}
+.ig-link{display:inline-block;margin:14px 0 6px;color:#9cc2ff;text-decoration:none;font-size:13px}
+.review-hero{margin-top:8px}
+.sheet-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.sheet-actions .btn{width:100%}
+.step-next{display:none}
+#builder .bp-svg-wrap{max-width:300px}
+footer.end{padding:26px 0 110px}
+
+/* ===== compact pass ===== */
+section{padding:22px 0 2px}
+.sec-title{font-size:40px}
+.sec-meta{margin-bottom:4px}
+.sec-lead{margin:4px 0 10px}
+.cut-grid{display:flex;flex-direction:row;grid-template-columns:none;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -18px;padding:0 18px 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.cut-grid::-webkit-scrollbar{display:none}
+.cut-grid figure{flex:0 0 44%;scroll-snap-align:start}
+.cut-grid .img-wrap,.cut-grid .lb-feature .img-wrap{aspect-ratio:4/5!important}
+.cut-grid figcaption{min-height:0!important;padding:6px 2px 0}
+.filter-bar{padding-bottom:10px}
+.lb-note{margin-top:6px;min-height:36px}
+#builder .blueprint{padding:10px 12px}
+#builder .bp-svg-wrap{width:118px;height:132px}
+#builder .bp-readout .live-name{font-size:26px}
+#builder .bp-price b{font-size:28px}
+#builder .studio-top{padding-top:6px;padding-bottom:6px}
+#builder .builder-controls{padding:10px 12px}
+#builder .builder-steps button{min-height:38px}
+#builder .studio-actions{padding:10px 12px;grid-template-columns:1fr}
+#builder .demo-disclaimer{padding-bottom:9px}
+.svc-row{grid-template-columns:52px 1fr auto;padding:9px 0}
+.svc-thumb{width:52px;height:52px}
+.svc-actions{flex-direction:row}
+.svc-actions .lb-cta,.svc-build{min-width:56px;min-height:36px}
+.regulars{margin-top:16px}
+.regulars-top{padding:14px 16px 10px}
+.regulars h3{font-size:30px;margin-bottom:6px}
+.regulars-share{padding:12px 16px 14px}
+.ref-copy b{font-size:28px}
+.review-hero{padding:14px}
+footer.end{padding:20px 0 104px}
+
+.regulars-top{padding:12px 16px 0}
+.regulars-kicker{margin-bottom:0;line-height:1.5}
+.cut-grid figure{flex-basis:40%}
+#builder .bp-svg-wrap{width:108px;height:122px}
+#builder .builder-sticky .blueprint{padding:8px 12px}
+.lb-note{min-height:32px}
+footer.end{padding:16px 0 100px}
 </style>
 </head>
 <body>
@@ -799,7 +926,7 @@ footer.end .links a{display:inline-flex;align-items:center;min-height:40px}
     </div>
     <div class="cover-content">
       <div class="cover-kicker mono">
-        <span class="dot" data-en="LINCOLNTON, NC · 5+ AÑOS" data-es="LINCOLNTON, NC · 5+ AÑOS">LINCOLNTON, NC · 5+ AÑOS</span>
+        <span class="dot" data-en="LINCOLNTON, NC · 5+ YEARS" data-es="LINCOLNTON, NC · 5+ AÑOS">LINCOLNTON, NC · 5+ YEARS</span>
         <span>@ROJASCUTZZZZ</span>
       </div>
       <h1 class="disp chrome hero-title">ROJAS</h1>
@@ -819,26 +946,22 @@ footer.end .links a{display:inline-flex;align-items:center;min-height:40px}
         <a class="btn btn-blue" data-book href="https://booksy.com/en-us/1446119_rojascutzzzz_barber-shop_26822_lincolnton" data-en="Book on Booksy" data-es="Reservar en Booksy">Book on Booksy</a>
         <a class="btn btn-outline" href="#builder" data-en="Build my cut" data-es="Armar mi corte">Build my cut</a>
       </div>
+      <p class="ref-banner" id="refBanner" hidden></p>
     </div>
   </section>
 
-  <!-- TICKER -->
-  <div class="ticker" aria-hidden="true">
-    <div class="ticker-track">
-      <span>FADES AL RAS</span><em>·</em><span>TAPERS</span><em>·</em><span>DEZIGNS</span><em>·</em><span>BARBA</span><em>·</em><span>MECHAS RUBIAS</span><em>·</em><span>HOUSE CALLS</span><em>·</em><span>LINCOLNTON NC</span><em>·</em>
-      <span>FADES AL RAS</span><em>·</em><span>TAPERS</span><em>·</em><span>DEZIGNS</span><em>·</em><span>BARBA</span><em>·</em><span>MECHAS RUBIAS</span><em>·</em><span>HOUSE CALLS</span><em>·</em><span>LINCOLNTON NC</span><em>·</em>
-    </div>
-  </div>
+  <nav class="jump" aria-label="Sections">
+    <a href="#work" data-en="Cuts" data-es="Cortes">Cuts</a>
+    <a href="#builder" data-en="Build" data-es="Armar">Build</a>
+    <a href="#services" data-en="Services" data-es="Servicios">Services</a>
+    <a href="#studio" data-en="Info" data-es="Info">Info</a>
+  </nav>
 
   <!-- 01 // EL TRABAJO · LOOKBOOK -->
   <section id="work">
     <div class="wrap">
-      <div class="sec-meta mono">
-        <span>01 // EL TRABAJO</span>
-        <span class="tag-es" data-en="LOOKBOOK" data-es="GALERÍA">LOOKBOOK</span>
-      </div>
       <h2 class="disp chrome sec-title" data-en="CUTS THAT SPEAK." data-es="CORTES QUE HABLAN.">CUTS THAT SPEAK.</h2>
-      <p class="sec-lead" data-en="Find the style that feels like you. Tap a cut to see the details, or book your favorite with Rojas." data-es="Encuentra el estilo que va contigo. Toca un corte para ver los detalles o reserva tu favorito con Rojas.">Find the style that feels like you. Tap a cut to see the details, or book your favorite with Rojas.</p>
+      <p class="sec-lead" data-en="Tap a cut to see it up close." data-es="Toca un corte para verlo de cerca.">Tap a cut to see it up close.</p>
 
       <div class="filter-bar" role="group" aria-label="Filter cuts">
         <button type="button" data-filter="all" aria-pressed="true" data-en="All" data-es="Todos">All</button>
@@ -848,9 +971,9 @@ footer.end .links a{display:inline-flex;align-items:center;min-height:40px}
         <button type="button" data-filter="beard" aria-pressed="false" data-en="Beard" data-es="Barba">Beard</button>
       </div>
 
-      <div class="lookbook" id="lookbook">
+      <div class="lookbook cut-grid" id="lookbook">
         <!-- Feature Spread: Freestyle DeZign -->
-        <figure class="lb-feature" data-cat="dezigns fades" data-img="assets/dezign-freestyle.jpg" data-title-en="Freestyle DeZign" data-title-es="Diseño Freestyle" data-desc-en="Custom razor linework carved clean into a mid fade. Get the look with a Male Haircut for $35 (45 min), plus your design." data-desc-es="Diseño a navaja sobre un mid fade. Pide tu Corte de caballero por $35 (45 min) y cuéntale a Rojas tu diseño.">
+        <figure class="lb-feature" data-cat="dezigns fades" data-img="assets/dezign-freestyle.jpg" data-title-en="Freestyle DeZign" data-title-es="Diseño Freestyle" data-desc-en="Custom razor linework carved clean into a mid fade. Get the look with a Male Haircut for $35 (45 min), plus your design." data-desc-es="Diseño a navaja sobre un mid fade. Pide tu Corte de caballero por $35 (45 min) y cuéntale a Rojas tu diseño." data-svc-book="cut">
           <div class="img-wrap">
             <img src="assets/dezign-freestyle.jpg" alt="Freestyle custom hair design by Rojas">
             <span class="badge-idx mono">01 · DEZIGN</span>
@@ -860,62 +983,57 @@ footer.end .links a{display:inline-flex;align-items:center;min-height:40px}
               <b class="chrome" data-en="FREESTYLE DEZIGN" data-es="DISEÑO FREESTYLE">FREESTYLE DEZIGN</b>
               <span data-en="Custom razor artwork · tap to enlarge" data-es="Arte a navaja · toca para ampliar">Custom razor artwork · tap to enlarge</span>
             </div>
-            <a class="lb-cta" data-book data-svc-book="cut" href="https://booksy.com/en-us/1446119_rojascutzzzz_barber-shop_26822_lincolnton?do=open-widget&variantId=17695751" onclick="event.stopPropagation()" data-en="Book" data-es="Reservar">Book</a>
           </figcaption>
         </figure>
 
         <!-- Staggered Pair 1 -->
         <div class="lb-pair">
-          <figure class="lb-item tall" data-cat="fades beard" data-img="assets/beard-fade.jpg" data-title-en="Skin Fade + Full Beard" data-title-es="Skin Fade + Barba" data-desc-en="A seamless skin fade blended into a sculpted beard. Book Haircut and Beard for $45 (1 hr)." data-desc-es="Un skin fade conectado con una barba bien definida. Reserva Corte y barba por $45 (1 hora).">
+          <figure class="lb-item tall" data-cat="fades beard" data-img="assets/beard-fade.jpg" data-title-en="Skin Fade + Full Beard" data-title-es="Skin Fade + Barba" data-desc-en="A seamless skin fade blended into a sculpted beard. Book Haircut and Beard for $45 (1 hr)." data-desc-es="Un skin fade conectado con una barba bien definida. Reserva Corte y barba por $45 (1 hora)." data-svc-book="beard">
             <div class="img-wrap">
               <img src="assets/beard-fade.jpg" alt="Skin fade with sculpted beard">
               <span class="badge-idx mono">02 · FADE</span>
             </div>
             <figcaption>
               <b data-en="SKIN FADE + BEARD" data-es="FADE + BARBA">SKIN FADE + BEARD</b>
-              <a data-book data-svc-book="beard" href="https://booksy.com/en-us/1446119_rojascutzzzz_barber-shop_26822_lincolnton?do=open-widget&variantId=22934563" onclick="event.stopPropagation()" data-en="Book →" data-es="Cita →">Book →</a>
             </figcaption>
           </figure>
 
-          <figure class="lb-item sq" data-cat="beard" data-img="assets/design-bald.jpg" data-title-en="Razor Beard Detail" data-title-es="Perfilado de Barba" data-desc-en="Crisp razor beard edges and a clean finish. Pair yours with a fresh cut: Haircut and Beard, $45 (1 hr)." data-desc-es="Barba perfilada a navaja con un acabado impecable. Combínala con un corte: Corte y barba, $45 (1 hora).">
+          <figure class="lb-item sq" data-cat="beard" data-img="assets/design-bald.jpg" data-title-en="Razor Beard Detail" data-title-es="Perfilado de Barba" data-desc-en="Crisp razor beard edges and a clean finish. Pair yours with a fresh cut: Haircut and Beard, $45 (1 hr)." data-desc-es="Barba perfilada a navaja con un acabado impecable. Combínala con un corte: Corte y barba, $45 (1 hora)." data-svc-book="beard">
             <div class="img-wrap">
               <img src="assets/design-bald.jpg" alt="Crisp razor beard lineup">
               <span class="badge-idx mono">03 · BARBA</span>
             </div>
             <figcaption>
               <b data-en="BEARD LINEUP" data-es="BARBA AL RAS">BEARD LINEUP</b>
-              <a data-book data-svc-book="beard" href="https://booksy.com/en-us/1446119_rojascutzzzz_barber-shop_26822_lincolnton?do=open-widget&variantId=22934563" onclick="event.stopPropagation()" data-en="Book →" data-es="Cita →">Book →</a>
             </figcaption>
           </figure>
         </div>
 
         <!-- Staggered Pair 2 -->
         <div class="lb-pair rev">
-          <figure class="lb-item sq" data-cat="fades" data-img="assets/curls.jpg" data-title-en="Curls + Sharp Lineup" data-title-es="Rizos + Línea Marcada" data-desc-en="Natural curls on top with a sharp front hairline. Book a Male Haircut for $35 (45 min)." data-desc-es="Rizos naturales arriba con la frente bien definida. Reserva un Corte de caballero por $35 (45 min).">
+          <figure class="lb-item sq" data-cat="fades" data-img="assets/curls.jpg" data-title-en="Curls + Sharp Lineup" data-title-es="Rizos + Línea Marcada" data-desc-en="Natural curls on top with a sharp front hairline. Book a Male Haircut for $35 (45 min)." data-desc-es="Rizos naturales arriba con la frente bien definida. Reserva un Corte de caballero por $35 (45 min)." data-svc-book="cut">
             <div class="img-wrap">
               <img src="assets/curls.jpg" alt="Curly hair with sharp lineup">
               <span class="badge-idx mono">04 · LINEUP</span>
             </div>
             <figcaption>
               <b data-en="CURLS + LINEUP" data-es="RIZOS + LÍNEA">CURLS + LINEUP</b>
-              <a data-book data-svc-book="cut" href="https://booksy.com/en-us/1446119_rojascutzzzz_barber-shop_26822_lincolnton?do=open-widget&variantId=17695751" onclick="event.stopPropagation()" data-en="Book →" data-es="Cita →">Book →</a>
             </figcaption>
           </figure>
 
-          <figure class="lb-item tall" data-cat="highlights" data-img="assets/highlights-top.jpg" data-title-en="Blonde Highlights" data-title-es="Mechas Rubias" data-desc-en="Bright blonde highlights that bring out every curl. Book Blonde Highlights for $100 (2 hr)." data-desc-es="Mechas rubias luminosas que resaltan cada rizo. Reserva Mechas rubias por $100 (2 horas).">
+          <figure class="lb-item tall" data-cat="highlights" data-img="assets/highlights-top.jpg" data-title-en="Blonde Highlights" data-title-es="Mechas Rubias" data-desc-en="Bright blonde highlights that bring out every curl. Book Blonde Highlights for $100 (2 hr)." data-desc-es="Mechas rubias luminosas que resaltan cada rizo. Reserva Mechas rubias por $100 (2 horas)." data-svc-book="highlights">
             <div class="img-wrap">
               <img src="assets/highlights-top.jpg" alt="Blonde highlights on curls">
               <span class="badge-idx mono">05 · COLOR</span>
             </div>
             <figcaption>
               <b data-en="HIGHLIGHTS" data-es="MECHAS RUBIAS">HIGHLIGHTS</b>
-              <a data-book data-svc-book="highlights" href="https://booksy.com/en-us/1446119_rojascutzzzz_barber-shop_26822_lincolnton?do=open-widget&variantId=21932112" onclick="event.stopPropagation()" data-en="Book →" data-es="Cita →">Book →</a>
             </figcaption>
           </figure>
         </div>
 
         <!-- Feature Spread 2: Highlights + Taper -->
-        <figure class="lb-feature" data-cat="highlights fades" data-img="assets/highlights-side.jpg" data-title-en="Highlights + Clean Taper" data-title-es="Mechas + Taper Limpio" data-desc-en="Textured blonde highlights above a clean side taper. Book Blonde Highlights for $100 (2 hr)." data-desc-es="Mechas rubias con textura sobre un taper limpio a los lados. Reserva Mechas rubias por $100 (2 horas).">
+        <figure class="lb-feature" data-cat="highlights fades" data-img="assets/highlights-side.jpg" data-title-en="Highlights + Clean Taper" data-title-es="Mechas + Taper Limpio" data-desc-en="Textured blonde highlights above a clean side taper. Book Blonde Highlights for $100 (2 hr)." data-desc-es="Mechas rubias con textura sobre un taper limpio a los lados. Reserva Mechas rubias por $100 (2 horas)." data-svc-book="highlights">
           <div class="img-wrap" style="aspect-ratio:16/10">
             <img src="assets/highlights-side.jpg" alt="Blonde highlights with taper" style="object-position:50% 35%">
             <span class="badge-idx mono">06 · COLOR + TAPER</span>
@@ -925,7 +1043,6 @@ footer.end .links a{display:inline-flex;align-items:center;min-height:40px}
               <b class="chrome" data-en="HIGHLIGHTS + TAPER" data-es="MECHAS + TAPER">HIGHLIGHTS + TAPER</b>
               <span data-en="$100 · 2 hr on Booksy" data-es="$100 · 2 horas en Booksy">$100 · 2 hr on Booksy</span>
             </div>
-            <a class="lb-cta" data-book data-svc-book="highlights" href="https://booksy.com/en-us/1446119_rojascutzzzz_barber-shop_26822_lincolnton?do=open-widget&variantId=21932112" onclick="event.stopPropagation()" data-en="Book" data-es="Reservar">Book</a>
           </figcaption>
         </figure>
       </div>
@@ -936,12 +1053,8 @@ footer.end .links a{display:inline-flex;align-items:center;min-height:40px}
   <!-- 02 // ARMA TU CORTE · CUT BUILDER -->
   <section id="builder">
     <div class="wrap">
-      <div class="sec-meta mono">
-        <span>02 // ARMA TU CORTE</span>
-        <span class="tag-es" data-en="MAKE IT YOURS" data-es="A TU ESTILO">MAKE IT YOURS</span>
-      </div>
       <h2 class="disp chrome sec-title" data-en="BUILD YOUR CUT." data-es="ARMA TU CORTE.">BUILD YOUR CUT.</h2>
-      <p class="sec-lead" data-en="Pick your service, find your style, and make it yours." data-es="Elige tu servicio, encuentra tu estilo y hazlo tuyo.">Pick your service, find your style, and make it yours.</p>
+      <p class="sec-lead" data-en="Tap an option and it moves to the next step." data-es="Toca una opción y pasa al siguiente paso.">Tap an option and it moves to the next step.</p>
 
       <div class="studio-box" id="studioBox">
         <div class="builder-sticky" id="builderSticky">
@@ -964,7 +1077,7 @@ footer.end .links a{display:inline-flex;align-items:center;min-height:40px}
                 <g id="designLayer" stroke-linecap="round" stroke-linejoin="round"></g>
               </svg>
               <span class="bp-visit mono" id="mobileBadge" hidden></span>
-              <div class="bp-reference" id="bpReference" hidden><img id="bpReferenceImg" alt=""></div>
+              
             </div>
             <div class="bp-readout" aria-live="polite">
               <div class="kicker mono" data-en="YOUR SELECTION" data-es="TU SELECCIÓN">YOUR SELECTION</div>
@@ -1004,13 +1117,7 @@ footer.end .links a{display:inline-flex;align-items:center;min-height:40px}
             <div class="ctrl-group" id="step3" role="tabpanel" aria-labelledby="stepTab3" hidden>
               <div class="ctrl-label"><span data-en="Finish with a DeZign" data-es="Termina con un diseño">Finish with a DeZign</span><span data-en="Optional" data-es="Opcional">Optional</span></div>
               <div class="pill-grid three design-grid">
-                <button type="button" class="opt-btn design-opt" data-design="none" aria-pressed="true"><svg class="design-icon" viewBox="0 0 40 33" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="20" cy="16" r="11"/><path d="M12 23L28 9"/></svg><b data-en="No Design" data-es="Sin diseño">No Design</b><span>—</span></button><button type="button" class="opt-btn design-opt" data-design="freestyle" aria-pressed="false"><svg class="design-icon" viewBox="0 0 40 33" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 22C12 4 18 5 17 15S28 28 30 13C31 7 35 7 37 10"/><path d="M8 27Q22 30 36 23"/></svg><b data-en="Freestyle" data-es="Freestyle">Freestyle</b><span data-en="Custom" data-es="Personalizado">Custom</span></button><button type="button" class="opt-btn design-opt" data-design="custom" aria-pressed="false"><svg class="design-icon" viewBox="0 0 40 33" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="5" width="26" height="23" rx="3"/><circle cx="15" cy="12" r="2"/><path d="M8 25L17 17L23 22L27 18L33 24"/></svg><b data-en="Own Photo" data-es="Mi foto">Own Photo</b><span data-en="Bring ref" data-es="Referencia">Bring ref</span></button>
-              </div>
-<div class="reference-upload" id="referenceUpload" hidden>
-                <label for="referenceFile" class="upload-btn"><span data-en="Choose a reference photo" data-es="Elegir foto de referencia">Choose a reference photo</span></label>
-                <input type="file" id="referenceFile" accept="image/*">
-                <button type="button" id="removeReference" hidden data-en="Remove" data-es="Quitar">Remove</button>
-                <p data-en="Your photo stays on your device. Bring it to your appointment or send it to Rojas on Instagram." data-es="Tu foto se queda en tu dispositivo. Muéstrasela a Rojas en tu cita o envíasela por Instagram.">Your photo stays on your device. Bring it to your appointment or send it to Rojas on Instagram.</p>
+                <button type="button" class="opt-btn design-opt" data-design="none" aria-pressed="true"><svg class="design-icon" viewBox="0 0 40 33" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="20" cy="16" r="11"/><path d="M12 23L28 9"/></svg><b data-en="No Design" data-es="Sin diseño">No Design</b><span>—</span></button><button type="button" class="opt-btn design-opt" data-design="lines" aria-pressed="false"><svg class="design-icon" viewBox="0 0 40 33" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12Q20 6 35 10M5 19Q20 13 35 17M5 26Q20 20 35 24"/></svg><b data-en="Sharp Lines" data-es="Líneas">Sharp Lines</b><span data-en="Razor" data-es="Navaja">Razor</span></button><button type="button" class="opt-btn design-opt" data-design="freestyle" aria-pressed="false"><svg class="design-icon" viewBox="0 0 40 33" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 22C12 4 18 5 17 15S28 28 30 13C31 7 35 7 37 10"/><path d="M8 27Q22 30 36 23"/></svg><b data-en="Freestyle" data-es="Freestyle">Freestyle</b><span data-en="Signature" data-es="Sello">Signature</span></button><button type="button" class="opt-btn design-opt" data-design="bolt" aria-pressed="false"><svg class="design-icon" viewBox="0 0 40 33" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 3L10 18H21L16 30L32 13H22Z"/></svg><b data-en="Lightning" data-es="Rayo">Lightning</b><span data-en="Side/nape" data-es="Lado">Side/nape</span></button><button type="button" class="opt-btn design-opt" data-design="part" aria-pressed="false"><svg class="design-icon" viewBox="0 0 40 33" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 23C10 8 27 3 36 10M4 28C13 14 27 10 37 16"/></svg><b data-en="Hard Part" data-es="Raya marcada">Hard Part</b><span data-en="Clean" data-es="Limpia">Clean</span></button>
               </div>
               <div class="notes-group">
                 <label for="cutNote" data-en="Notes for Rojas (Optional)" data-es="Notas para Rojas (opcional)">Notes for Rojas (Optional)</label>
@@ -1036,10 +1143,9 @@ footer.end .links a{display:inline-flex;align-items:center;min-height:40px}
         </div>
 
         <div class="studio-actions">
-          <button class="btn btn-outline" data-en="Copy summary" data-es="Copiar resumen" type="button" id="copyBriefBtn">Copy summary</button>
-          <a class="btn btn-blue" id="builderBook" data-en="Book on Booksy" data-es="Reservar en Booksy" data-book data-svc-book="cut" href="https://booksy.com/en-us/1446119_rojascutzzzz_barber-shop_26822_lincolnton?do=open-widget&variantId=17695751">Book on Booksy</a>
+          <a class="btn btn-blue" id="builderBook" data-en="Copy &amp; book on Booksy" data-es="Copiar y reservar en Booksy" data-book data-svc-book="cut" href="https://booksy.com/en-us/1446119_rojascutzzzz_barber-shop_26822_lincolnton?do=open-widget&variantId=17695751">Copy &amp; book on Booksy</a>
         </div>
-        <p class="demo-disclaimer" data-en="Illustration only · Your final cut is tailored to you. To share your choices, copy this summary and add it to your Booksy notes or send it to Rojas on Instagram." data-es="Ilustración de referencia · Tu corte final se adapta a ti. Para compartir tus elecciones, copia este resumen y agrégalo a las notas de Booksy o envíaselo a Rojas por Instagram.">Illustration only · Your final cut is tailored to you. To share your choices, copy this summary and add it to your Booksy notes or send it to Rojas on Instagram.</p>
+        <p class="demo-disclaimer" data-en="Copy &amp; book saves your cut summary so you can paste it into your Booksy notes." data-es="Copiar y reservar guarda el resumen de tu corte para pegarlo en tus notas de Booksy.">Copy &amp; book saves your cut summary so you can paste it into your Booksy notes.</p>
       </div>
       <div id="previewStore" hidden><img data-preview="mid" src="assets/preview-mid.webp" alt="" decoding="async"><img data-preview="mid-hl" src="assets/preview-mid-hl.webp" alt="" decoding="async"><img data-preview="low" src="assets/preview-low.webp" alt="" decoding="async"><img data-preview="low-hl" src="assets/preview-low-hl.webp" alt="" decoding="async"><img data-preview="high" src="assets/preview-high.webp" alt="" decoding="async"><img data-preview="high-hl" src="assets/preview-high-hl.webp" alt="" decoding="async"><img data-preview="burst" src="assets/preview-burst.webp" alt="" decoding="async"><img data-preview="burst-hl" src="assets/preview-burst-hl.webp" alt="" decoding="async"><img data-preview="curls" src="assets/preview-curls.webp" alt="" decoding="async"><img data-preview="curls-hl" src="assets/preview-curls-hl.webp" alt="" decoding="async"><img data-preview="sharp" src="assets/preview-sharp.webp" alt="" decoding="async"><img data-preview="sharp-hl" src="assets/preview-sharp-hl.webp" alt="" decoding="async"></div>
     </div>
@@ -1048,100 +1154,54 @@ footer.end .links a{display:inline-flex;align-items:center;min-height:40px}
   <!-- 03 // SERVICIOS PREMIUM · SIGNATURE -->
   <section id="services">
     <div class="wrap">
-      <div class="sec-meta mono">
-        <span>03 // EXPERIENCIA PREMIUM</span>
-        <span class="tag-es" data-en="SIGNATURE SERVICES" data-es="NIVEL SUPERIOR">SIGNATURE SERVICES</span>
-      </div>
-      <h2 class="disp chrome sec-title" data-en="MORE THAN A CUT." data-es="MÁS QUE UN CORTE.">MORE THAN A CUT.</h2>
-      <p class="sec-lead" data-en="When you want the full finish — beard work, blonde highlights, or Rojas coming to you." data-es="Cuando buscas el look completo — barba perfilada, mechas rubias o que Rojas llegue hasta donde estás.">When you want the full finish — beard work, blonde highlights, or Rojas coming to you.</p>
+      <h2 class="disp chrome sec-title" data-en="SERVICES." data-es="SERVICIOS.">SERVICES.</h2>
+      
 
-      <div class="sig-list">
-        <article class="sig-band">
-          <div>
-            <span class="sig-num mono">01 // CUT + BEARD</span>
-            <h3 class="disp chrome" data-en="HAIRCUT &amp; BEARD" data-es="CORTE Y BARBA">HAIRCUT &amp; BEARD</h3>
-            <p data-en="Sharp fade or taper paired with full beard shaping so everything lines up clean." data-es="Fade o taper limpio conectado con una barba bien marcada de principio a fin.">Sharp fade or taper paired with full beard shaping so everything lines up clean.</p>
-            <div class="sig-foot">
-              <span class="sig-price">$45</span>
-              <span class="sig-dur">1 HR</span>
-              <a class="lb-cta" data-book data-svc-book="beard" href="https://booksy.com/en-us/1446119_rojascutzzzz_barber-shop_26822_lincolnton?do=open-widget&variantId=22934563" data-en="Book" data-es="Reservar">Book</a>
-            </div>
-          </div>
-          <img class="sig-thumb" src="assets/beard-fade.jpg" alt="Haircut and beard">
-        </article>
-
-        <article class="sig-band">
-          <div>
-            <span class="sig-num mono">02 // COLOR</span>
-            <h3 class="disp chrome" data-en="BLONDE HIGHLIGHTS" data-es="MECHAS RUBIAS">BLONDE HIGHLIGHTS</h3>
-            <p data-en="Standout blonde highlights dialed in for curls, waves, or textured tops." data-es="Mechas rubias con contraste limpio para rizos, textura o estilo moderno.">Standout blonde highlights dialed in for curls, waves, or textured tops.</p>
-            <div class="sig-foot">
-              <span class="sig-price">$100</span>
-              <span class="sig-dur">2 HR</span>
-              <a class="lb-cta" data-book data-svc-book="highlights" href="https://booksy.com/en-us/1446119_rojascutzzzz_barber-shop_26822_lincolnton?do=open-widget&variantId=21932112" data-en="Book" data-es="Reservar">Book</a>
-            </div>
-          </div>
-          <img class="sig-thumb" src="assets/highlights-top.jpg" alt="Blonde highlights">
-        </article>
-
-        <article class="sig-band mobile-band">
-          <div>
-            <span class="sig-num mono">03 // MOBILE SERVICE · A DOMICILIO</span>
-            <h3 class="disp chrome" data-en="HOUSE CALL" data-es="A DOMICILIO">HOUSE CALL</h3>
-            <p data-en="Rojas comes to you. Get fresh at home before a big night or in the middle of a busy week." data-es="Rojas va hasta donde estés. Ponte al día en casa antes de una noche especial o en medio de una semana ocupada.">Rojas comes to you. Get fresh at home before a big night or in the middle of a busy week.</p>
-            <div class="sig-foot">
-              <span class="sig-price">$100</span>
-              <span class="sig-dur">2 HR</span>
-              <a class="lb-cta" data-book data-svc-book="house" href="https://booksy.com/en-us/1446119_rojascutzzzz_barber-shop_26822_lincolnton?do=open-widget&variantId=21910621" data-en="Book" data-es="Reservar">Book</a>
-            </div>
-          </div>
-          <div class="sig-icon-box" aria-hidden="true">
-            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#6ea8ff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path d="M10 19.5V14h4v5.5"/></svg>
-            <span data-en="LINCOLNTON<br>MOBILE" data-es="LINCOLNTON<br>A DOMICILIO">LINCOLNTON<br>MOBILE</span>
-          </div>
-        </article>
-      </div>
-
-      <div class="ledger-head">
-        <h3 class="disp chrome" data-en="FULL BOOKSY MENU" data-es="MENÚ COMPLETO EN BOOKSY">FULL BOOKSY MENU</h3>
-        <span class="mono" data-en="TAP TO BOOK" data-es="TOCA PARA RESERVAR">TAP TO BOOK</span>
-      </div>
-      <div class="ledger">
-        <a data-book data-svc-book="cut" href="https://booksy.com/en-us/1446119_rojascutzzzz_barber-shop_26822_lincolnton?do=open-widget&variantId=17695751">
-          <span class="l-name"><b data-en="Male Haircut" data-es="Corte de caballero">Male Haircut</b><span>45 min</span></span>
-          <span class="l-right"><span class="l-price">$35</span><span class="l-arrow">→</span></span>
-        </a>
-        <a data-book data-svc-book="lineup" href="https://booksy.com/en-us/1446119_rojascutzzzz_barber-shop_26822_lincolnton?do=open-widget&variantId=21737629">
-          <span class="l-name"><b data-en="Line Up" data-es="Línea / perfilado">Line Up</b><span>20 min</span></span>
-          <span class="l-right"><span class="l-price">$20</span><span class="l-arrow">→</span></span>
-        </a>
-        <a data-book data-svc-book="beard" href="https://booksy.com/en-us/1446119_rojascutzzzz_barber-shop_26822_lincolnton?do=open-widget&variantId=22934563">
-          <span class="l-name"><b data-en="Haircut and Beard" data-es="Corte y barba">Haircut and Beard</b><span>1 hr</span></span>
-          <span class="l-right"><span class="l-price">$45</span><span class="l-arrow">→</span></span>
-        </a>
-        <a data-book data-svc-book="highlights" href="https://booksy.com/en-us/1446119_rojascutzzzz_barber-shop_26822_lincolnton?do=open-widget&variantId=21932112">
-          <span class="l-name"><b data-en="Highlights Blonde" data-es="Mechas rubias">Highlights Blonde</b><span>2 hr</span></span>
-          <span class="l-right"><span class="l-price">$100</span><span class="l-arrow">→</span></span>
-        </a>
-        <a data-book data-svc-book="house" href="https://booksy.com/en-us/1446119_rojascutzzzz_barber-shop_26822_lincolnton?do=open-widget&variantId=21910621">
-          <span class="l-name"><b data-en="House Call" data-es="Servicio a domicilio">House Call</b><span data-en="2 hr · mobile service" data-es="2 hr · servicio móvil">2 hr · mobile service</span></span>
-          <span class="l-right"><span class="l-price">$100</span><span class="l-arrow">→</span></span>
-        </a>
+      <div class="svc-list">
+        <div class="svc-row">
+          <img class="svc-thumb" src="assets/curls.jpg" alt="">
+          <div class="svc-main"><b data-en="MALE HAIRCUT" data-es="CORTE DE CABALLERO">MALE HAIRCUT</b><span class="svc-desc" data-en="Fades, tapers, and lineups." data-es="Fades, tapers y líneas.">Fades, tapers, and lineups.</span><span class="svc-meta"><strong>$35</strong> · 45 min</span></div>
+          <div class="svc-actions"><a class="lb-cta" data-book data-svc-book="cut" href="https://booksy.com/en-us/1446119_rojascutzzzz_barber-shop_26822_lincolnton?do=open-widget&variantId=17695751" data-en="Book" data-es="Reservar">Book</a><button type="button" class="svc-build" data-build-svc="cut" data-en="Build" data-es="Armar">Build</button></div>
+        </div>
+        <div class="svc-row">
+          <img class="svc-thumb" src="assets/design-bald.jpg" alt="">
+          <div class="svc-main"><b data-en="LINE UP" data-es="LÍNEA / PERFILADO">LINE UP</b><span class="svc-desc" data-en="Clean edges and hairline." data-es="Bordes y contorno limpios.">Clean edges and hairline.</span><span class="svc-meta"><strong>$20</strong> · 20 min</span></div>
+          <div class="svc-actions"><a class="lb-cta" data-book data-svc-book="lineup" href="https://booksy.com/en-us/1446119_rojascutzzzz_barber-shop_26822_lincolnton?do=open-widget&variantId=21737629" data-en="Book" data-es="Reservar">Book</a><button type="button" class="svc-build" data-build-svc="lineup" data-en="Build" data-es="Armar">Build</button></div>
+        </div>
+        <div class="svc-row hot">
+          <img class="svc-thumb" src="assets/beard-fade.jpg" alt="">
+          <div class="svc-main"><b data-en="HAIRCUT AND BEARD" data-es="CORTE Y BARBA">HAIRCUT AND BEARD</b><span class="svc-desc" data-en="A fresh cut with a sharp, sculpted beard." data-es="Un corte fresco con barba bien definida.">A fresh cut with a sharp, sculpted beard.</span><span class="svc-meta"><strong>$45</strong> · <span data-en="1 hr" data-es="1 hora">1 hr</span></span></div>
+          <div class="svc-actions"><a class="lb-cta" data-book data-svc-book="beard" href="https://booksy.com/en-us/1446119_rojascutzzzz_barber-shop_26822_lincolnton?do=open-widget&variantId=22934563" data-en="Book" data-es="Reservar">Book</a><button type="button" class="svc-build" data-build-svc="beard" data-en="Build" data-es="Armar">Build</button></div>
+        </div>
+        <div class="svc-row hot">
+          <img class="svc-thumb" src="assets/highlights-top.jpg" alt="">
+          <div class="svc-main"><b data-en="HIGHLIGHTS BLONDE" data-es="MECHAS RUBIAS">HIGHLIGHTS BLONDE</b><span class="svc-desc" data-en="Standout blonde highlights." data-es="Mechas rubias que resaltan.">Standout blonde highlights.</span><span class="svc-meta"><strong>$100</strong> · <span data-en="2 hr" data-es="2 horas">2 hr</span></span></div>
+          <div class="svc-actions"><a class="lb-cta" data-book data-svc-book="highlights" href="https://booksy.com/en-us/1446119_rojascutzzzz_barber-shop_26822_lincolnton?do=open-widget&variantId=21932112" data-en="Book" data-es="Reservar">Book</a><button type="button" class="svc-build" data-build-svc="highlights" data-en="Build" data-es="Armar">Build</button></div>
+        </div>
+        <div class="svc-row hot">
+          <div class="svc-thumb svc-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#9cc2ff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg></div>
+          <div class="svc-main"><b data-en="HOUSE CALL" data-es="SERVICIO A DOMICILIO">HOUSE CALL</b><span class="svc-desc" data-en="Rojas comes to you." data-es="Rojas va hasta donde estés.">Rojas comes to you.</span><span class="svc-meta"><strong>$100</strong> · <span data-en="2 hr" data-es="2 horas">2 hr</span></span></div>
+          <div class="svc-actions"><a class="lb-cta" data-book data-svc-book="house" href="https://booksy.com/en-us/1446119_rojascutzzzz_barber-shop_26822_lincolnton?do=open-widget&variantId=21910621" data-en="Book" data-es="Reservar">Book</a><button type="button" class="svc-build" data-build-svc="house" data-en="Build" data-es="Armar">Build</button></div>
+        </div>
       </div>
       <div class="regulars" id="regulars">
         <div class="regulars-top">
-          <span class="regulars-kicker mono" data-en="LOYALTY" data-es="LEALTAD">LOYALTY</span>
-          <h3 class="disp chrome" data-en="KEEP COMING BACK." data-es="VUELVE SIEMPRE.">KEEP COMING BACK.</h3>
-          <p data-en="Rojas offers a loyalty program for regulars. Ask him about it at your next cut." data-es="Rojas ofrece un programa de lealtad para sus clientes frecuentes. Pregúntale en tu próximo corte.">Rojas offers a loyalty program for regulars. Ask him about it at your next cut.</p>
-          <a class="regulars-link" data-book href="https://booksy.com/en-us/1446119_rojascutzzzz_barber-shop_26822_lincolnton" data-en="See you in the chair →" data-es="Nos vemos en la silla →">See you in the chair →</a>
+          <span class="regulars-kicker mono" data-en="LOYALTY · ROJAS HAS A LOYALTY PROGRAM FOR REGULARS. ASK HIM AT YOUR NEXT CUT." data-es="LEALTAD · ROJAS TIENE UN PROGRAMA DE LEALTAD PARA CLIENTES FRECUENTES. PREGÚNTALE EN TU PRÓXIMO CORTE.">LOYALTY · ROJAS HAS A LOYALTY PROGRAM FOR REGULARS. ASK HIM AT YOUR NEXT CUT.</span>
         </div>
-        <div class="regulars-share">
-          <p data-en="Like your cut? Send this page to a friend." data-es="¿Te gustó tu corte? Envíale esta página a un amigo.">Like your cut? Send this page to a friend.</p>
+        <div class="regulars-share ref-card">
+          <div class="ref-copy">
+            <b class="disp chrome" data-en="LIKE YOUR CUT?" data-es="¿TE GUSTÓ TU CORTE?">LIKE YOUR CUT?</b>
+            <span class="serif" data-en="Send a friend to Rojas." data-es="Recomiéndale Rojas a un amigo.">Send a friend to Rojas.</span>
+            <p data-en="Add your first name and share your personal link. Your friend sees “Recommended by” with your name, and it goes into their cut summary for Rojas." data-es="Escribe tu nombre y comparte tu enlace personal. Tu amigo verá “Recomendado por” con tu nombre, y aparecerá en el resumen de su corte para Rojas.">Add your first name and share your personal link. Your friend sees “Recommended by” with your name, and it goes into their cut summary for Rojas.</p>
+          </div>
+          <label class="ref-label" for="refNameInput" data-en="Your first name" data-es="Tu nombre">Your first name</label>
+          <input id="refNameInput" class="ref-input" type="text" maxlength="20" autocomplete="given-name" placeholder="e.g. Christian">
           <button type="button" class="btn btn-blue" id="shareRojas">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3m0 0L8 7m4-4 4 4"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>
-            <span data-en="Share Rojas with a friend" data-es="Comparte a Rojas con un amigo">Share Rojas with a friend</span>
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 8l5-5 5 5"/><path d="M5 13v6a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-6"/></svg>
+            <span data-en="Send a friend to Rojas" data-es="Recomendar a Rojas">Send a friend to Rojas</span>
           </button>
           <input id="shareManual" type="text" readonly hidden value="https://jayf29.github.io/rojas/" aria-label="Rojas website link">
+          <a class="ref-card-link" href="referral/" data-en="See the referral card →" data-es="Ver la tarjeta para recomendar →">See the referral card →</a>
         </div>
       </div>
 
@@ -1151,45 +1211,7 @@ footer.end .links a{display:inline-flex;align-items:center;min-height:40px}
   <!-- 04 // LA SILLA · HOW HE WORKS + PROOF + HOURS -->
   <section id="studio">
     <div class="wrap">
-      <div class="sec-meta mono">
-        <span>04 // LA SILLA</span>
-        <span class="tag-es" data-en="HOW ROJAS WORKS" data-es="EL AMBIENTE">HOW ROJAS WORKS</span>
-      </div>
-      <h2 class="disp chrome sec-title" data-en="ENJOY. LEAVE FRESH." data-es="DISFRUTA. SAL FRESCO.">ENJOY. LEAVE FRESH.</h2>
-
-      <div class="studio-split" style="margin-top:14px">
-        <div class="vibe-frame">
-          <img src="assets/studio-vibe.jpg" alt="Rojas studio vibe with neon sign and blue LED mirror">
-          <div class="vibe-cap">
-            <p class="serif">“a place to enjoy and leave fresh”</p>
-            <span class="mono">ISAAC · ROJASCUTZZZZ · LINCOLNTON, NC</span>
-          </div>
-        </div>
-
-        <div class="pillars">
-          <div class="pillar">
-            <span class="p-idx mono">01</span>
-            <div>
-              <b data-en="100% Appointment-Based on Booksy" data-es="Citas directas por Booksy">100% Appointment-Based on Booksy</b>
-              <p data-en="Your time is respected. Pick your slot on Booksy and walk in without sitting around for hours." data-es="Sin esperas largas. Eliges tu hora en Booksy y llegas directo a tu silla.">Your time is respected. Pick your slot on Booksy and walk in without sitting around for hours.</p>
-            </div>
-          </div>
-          <div class="pillar">
-            <span class="p-idx mono">02</span>
-            <div>
-              <b data-en="5.0 Perfect Rating · 105 Reviews" data-es="5.0 Perfecto · 105 Reseñas">5.0 Perfect Rating · 105 Reviews</b>
-              <p data-en="Every single review on Booksy is 5 stars — backed by regulars who keep coming back." data-es="Todas las reseñas en Booksy son de 5 estrellas, de clientes que siempre regresan.">Every single review on Booksy is 5 stars — backed by regulars who keep coming back.</p>
-            </div>
-          </div>
-          <div class="pillar">
-            <span class="p-idx mono">03</span>
-            <div>
-              <b data-en="Cash · Parking &amp; Wi-Fi" data-es="Efectivo · Estacionamiento y Wi-Fi">Cash · Parking &amp; Wi-Fi</b>
-              <p data-en="This website is available in English and Spanish. Enjoy easy parking, Wi-Fi, Booksy loyalty rewards, and house calls when you need Rojas to come to you." data-es="Este sitio está disponible en inglés y español. Contamos con estacionamiento, Wi-Fi, programa de lealtad en Booksy y servicio a domicilio cuando lo necesites.">This website is available in English and Spanish. Enjoy easy parking, Wi-Fi, Booksy loyalty rewards, and house calls when you need Rojas to come to you.</p>
-            </div>
-          </div>
-        </div>
-      </div>
+      <h2 class="disp chrome sec-title" data-en="INFO." data-es="INFO.">INFO.</h2>
 
       <div class="review-hero">
         <div class="review-stars" aria-hidden="true">★★★★★</div>
@@ -1197,11 +1219,10 @@ footer.end .links a{display:inline-flex;align-items:center;min-height:40px}
         <div class="who" data-en="CHRISTIAN · CONFIRMED BOOKSY CLIENT · MALE HAIRCUT" data-es="CHRISTIAN · CLIENTE VERIFICADO EN BOOKSY · CORTE DE CABALLERO">CHRISTIAN · CONFIRMED BOOKSY CLIENT · MALE HAIRCUT</div>
       </div>
 
-      <div class="sec-meta mono" style="margin-top:26px">
-        <span data-en="HOURS ON BOOKSY" data-es="HORARIO EN BOOKSY">HOURS ON BOOKSY</span>
-        <span>LINCOLNTON, NC</span>
-      </div>
-      <table class="hours-tbl">
+      <div class="info-rows">
+        <details class="info-row">
+          <summary><b data-en="Hours" data-es="Horario">Hours</b><span data-en="Mon–Sat · on Booksy" data-es="Lun–Sáb · en Booksy">Mon–Sat · on Booksy</span></summary>
+          <table class="hours-tbl">
         <tbody>
           <tr data-day="1"><td data-en="Monday" data-es="Lunes">Monday</td><td>4:00 PM – 6:30 PM</td></tr>
           <tr data-day="2"><td data-en="Tuesday" data-es="Martes">Tuesday</td><td>4:30 PM – 6:30 PM</td></tr>
@@ -1212,15 +1233,24 @@ footer.end .links a{display:inline-flex;align-items:center;min-height:40px}
           <tr data-day="0"><td data-en="Sunday" data-es="Domingo">Sunday</td><td data-en="Not listed" data-es="No listado">Not listed</td></tr>
         </tbody>
       </table>
-      <p style="font-size:11.5px;color:var(--muted);margin:8px 0 0" data-en="Closed Dec 31 &amp; Jan 1." data-es="Cerrado el 31 de dic y el 1 de ene.">Closed Dec 31 &amp; Jan 1.</p>
-
-      <div class="loc-card">
+          <p style="font-size:11.5px;color:var(--muted);margin:8px 0 0" data-en="Closed Dec 31 &amp; Jan 1." data-es="Cerrado el 31 de dic y el 1 de ene.">Closed Dec 31 &amp; Jan 1.</p>
+        </details>
+        <details class="info-row">
+          <summary><b data-en="Good to know" data-es="Para saber">Good to know</b><span data-en="Cash · Parking · Wi-Fi" data-es="Efectivo · Estacionamiento · Wi-Fi">Cash · Parking · Wi-Fi</span></summary>
+          <p class="info-small" data-en="By appointment on Booksy. Cash accepted. Parking, Wi-Fi, and a child-friendly space." data-es="Con cita por Booksy. Se acepta efectivo. Estacionamiento, Wi-Fi y un espacio para niños.">By appointment on Booksy. Cash accepted. Parking, Wi-Fi, and a child-friendly space.</p>
+        </details>
+        <details class="info-row">
+          <summary><b data-en="Location" data-es="Ubicación">Location</b><span>Lincolnton, NC</span></summary>
+          <div class="loc-card">
         <img src="assets/qr-booksy.png" alt="QR code to Rojas on Booksy" width="76" height="76">
         <div>
           <b>Lincolnton, NC</b>
           <p data-en="Find the studio on Booksy." data-es="Encuentra el estudio en Booksy.">Find the studio on Booksy.</p>
         </div>
       </div>
+        </details>
+      </div>
+      <a class="ig-link" href="https://www.instagram.com/rojascutzzzz/" target="_blank" rel="noopener">Instagram · @rojascutzzzz →</a>
     </div>
   </section>
 
@@ -1255,7 +1285,7 @@ footer.end .links a{display:inline-flex;align-items:center;min-height:40px}
         <button type="button" class="sheet-close" id="sheetClose" aria-label="Close">×</button>
       </div>
       <p id="sheetDesc"></p>
-      <a class="btn btn-blue" style="width:100%" id="sheetBook" data-book href="https://booksy.com/en-us/1446119_rojascutzzzz_barber-shop_26822_lincolnton" data-en="Book this style on Booksy" data-es="Reservar este estilo en Booksy">Book this style on Booksy</a>
+      <div class="sheet-actions"><a class="btn btn-blue" id="sheetBook" data-book href="https://booksy.com/en-us/1446119_rojascutzzzz_barber-shop_26822_lincolnton" data-en="Book this style on Booksy" data-es="Reservar este estilo en Booksy">Book this style on Booksy</a><button type="button" class="btn btn-outline" id="sheetBuild" data-en="Build this look" data-es="Armar este look">Build this look</button></div>
     </div>
   </div>
 </div>
@@ -1298,13 +1328,11 @@ footer.end .links a{display:inline-flex;align-items:center;min-height:40px}
     lines:     { en:"Sharp Razor Lines", es:"Líneas a navaja", paths:["M-78 -18 Q0 -43 80 -25","M-70 2 Q5 -22 86 -5","M-53 22 Q10 0 72 15"] },
     freestyle: { en:"Freestyle DeZign", es:"Diseño Freestyle", paths:["M-82 20 C-65 -40 -25 -48 -22 -16 C-19 15 4 31 16 2 C28 -34 55 -39 81 -17 C48 -18 40 4 48 17 C57 32 75 23 87 8","M-70 34 C-25 43 5 42 29 31","M-57 -38 L-43 -45"] },
     bolt:      { en:"Lightning Bolt", es:"Rayo a navaja", paths:["M18 -49 L-43 8 L0 5 L-22 47 L57 -12 L12 -7 L43 -49 Z"] },
-    part:      { en:"Hard Razor Part", es:"Raya marcada", paths:[] },
-    custom:    { en:"Custom Reference Photo", es:"Foto de referencia propia", paths:[] }
+    part:      { en:"Hard Razor Part", es:"Raya marcada", paths:[] }
   };
   var previews = {};
   document.querySelectorAll("#previewStore [data-preview]").forEach(function(im){ previews[im.dataset.preview] = im.getAttribute("src"); });
   document.querySelectorAll("[data-thumb]").forEach(function(im){ im.src=previews[im.dataset.thumb]; });
-  var referenceURL = "";
   var currentStep = 1;
 
   function updateBuilder(){
@@ -1352,8 +1380,6 @@ footer.end .links a{display:inline-flex;align-items:center;min-height:40px}
     var visit=document.getElementById("mobileBadge");
     visit.hidden=!(s.mobile || state.svc==="lineup");
     visit.textContent=s.mobile?(lang==="es"?"A DOMICILIO":"HOUSE CALL"):(lang==="es"?"CONTORNO":"LINE UP");
-    document.getElementById("referenceUpload").hidden=state.design!=="custom";
-    document.getElementById("bpReference").hidden=!(state.design==="custom"&&referenceURL);
 
     var noteVal=(document.getElementById("cutNote").value||"").trim();
     document.getElementById("noteCount").textContent=document.getElementById("cutNote").value.length;
@@ -1412,9 +1438,74 @@ footer.end .links a{display:inline-flex;align-items:center;min-height:40px}
     syncSteps();
     if(move) alignBuilder();
   }
+  var advanceTimer=null;
+  function autoAdvance(to){
+    clearTimeout(advanceTimer);
+    advanceTimer=setTimeout(function(){
+      if(to==="summary") setView("barber",true);
+      else setStep(to,true);
+    },350);
+  }
+  function briefText(){
+    var s=SVC[state.svc],f=state.svc==="lineup"?{en:"Line Up only",es:"Solo línea"}:FADE[state.fade],d=DESIGN[state.design];
+    var note=(document.getElementById("cutNote").value||"").trim();
+    var text=lang==="es"
+      ?"Idea para Rojas:\n• Servicio: "+s.es+" ("+s.price+")\n• Estilo preferido: "+f.es+"\n• Diseño: "+d.es+(note?"\n• Nota: "+note:"")
+      :"Cut brief for Rojas:\n• Service: "+s.en+" ("+s.price+")\n• Preferred style: "+f.en+"\n• DeZign: "+d.en+(note?"\n• Note: "+note:"");
+    if(referredBy) text+="\n• "+(lang==="es"?"Recomendado por ":"Referred by ")+referredBy;
+    return text;
+  }
+  function copyTextSync(text){
+    var area=document.createElement("textarea");
+    area.value=text;area.setAttribute("readonly","");
+    area.style.cssText="position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;font-size:16px";
+    document.body.appendChild(area);
+    var previous=document.activeElement;
+    var y=window.scrollY;
+    area.focus({preventScroll:true});area.select();area.setSelectionRange(0,text.length);
+    var ok=false;
+    try{ok=document.execCommand("copy");}catch(e){}
+    area.remove();
+    if(previous&&previous.focus)previous.focus({preventScroll:true});
+    window.scrollTo({top:y,behavior:"instant"});
+    return ok;
+  }
+  function openBuilderWith(svc){
+    if(svc&&SVC[svc]){
+      state.svc=svc;
+      document.querySelectorAll("[data-svc]").forEach(function(x){x.setAttribute("aria-pressed",x.dataset.svc===svc?"true":"false");});
+    }
+    updateBuilder();
+    setStep(svc==="lineup"?3:2,false);
+    var box=document.getElementById("studioBox");
+    var header=document.querySelector("header.bar").getBoundingClientRect().height;
+    window.scrollTo({top:window.scrollY+box.getBoundingClientRect().top-header-6,behavior:"instant"});
+  }
+
+  // Referral: ?ref=Name
+  var referredBy="";
+  function cleanName(v){
+    return String(v||"").replace(/[^\p{L}\p{M} '\-]/gu,"").replace(/\s+/g," ").trim().slice(0,20);
+  }
+  try{
+    var q=new URLSearchParams(location.search).get("ref");
+    referredBy=cleanName(q);
+  }catch(e){}
+  function renderRefBanner(){
+    var el=document.getElementById("refBanner");
+    if(!referredBy){el.hidden=true;return;}
+    el.hidden=false;
+    el.textContent=(lang==="es"?"Recomendado por ":"Recommended by ")+referredBy;
+  }
+  renderRefBanner();
+  try{
+    var savedName=localStorage.getItem("rojasRefName");
+    if(savedName)document.getElementById("refNameInput").value=cleanName(savedName);
+  }catch(e){}
 
   function setLang(l){
     lang = l;
+    setTimeout(renderRefBanner,0);
     var oldToast=document.getElementById("toast");
     if(oldToast)oldToast.classList.remove("on");
     document.documentElement.lang = l;
@@ -1462,6 +1553,7 @@ footer.end .links a{display:inline-flex;align-items:center;min-height:40px}
       state.svc = b.dataset.svc;
       document.querySelectorAll("[data-svc]").forEach(function(x){ x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
       updateBuilder();
+      autoAdvance(state.svc==="lineup"?3:2);
     });
   });
   document.querySelectorAll("[data-fade]").forEach(function(b){
@@ -1469,6 +1561,7 @@ footer.end .links a{display:inline-flex;align-items:center;min-height:40px}
       state.fade = b.dataset.fade;
       document.querySelectorAll("[data-fade]").forEach(function(x){ x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
       updateBuilder();
+      autoAdvance(3);
     });
   });
   document.querySelectorAll("[data-design]").forEach(function(b){
@@ -1476,6 +1569,7 @@ footer.end .links a{display:inline-flex;align-items:center;min-height:40px}
       state.design = b.dataset.design;
       document.querySelectorAll("[data-design]").forEach(function(x){ x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
       updateBuilder();
+      autoAdvance("summary");
     });
   });
   document.getElementById("cutNote").addEventListener("input", updateBuilder);
@@ -1498,45 +1592,17 @@ footer.end .links a{display:inline-flex;align-items:center;min-height:40px}
   document.getElementById("stepBack").addEventListener("click",function(){setStep(Math.max(1,currentStep-1),true);});
   document.getElementById("editCut").addEventListener("click",function(){setStep(currentStep,true);});
 
-  document.getElementById("referenceFile").addEventListener("change",function(){
-    var file=this.files&&this.files[0];
-    if(!file)return;
-    if(!file.type.startsWith("image/")){
-      showToast(lang==="es"?"Elige un archivo de imagen":"Choose an image file");this.value="";return;
-    }
-    var reader=new FileReader();
-    reader.onload=function(){
-      var im=new Image();
-      im.onload=function(){
-        referenceURL=String(reader.result);
-        document.getElementById("bpReferenceImg").src=referenceURL;
-        document.getElementById("bpReferenceImg").alt=lang==="es"?"Tu foto de referencia":"Your reference photo";
-        document.getElementById("removeReference").hidden=false;
-        updateBuilder();
-      };
-      im.onerror=function(){showToast(lang==="es"?"No se pudo abrir esta foto":"Could not open this photo");};
-      im.src=String(reader.result);
-    };
-    reader.onerror=function(){showToast(lang==="es"?"No se pudo abrir esta foto":"Could not open this photo");};
-    reader.readAsDataURL(file);
-  });
-  document.getElementById("removeReference").addEventListener("click",function(){
-    referenceURL="";
-    document.getElementById("bpReferenceImg").removeAttribute("src");
-    document.getElementById("referenceFile").value="";
-    this.hidden=true;updateBuilder();
-  });
-
-
   document.getElementById("shareRojas").addEventListener("click",async function(){
-    var url="https://jayf29.github.io/rojas/";
+    var myName=cleanName(document.getElementById("refNameInput").value);
+    try{localStorage.setItem("rojasRefName",myName);}catch(e){}
+    var url="https://jayf29.github.io/rojas/"+(myName?"?ref="+encodeURIComponent(myName):"");
     var manual=document.getElementById("shareManual");
     manual.hidden=true;
     if(typeof navigator.share==="function"){
       try{
         await navigator.share({
           title:"Rojas · Lincolnton, NC",
-          text:lang==="es"?"Mira los cortes de Rojas en Lincolnton.":"Check out Rojas’s cuts in Lincolnton.",
+          text:lang==="es"?"¿Te gustó tu corte? Te recomiendo a Rojas en Lincolnton.":"Like your cut? I recommend Rojas in Lincolnton.",
           url:url
         });
         return;
@@ -1579,38 +1645,27 @@ footer.end .links a{display:inline-flex;align-items:center;min-height:40px}
     clearTimeout(toastTimer);
     toastTimer=setTimeout(function(){toast.classList.remove("on");},2300);
   }
-  document.getElementById("copyBriefBtn").addEventListener("click",function(){
-    var s=SVC[state.svc],f=state.svc==="lineup"?{en:"Line Up only",es:"Solo línea"}:FADE[state.fade],d=DESIGN[state.design];
-    var note=(document.getElementById("cutNote").value||"").trim();
-    var text=lang==="es"
-      ?"Idea para Rojas:\n• Servicio: "+s.es+" ("+s.price+")\n• Estilo preferido: "+f.es+"\n• Diseño: "+d.es+(note?"\n• Nota: "+note:"")
-      :"Cut brief for Rojas:\n• Service: "+s.en+" ("+s.price+")\n• Preferred style: "+f.en+"\n• DeZign: "+d.en+(note?"\n• Note: "+note:"");
-    var manual=document.getElementById("manualCopy");
-    manual.hidden=true;
-    function success(){showToast(lang==="es"?"Resumen copiado ✓":"Summary copied ✓");}
-    function fallback(){
-      var area=document.createElement("textarea");
-      area.value=text;area.setAttribute("readonly","");
-      area.style.cssText="position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;font-size:16px";
-      document.body.appendChild(area);
-      var previous=document.activeElement;
-      var y=window.scrollY;
-      area.focus({preventScroll:true});area.select();area.setSelectionRange(0,text.length);
-      var ok=false;
-      try{ok=document.execCommand("copy");}catch(e){}
-      area.remove();
-      if(previous&&previous.focus)previous.focus({preventScroll:true});
-      window.scrollTo({top:y,behavior:"instant"});
-      if(ok){success();return;}
-      setView("barber",false);
-      manual.value=text;manual.hidden=false;
-      manual.focus({preventScroll:true});manual.select();
-      manual.scrollIntoView({block:"center",behavior:"instant"});
-      showToast(lang==="es"?"Selecciona y copia el texto":"Select and copy the text");
+  document.getElementById("builderBook").addEventListener("click",function(e){
+    if(e.metaKey||e.ctrlKey||e.shiftKey||e.button===1)return;
+    e.preventDefault();
+    var href=this.href;
+    var text=briefText();
+    var ok=copyTextSync(text);
+    if(!ok&&navigator.clipboard&&navigator.clipboard.writeText){
+      try{navigator.clipboard.writeText(text);}catch(err){}
     }
-    if(navigator.clipboard&&navigator.clipboard.writeText){
-      try{navigator.clipboard.writeText(text).then(success).catch(fallback);}catch(e){fallback();}
-    }else fallback();
+    showToast(ok?(lang==="es"?"Resumen copiado ✓ Abriendo Booksy…":"Summary copied ✓ Opening Booksy…"):(lang==="es"?"Abriendo Booksy…":"Opening Booksy…"));
+    setTimeout(function(){location.href=href;},650);
+  });
+
+  // Service list Build buttons
+  document.querySelectorAll("[data-build-svc]").forEach(function(b){
+    b.addEventListener("click",function(){openBuilderWith(b.dataset.buildSvc);});
+  });
+  document.getElementById("sheetBuild").addEventListener("click",function(){
+    var svc=activeFigure?activeFigure.getAttribute("data-svc-book"):null;
+    closeSheet();
+    openBuilderWith(svc);
   });
 
   // Lookbook filter
@@ -1641,7 +1696,7 @@ footer.end .links a{display:inline-flex;align-items:center;min-height:40px}
     document.getElementById("sheetDesc").textContent=fig.getAttribute("data-desc-"+lang)||"";
     var sb=document.getElementById("sheetBook");
     var fa=fig.querySelector("a[data-book]");
-    var fv=fa?fa.getAttribute("data-svc-book"):null;
+    var fv=fig.getAttribute("data-svc-book")||(fa?fa.getAttribute("data-svc-book"):null);
     if(sb){
       if(fv) sb.setAttribute("data-svc-book",fv); else sb.removeAttribute("data-svc-book");
       sb.href=(fv&&SVC_VARIANT[fv])?(lang==="es"?BOOK_ES:BOOK_EN)+"?do=open-widget&variantId="+SVC_VARIANT[fv]:(lang==="es"?BOOK_ES:BOOK_EN);
