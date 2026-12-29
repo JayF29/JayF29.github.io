@@ -840,7 +840,8 @@ section{padding:30px 0 4px}
 .review-hero{margin-top:8px}
 .sheet-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .sheet-actions .btn{width:100%}
-.step-next{display:none}
+.step-next{display:block;min-height:48px;background:#eaf0fa;color:#080b12;border:1px solid #eaf0fa;font-size:15px;font-weight:700}
+.step-next:active{background:#c9d6ee}
 #builder .bp-svg-wrap{max-width:300px}
 footer.end{padding:26px 0 110px}
 
@@ -1054,7 +1055,7 @@ footer.end{padding:16px 0 100px}
   <section id="builder">
     <div class="wrap">
       <h2 class="disp chrome sec-title" data-en="BUILD YOUR CUT." data-es="ARMA TU CORTE.">BUILD YOUR CUT.</h2>
-      <p class="sec-lead" data-en="Tap an option and it moves to the next step." data-es="Toca una opción y pasa al siguiente paso.">Tap an option and it moves to the next step.</p>
+      <p class="sec-lead" data-en="Try different options to see the live preview, then tap Next." data-es="Prueba diferentes opciones para ver la vista previa y luego toca Siguiente.">Try different options to see the live preview, then tap Next.</p>
 
       <div class="studio-box" id="studioBox">
         <div class="builder-sticky" id="builderSticky">
@@ -1409,7 +1410,7 @@ footer.end{padding:16px 0 100px}
       document.getElementById("step"+b.dataset.step).hidden=!active;
     });
     document.getElementById("stepBack").hidden=currentStep===1;
-    var labels=lang==="es"?["Siguiente: Corte →","Siguiente: Diseño →","Ver mi corte →"]:["Next: Haircut →","Next: DeZign →","Review my cut →"];
+    var labels=lang==="es"?[state.svc==="lineup"?"Siguiente: Diseño →":"Siguiente: Estilo →","Siguiente: Diseño →","Siguiente: Revisar corte →"]:[state.svc==="lineup"?"Next: DeZign →":"Next: Style →","Next: DeZign →","Next: Review my cut →"];
     document.getElementById("stepNext").textContent=labels[currentStep-1];
   }
 
@@ -1421,6 +1422,13 @@ footer.end{padding:16px 0 100px}
     var bottom=panel.getBoundingClientRect().bottom;
     if(top<header-2 || bottom>window.innerHeight-88){
       window.scrollTo({top:window.scrollY+top-header,behavior:"instant"});
+    }
+    if(state.view==="client"){
+      var limit=window.innerHeight-88;
+      var dock=document.querySelector(".dock .dock-in");
+      if(dock)limit=Math.min(limit,window.innerHeight-(window.innerHeight-dock.getBoundingClientRect().top)-8);
+      var after=panel.getBoundingClientRect().bottom;
+      if(after>limit)window.scrollTo({top:window.scrollY+after-limit,behavior:"instant"});
     }
   }
 
@@ -1437,14 +1445,6 @@ footer.end{padding:16px 0 100px}
     setView("client",false);
     syncSteps();
     if(move) alignBuilder();
-  }
-  var advanceTimer=null;
-  function autoAdvance(to){
-    clearTimeout(advanceTimer);
-    advanceTimer=setTimeout(function(){
-      if(to==="summary") setView("barber",true);
-      else setStep(to,true);
-    },350);
   }
   function briefText(){
     var s=SVC[state.svc],f=state.svc==="lineup"?{en:"Line Up only",es:"Solo línea"}:FADE[state.fade],d=DESIGN[state.design];
@@ -1553,7 +1553,6 @@ footer.end{padding:16px 0 100px}
       state.svc = b.dataset.svc;
       document.querySelectorAll("[data-svc]").forEach(function(x){ x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
       updateBuilder();
-      autoAdvance(state.svc==="lineup"?3:2);
     });
   });
   document.querySelectorAll("[data-fade]").forEach(function(b){
@@ -1561,7 +1560,6 @@ footer.end{padding:16px 0 100px}
       state.fade = b.dataset.fade;
       document.querySelectorAll("[data-fade]").forEach(function(x){ x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
       updateBuilder();
-      autoAdvance(3);
     });
   });
   document.querySelectorAll("[data-design]").forEach(function(b){
@@ -1569,7 +1567,6 @@ footer.end{padding:16px 0 100px}
       state.design = b.dataset.design;
       document.querySelectorAll("[data-design]").forEach(function(x){ x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
       updateBuilder();
-      autoAdvance("summary");
     });
   });
   document.getElementById("cutNote").addEventListener("input", updateBuilder);
@@ -1586,10 +1583,11 @@ footer.end{padding:16px 0 100px}
     });
   });
   document.getElementById("stepNext").addEventListener("click",function(){
-    if(currentStep<3)setStep(currentStep+1,true);
+    if(currentStep===1&&state.svc==="lineup")setStep(3,true);
+    else if(currentStep<3)setStep(currentStep+1,true);
     else setView("barber",true);
   });
-  document.getElementById("stepBack").addEventListener("click",function(){setStep(Math.max(1,currentStep-1),true);});
+  document.getElementById("stepBack").addEventListener("click",function(){setStep(currentStep===3&&state.svc==="lineup"?1:Math.max(1,currentStep-1),true);});
   document.getElementById("editCut").addEventListener("click",function(){setStep(currentStep,true);});
 
   document.getElementById("shareRojas").addEventListener("click",async function(){
